@@ -34,7 +34,8 @@ export function renderDhikrView(data, state) {
   const beadStyle =
     data.beadsData.beadStyles.find((b) => b.id === state.activeBeadId) || data.beadsData.beadStyles[0];
   const isAtMilestone = count > 0 && (count % 33 === 0 || count === 100 || count === target);
-  const detailsExpanded = Boolean(state.dhikrDetailsExpanded);
+  const translitOpen = state.translitExpanded !== false;
+  const translationOpen = state.translationExpanded !== false;
 
   const presetTargets = Array.from(
     new Set([...(active.allowedTargets || []), 33, 100].filter((n) => Number.isFinite(n) && n > 0))
@@ -54,7 +55,6 @@ export function renderDhikrView(data, state) {
     : "";
 
   const sourceSummary = `${active.source?.collection || ""} ${active.source?.reference || ""}`.trim();
-  const toggleLabel = detailsExpanded ? "Hide Translation & Transliteration" : "Translation & Transliteration";
 
   return `
     <section class="tasbih-stage" aria-label="Tasbih counter">
@@ -68,7 +68,6 @@ export function renderDhikrView(data, state) {
 
           <div class="dhikr-nav-meta">
             <span class="dhikr-index-pill">${activeIdx + 1}/${allDhikr.length}</span>
-            <span class="dhikr-meta-badge">${escapeHtml(active.timingWindow || "Anytime")}</span>
             ${sourceVerifyBadge}
           </div>
 
@@ -81,36 +80,47 @@ export function renderDhikrView(data, state) {
 
         <p class="arabic-text dhikr-arabic-stage" dir="rtl" lang="ar">${escapeHtml(active.arabic)}</p>
 
-        <div class="dhikr-collapse-bar">
-          <button type="button" class="dhikr-collapse-toggle ${detailsExpanded ? "is-open" : ""}" id="dhikrDetailsToggle" data-action="toggle-dhikr-details" aria-expanded="${detailsExpanded}">
-            <span>${toggleLabel}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="${detailsExpanded ? "18 15 12 9 6 15" : "6 9 12 15 18 9"}" />
-            </svg>
-          </button>
-          <button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
-            Visual
-          </button>
+        <div class="dhikr-toggles-stack">
+          ${
+            state.settings.showTransliteration
+              ? `<details class="dhikr-sub-details" id="dhikrTranslitDetails" ${translitOpen ? "open" : ""}>
+                  <summary class="dhikr-details-summary source-caption">Transliteration</summary>
+                  <p class="translit-text dhikr-toggle-body">${escapeHtml(active.transliteration)}</p>
+                </details>`
+              : ""
+          }
+          ${
+            state.settings.showTranslation
+              ? `<details class="dhikr-sub-details" id="dhikrTranslationDetails" ${translationOpen ? "open" : ""}>
+                  <summary class="dhikr-details-summary source-caption">Translation</summary>
+                  <p class="translation-text dhikr-toggle-body">${escapeHtml(active.translation)}</p>
+                </details>`
+              : ""
+          }
+          <div class="dhikr-source-row">
+            <details class="dhikr-sub-details dhikr-source-details" id="dhikrSourceDetails">
+              <summary class="dhikr-details-summary source-caption">Context &amp; Source (${escapeHtml(sourceSummary)})</summary>
+              <p class="source-caption" style="margin:4px 0 0;">${escapeHtml(active.briefNote)}</p>
+              ${active.source?.needsVerification ? `<p class="source-caption" style="margin:4px 0 0;color:var(--accent);">${escapeHtml(active.source.verificationNote || "Source numbering queued for verification.")}</p>` : ""}
+            </details>
+            <button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
+              Visual
+            </button>
+          </div>
         </div>
-
-        ${
-          detailsExpanded
-            ? `<div class="dhikr-collapsible-panel" id="dhikrDetailsPanel">
-                ${state.settings.showTransliteration ? `<p class="translit-text">${escapeHtml(active.transliteration)}</p>` : ""}
-                ${state.settings.showTranslation ? `<p class="translation-text">${escapeHtml(active.translation)}</p>` : ""}
-                <details class="dhikr-source-details">
-                  <summary class="source-caption">Context &amp; Source (${escapeHtml(sourceSummary)})</summary>
-                  <p class="source-caption" style="margin:4px 0 0;">${escapeHtml(active.briefNote)}</p>
-                  ${active.source?.needsVerification ? `<p class="source-caption" style="margin:4px 0 0;color:var(--accent);">${escapeHtml(active.source.verificationNote || "Source numbering queued for verification.")}</p>` : ""}
-                </details>
-              </div>`
-            : ""
-        }
       </article>
 
       <div class="thumb-zone-stack">
-        <div class="bead-rail-wrap ${isAtMilestone ? "is-milestone" : ""}" id="dhikrBeadRail">
-          ${renderBeadRailSVG(beadStyle, count, target)}
+        <div class="bead-counter-row">
+          <div class="bead-rail-wrap ${isAtMilestone ? "is-milestone" : ""}" id="dhikrBeadRail">
+            ${renderBeadRailSVG(beadStyle, count, target)}
+          </div>
+
+          <button type="button" class="thumb-pad thumb-pad-compact" id="dhikrTapPad" data-action="increment-dhikr" data-dhikr-id="${escapeHtml(active.id)}" aria-label="Tap to count ${escapeHtml(active.transliteration)}. Current count ${count} of ${target}.">
+            <span class="thumb-pad-count" id="dhikrCountNum">${count}</span>
+            <span class="thumb-pad-target" id="dhikrCountTarget">of ${target}</span>
+            <span class="thumb-pad-hint">Tap to slide bead</span>
+          </button>
         </div>
 
         <div class="thumb-progress-row">
@@ -129,12 +139,6 @@ export function renderDhikrView(data, state) {
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" id="dhikrProgressFill" style="width:${pct}%"></div>
         </div>
-
-        <button type="button" class="thumb-pad" id="dhikrTapPad" data-action="increment-dhikr" data-dhikr-id="${escapeHtml(active.id)}" aria-label="Tap to count ${escapeHtml(active.transliteration)}. Current count ${count} of ${target}.">
-          <span class="thumb-pad-count" id="dhikrCountNum">${count}</span>
-          <span class="thumb-pad-target" id="dhikrCountTarget">of ${target}</span>
-          <span class="thumb-pad-hint">Tap to slide next bead</span>
-        </button>
 
         <div class="counter-controls">
           <button type="button" class="btn" data-action="pair-reflection" data-dhikr-id="${escapeHtml(active.id)}">Reflect</button>
@@ -248,8 +252,7 @@ export function renderGameModeView(data, state) {
             </svg>
           </button>
           <div class="scene-dhikr-info">
-            <span class="scene-dhikr-label">${activeIdx + 1}/${allDhikr.length} &middot; ${escapeHtml(activeDhikr.transliteration)}</span>
-            <span class="dhikr-meta-badge" id="gameActiveDhikrCountBadge">Dhikr ${dhikrCount}/${dhikrTarget}</span>
+            <span class="scene-dhikr-index">${activeIdx + 1}/${allDhikr.length}</span>
           </div>
           <button type="button" class="icon-btn icon-btn-sm" data-action="next-dhikr" aria-label="Next dhikr">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -259,6 +262,7 @@ export function renderGameModeView(data, state) {
         </div>
         <p class="arabic-text scene-dhikr-arabic" dir="rtl" lang="ar">${escapeHtml(activeDhikr.arabic)}</p>
         ${state.settings.showTranslation ? `<p class="scene-dhikr-translation">${escapeHtml(activeDhikr.translation)}</p>` : ""}
+        ${state.settings.showTransliteration ? `<p class="scene-dhikr-translit">${escapeHtml(activeDhikr.transliteration)}</p>` : ""}
       </div>
 
       <div class="scene-svg-frame" id="gameSceneFrame">
@@ -351,10 +355,10 @@ export function renderReflectionView(data, state) {
         </div>
         <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
           ${allDhikr
-            .map((d) => {
-              const label = d.transliteration.length > 24 ? `${d.transliteration.slice(0, 22)}…` : d.transliteration;
-              return `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:36px;padding:5px 11px;font-size:0.76rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(label)}</button>`;
-            })
+            .map(
+              (d) =>
+                `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:36px;padding:5px 11px;font-size:0.76rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(d.transliteration)}</button>`
+            )
             .join("")}
         </div>
       </section>

@@ -165,11 +165,26 @@ const dhikrHtml = renderDhikrView(mockData, mockState);
 assert.ok(dhikrHtml.includes("tasbih-stage"));
 assert.ok(!dhikrHtml.includes("Olive Wood"), "Counter must not show bead material label");
 assert.ok(dhikrHtml.includes("dhikrPrevBtn") && dhikrHtml.includes("dhikrNextBtn"), "Counter needs prev/next arrows");
-assert.ok(dhikrHtml.includes("dhikrDetailsToggle") && !dhikrHtml.includes("dhikrDetailsPanel"), "Translation/transliteration should start collapsed");
+assert.ok(dhikrHtml.includes("bead-counter-row"), "Bead rail and counter tap pad must share same row");
+const focusCardHtml = dhikrHtml.match(/<article class="card dhikr-focus-card">[\s\S]*?<\/article>/)?.[0] || "";
+assert.ok(focusCardHtml && !focusCardHtml.includes("dhikr-meta-badge"), "Counter card must not show timing/category pill");
+assert.ok(
+  dhikrHtml.includes('id="dhikrTranslitDetails" open') && dhikrHtml.includes('id="dhikrTranslationDetails" open'),
+  "Transliteration and Translation must be separate <details> expanded by default"
+);
+assert.ok(dhikrHtml.includes('id="dhikrSourceDetails">'), "Context & Source must be separate collapsed <details>");
 
-const expandedDhikrHtml = renderDhikrView(mockData, { ...mockState, dhikrDetailsExpanded: true, targetsByDhikr: { "tasbih-subhanallah": 77 } });
-assert.ok(expandedDhikrHtml.includes("dhikrDetailsPanel"), "Translation/transliteration must expand when toggled");
-assert.ok(expandedDhikrHtml.includes("is-custom-active") && expandedDhikrHtml.includes("Custom (77)"), "Custom target chip must highlight active custom count");
+const collapsedDhikrHtml = renderDhikrView(mockData, {
+  ...mockState,
+  translitExpanded: false,
+  translationExpanded: false,
+  targetsByDhikr: { "tasbih-subhanallah": 77 }
+});
+assert.ok(
+  collapsedDhikrHtml.includes('id="dhikrTranslitDetails" >') && collapsedDhikrHtml.includes('id="dhikrTranslationDetails" >'),
+  "Transliteration/translation must support collapsing independently"
+);
+assert.ok(collapsedDhikrHtml.includes("is-custom-active") && collapsedDhikrHtml.includes("Custom (77)"), "Custom target chip must highlight active custom count");
 
 // Verify dhikr.json shortest-first ordering
 for (let i = 1; i < dhikrList.length; i++) {
@@ -187,6 +202,11 @@ assert.ok(!headerBlock.includes("profileNavBtn") && !headerBlock.includes("motio
 const gameHtml = renderGameModeView(mockData, mockState);
 assert.ok(gameHtml.includes("scene-shell"));
 assert.ok(gameHtml.includes("scene-dhikr-box") && gameHtml.includes(dhikrList.find((d) => d.id === mockState.activeDhikrId).arabic), "Game Mode must display active dhikr");
+assert.ok(!gameHtml.includes("gameActiveDhikrCountBadge"), "Game Mode must not render Dhikr count pill badge in top bar");
+assert.ok(
+  gameHtml.indexOf("scene-dhikr-translation") < gameHtml.indexOf("scene-dhikr-translit"),
+  "Game Mode must place full transliteration below meaning"
+);
 
 // Verify every single dhikr renders a valid Reflection tab + side-mounted counter + visual SVG
 for (const d of dhikrList) {

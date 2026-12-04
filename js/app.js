@@ -374,12 +374,6 @@ async function handleAction(el) {
       break;
     }
 
-    case "toggle-dhikr-details": {
-      app.state.dhikrDetailsExpanded = !app.state.dhikrDetailsExpanded;
-      persistAndRender(true);
-      break;
-    }
-
     case "install-app": {
       if (!app.deferredInstallPrompt) break;
       app.deferredInstallPrompt.prompt();
@@ -828,6 +822,22 @@ function bindEvents() {
       renderCurrentTab(true);
     }
   });
+
+  document.addEventListener(
+    "toggle",
+    (evt) => {
+      const target = evt.target;
+      if (!(target instanceof HTMLDetailsElement)) return;
+      if (target.id === "dhikrTranslitDetails") {
+        app.state.translitExpanded = target.open;
+        saveLocalState(app.state);
+      } else if (target.id === "dhikrTranslationDetails") {
+        app.state.translationExpanded = target.open;
+        saveLocalState(app.state);
+      }
+    },
+    true
+  );
 
   els.modalCloseBtn.addEventListener("click", closeModal);
   els.modalOverlay.addEventListener("click", (evt) => {
