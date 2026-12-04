@@ -705,6 +705,7 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
 
       <div class="chip-row">
         <button type="button" class="btn btn-soft hidden" id="installAppBtn" data-action="install-app">Install App (PWA)</button>
+        <button type="button" class="btn btn-soft" data-action="check-update">Check for Update</button>
         <button type="button" class="btn btn-soft" data-action="export-progress">Export Backup JSON</button>
         <button type="button" class="btn btn-danger-soft" data-action="confirm-clear-all">Clear Local Progress</button>
       </div>

@@ -209,6 +209,8 @@ assert.ok(modalHtml.includes(names[0].transliteration));
 const settingsHtml = renderSettingsView(mockData, mockState, false);
 assert.ok(settingsHtml.includes("bead-grid") && settingsHtml.includes("Calm Night (Dark)"));
 assert.ok(settingsHtml.includes("set-arabic-size") && settingsHtml.includes("set-content-size"));
+assert.ok(settingsHtml.includes("check-update"), "Settings must include manual Check for Update button");
+assert.ok(swText.includes('cache: "reload"') && swText.includes("SKIP_WAITING"), "sw.js must bypass HTTP cache on install and support SKIP_WAITING");
 
 const profileHtml = renderProfileView(mockData, mockState);
 assert.ok(profileHtml.includes("Saved Names") && profileHtml.includes("Saved Notes"));

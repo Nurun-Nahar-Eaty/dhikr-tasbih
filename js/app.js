@@ -28,6 +28,7 @@ const app = {
   state: loadLocalState(),
   data: null,
   deferredInstallPrompt: null,
+  swRegistration: null,
   toastTimer: null
 };
 
@@ -385,6 +386,29 @@ async function handleAction(el) {
       await app.deferredInstallPrompt.userChoice;
       app.deferredInstallPrompt = null;
       document.getElementById("installAppBtn")?.classList.add("hidden");
+      break;
+    }
+
+    case "check-update": {
+      if (!navigator.onLine) {
+        showToast("Offline: connect to internet to check updates.");
+        break;
+      }
+      if (!app.swRegistration) {
+        showToast("Offline service not active in this browser.");
+        break;
+      }
+      showToast("Checking for updates…");
+      try {
+        await app.swRegistration.update();
+        if (app.swRegistration.waiting) {
+          app.swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+        } else if (!app.swRegistration.installing) {
+          showToast("App is already on the latest version.");
+        }
+      } catch {
+        showToast("Could not reach server for update check.");
+      }
       break;
     }
 
@@ -833,7 +857,51 @@ function bindEvents() {
 async function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   try {
-    await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+
+    const reg = await navigator.serviceWorker.register("./sw.js", {
+      scope: "./",
+      updateViaCache: "none"
+    });
+    app.swRegistration = reg;
+
+    const watchWorker = (worker) => {
+      if (!worker) return;
+      worker.addEventListener("statechange", () => {
+        if (worker.state === "installed" && navigator.serviceWorker.controller) {
+          showToast("New version ready — updating app…");
+          worker.postMessage({ type: "SKIP_WAITING" });
+        }
+      });
+    };
+
+    if (reg.waiting && navigator.serviceWorker.controller) {
+      reg.waiting.postMessage({ type: "SKIP_WAITING" });
+    }
+    if (reg.installing) {
+      watchWorker(reg.installing);
+    }
+
+    reg.addEventListener("updatefound", () => {
+      watchWorker(reg.installing);
+    });
+
+    const checkUpdate = () => {
+      if (navigator.onLine) reg.update().catch(() => {});
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkUpdate();
+    });
+    window.addEventListener("online", checkUpdate);
+    setInterval(checkUpdate, 30 * 60 * 1000);
   } catch {
     // Ignore SW errors in restricted environments
   }

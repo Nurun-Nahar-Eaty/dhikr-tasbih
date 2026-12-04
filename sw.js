@@ -1,4 +1,4 @@
-const CACHE_VERSION = "tasbih-pwa-v1.3.0";
+const CACHE_VERSION = "tasbih-pwa-v1.4-20261204-131508";
 const OFFLINE_URL = "./offline.html";
 
 const PRECACHE_ASSETS = [
@@ -30,9 +30,26 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_VERSION)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) =>
+        Promise.all(
+          PRECACHE_ASSETS.map((asset) =>
+            fetch(new Request(asset, { cache: "reload" })).then((response) => {
+              if (!response.ok) {
+                throw new Error(`Failed to precache ${asset}: ${response.status}`);
+              }
+              return cache.put(asset, response);
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {

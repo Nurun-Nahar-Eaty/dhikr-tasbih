@@ -6,6 +6,7 @@
   "description": "Calm, offline-first mobile PWA for Dhikr Tasbih, progressive SVG visual modes, gratitude reflections, and 99 Names of Allah.",
   "scripts": {
     "dev": "npx --yes serve . -l 4173",
+    "bump": "node ./scripts/bump-sw.js",
     "validate": "node ./scripts/validate.js"
   },
   "keywords": [
