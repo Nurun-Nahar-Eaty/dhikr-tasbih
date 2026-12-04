@@ -18,6 +18,7 @@ export const DEFAULT_STATE = {
   reflectionNotes: {},
   activeNameId: 1,
   nameContemplations: {},
+  nameNotes: {},
   totalRemembrances: 0,
   sessionsCompleted: 0,
   settings: {
@@ -27,6 +28,7 @@ export const DEFAULT_STATE = {
     hapticEnabled: true,
     hapticPreset: "gentle-tap",
     arabicFontSize: "medium",
+    contentFontSize: "medium",
     lineHeight: "comfortable",
     showTransliteration: true,
     showTranslation: true,
@@ -118,6 +120,21 @@ export async function getReflectionCheckpoints() {
     return rows.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   } catch {
     return [];
+  }
+}
+
+export async function deleteReflectionCheckpoint(id) {
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("checkpoints", "readwrite");
+      tx.objectStore("checkpoints").delete(id);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch {
+    // ignore
   }
 }
 

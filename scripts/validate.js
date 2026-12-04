@@ -9,6 +9,7 @@ import {
   renderGameModeView,
   renderNameDetailModal,
   renderNamesView,
+  renderProfileView,
   renderReflectionView,
   renderSettingsView
 } from "../js/views.js";
@@ -135,8 +136,9 @@ const mockState = {
   gameCounts: { garden: 33 },
   activeReflectionDhikrId: "tasbih-alhamdulillah",
   reflectionCountsByDhikr: { "tasbih-alhamdulillah": 15 },
-  reflectionNotes: {},
+  reflectionNotes: { "reflection-tasbih-alhamdulillah-step-1": "Grateful for peace" },
   nameContemplations: { 1: 12 },
+  nameNotes: { 1: "Quiet reflection note" },
   totalRemembrances: 61,
   sessionsCompleted: 1,
   settings: {
@@ -146,6 +148,7 @@ const mockState = {
     hapticEnabled: true,
     hapticPreset: "gentle-tap",
     arabicFontSize: "medium",
+    contentFontSize: "medium",
     lineHeight: "comfortable",
     showTransliteration: true,
     showTranslation: true,
@@ -164,23 +167,32 @@ assert.ok(!dhikrHtml.includes("Olive Wood"), "Counter must not show bead materia
 
 assert.ok(renderGameModeView(mockData, mockState).includes("scene-shell"));
 
-// Verify every single dhikr renders a valid Reflection tab + visual SVG
+// Verify every single dhikr renders a valid Reflection tab + side-mounted counter + visual SVG
 for (const d of dhikrList) {
   const s = { ...mockState, activeReflectionDhikrId: d.id };
   const reflHtml = renderReflectionView(mockData, s);
+  assert.ok(reflHtml.includes("reflection-split") && reflHtml.includes("reflection-counter-sidebar"));
   assert.ok(reflHtml.includes("reflection-card") && reflHtml.includes("reflection-visual-frame"));
   assert.ok(renderReflectionVisualSVG(reflectionById.get(d.visuals.reflectionTrackId), 10, 33).includes("<svg"));
 }
 
 const namesHtml = renderNamesView(mockData, mockState);
-const modalHtml = renderNameDetailModal(names[0], true, 12);
+const modalHtml = renderNameDetailModal(names[0], true, "Quiet reflection note");
 assert.ok(namesHtml.includes("names-grid"));
 assert.ok(!/dhikr/i.test(namesHtml), "99 Names view must not call Names dhikr");
 assert.ok(!/dhikr/i.test(modalHtml), "99 Names modal must not call Names dhikr");
+assert.ok(!modalHtml.includes("increment-name-count"), "Tasbih counter must not be rendered in 99 Names");
+assert.ok(modalHtml.includes("nameNoteInput"), "Name detail modal must allow saving notes");
 assert.ok(modalHtml.includes(names[0].transliteration));
 
 const settingsHtml = renderSettingsView(mockData, mockState, false);
 assert.ok(settingsHtml.includes("bead-grid") && settingsHtml.includes("Calm Night (Dark)"));
+assert.ok(settingsHtml.includes("set-arabic-size") && settingsHtml.includes("set-content-size"));
+
+const profileHtml = renderProfileView(mockData, mockState);
+assert.ok(profileHtml.includes("Saved Names") && profileHtml.includes("Saved Notes"));
+assert.ok(profileHtml.includes("Grateful for peace") && profileHtml.includes("Quiet reflection note"));
+assert.ok(profileHtml.includes("Ar-Rahman"));
 
 console.log(
   JSON.stringify(

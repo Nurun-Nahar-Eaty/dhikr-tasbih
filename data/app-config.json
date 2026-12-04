@@ -39,6 +39,12 @@
       "label": "Settings",
       "route": "/settings",
       "iconName": "settings"
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "route": "/profile",
+      "iconName": "user"
     }
   ],
   "typography": {
@@ -65,6 +71,33 @@
       }
     ],
     "defaultArabicFontSize": "medium",
+    "contentFontSizeScale": [
+      {
+        "id": "small",
+        "label": "Small",
+        "px": 14,
+        "scale": 0.875
+      },
+      {
+        "id": "medium",
+        "label": "Medium",
+        "px": 16,
+        "scale": 1
+      },
+      {
+        "id": "large",
+        "label": "Large",
+        "px": 18,
+        "scale": 1.125
+      },
+      {
+        "id": "extra-large",
+        "label": "Extra Large",
+        "px": 20,
+        "scale": 1.25
+      }
+    ],
+    "defaultContentFontSize": "medium",
     "transliterationEnabledDefault": true,
     "translationEnabledDefault": true,
     "lineHeightPresets": [

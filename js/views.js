@@ -146,7 +146,7 @@ export function renderDhikrView(data, state) {
                   <span style="font-weight:700;font-size:0.88rem;color:var(--primary);">${escapeHtml(item.transliteration)}</span>
                   <span class="dhikr-meta-badge">${savedCount}/${state.targetsByDhikr[item.id] ?? item.defaultTarget ?? 33} &middot; ${escapeHtml(item.source?.grading || "")}</span>
                 </div>
-                <div class="arabic-text" dir="rtl" lang="ar" style="font-size:1.25rem;text-align:right;margin:2px 0;">${escapeHtml(item.arabic)}</div>
+                <div class="arabic-text dhikr-library-arabic" dir="rtl" lang="ar">${escapeHtml(item.arabic)}</div>
                 <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.42;">${escapeHtml(item.translation)}</div>
               </button>
             `;
@@ -271,112 +271,133 @@ export function renderReflectionView(data, state) {
 
   const noteKey = `reflection-${selectedDhikr.id}-step-${activeStepIdx + 1}`;
   const savedNote = state.reflectionNotes?.[noteKey] || "";
+  const litBeads = Math.min(6, Math.max(0, Math.round((pct / 100) * 6)));
 
   return `
-    <section class="card" aria-label="Choose dhikr for reflection">
-      <div class="section-row" style="margin-bottom:8px;">
-        <h2 style="margin:0;font-size:0.98rem;">Guided Reflection (${allDhikr.length} Dhikr)</h2>
-        <span class="section-label">${pct}% Complete</span>
+    <div class="reflection-workspace">
+      <section class="card reflection-picker-bar" aria-label="Choose dhikr for reflection">
+        <div class="section-row" style="margin-bottom:6px;">
+          <h2 style="margin:0;font-size:0.95rem;">Guided Reflection</h2>
+          <span class="section-label">${pct}% &middot; Step ${activeStepIdx + 1}/${Math.max(1, steps.length)}</span>
+        </div>
+        <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
+          ${allDhikr
+            .map((d) => {
+              const label = d.transliteration.length > 24 ? `${d.transliteration.slice(0, 22)}…` : d.transliteration;
+              return `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:36px;padding:5px 11px;font-size:0.76rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(label)}</button>`;
+            })
+            .join("")}
+        </div>
+      </section>
+
+      <div class="reflection-split">
+        <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
+          <div class="section-row" style="flex-wrap:wrap;gap:6px;">
+            <span class="dhikr-meta-badge">${escapeHtml(activeStep.title)}</span>
+            <span class="section-label">${escapeHtml((track?.themeMood || "calm twilight").replace("-", " "))}</span>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 2px;font-size:1.02rem;">${escapeHtml(track?.title || selectedDhikr.transliteration)}</h3>
+            <p style="margin:0;font-size:0.82rem;line-height:var(--body-lh);color:var(--text-muted);">${escapeHtml(track?.meaningSummary || selectedDhikr.briefNote)}</p>
+          </div>
+
+          <div class="reflection-visual-frame" id="reflectionVisualFrame">
+            ${renderReflectionVisualSVG(track, count, target)}
+          </div>
+          <div style="font-size:0.74rem;color:var(--accent);font-weight:600;text-align:center;">
+            ${escapeHtml(activeStep.visualCue)}
+          </div>
+
+          <div class="card" style="background:var(--bg-inset);box-shadow:none;padding:10px 12px;">
+            <p class="arabic-text" dir="rtl" lang="ar" style="margin:0 0 4px;">${escapeHtml(selectedDhikr.arabic)}</p>
+            ${state.settings.showTransliteration ? `<p class="translit-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.transliteration)}</p>` : ""}
+            ${state.settings.showTranslation ? `<p class="translation-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.translation)}</p>` : ""}
+          </div>
+
+          <div class="card" style="background:var(--primary-soft);border-color:rgba(102,194,163,0.3);box-shadow:none;padding:10px 12px;">
+            <div class="section-label" style="color:var(--primary);">Reflective Prompt</div>
+            <p style="margin:4px 0 3px;font-size:0.88rem;line-height:var(--body-lh);">${escapeHtml(activeStep.prompt)}</p>
+            <p class="source-caption" style="margin:0;">Focus: ${escapeHtml(activeStep.blessingFocus)}</p>
+          </div>
+
+          ${
+            track?.keyWords?.length
+              ? `<div class="reflection-keywords" aria-label="Key words">
+                   ${track.keyWords
+                     .map(
+                       (kw) => `
+                         <div class="keyword-pill">
+                           <span class="keyword-arabic" dir="rtl" lang="ar">${escapeHtml(kw.arabic)}</span>
+                           <strong style="font-size:0.78rem;color:var(--primary);">${escapeHtml(kw.transliteration)}</strong>
+                           <span style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(kw.meaning)}</span>
+                         </div>
+                       `
+                     )
+                     .join("")}
+                 </div>`
+              : ""
+          }
+        </section>
+
+        <aside class="reflection-counter-sidebar" aria-label="Side-mounted reflection tasbih counter">
+          <div class="reflection-side-head">
+            <span class="section-label">Tasbih</span>
+            <span class="reflection-side-pct" id="reflectionPercentLabel">${pct}%</span>
+          </div>
+
+          <div class="reflection-side-beads" aria-hidden="true">
+            ${Array.from({ length: 6 }, (_, i) => `<span class="reflection-side-bead ${i < litBeads ? "is-lit" : ""}"></span>`).join("")}
+          </div>
+
+          <div class="progress-track" style="height:6px;" aria-hidden="true">
+            <div class="progress-fill" id="reflectionProgressFill" style="width:${pct}%"></div>
+          </div>
+
+          <button type="button" class="reflection-side-pad" id="reflectionTapPad" data-action="increment-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Tap to count reflection for ${escapeHtml(selectedDhikr.transliteration)}. Current count ${count} of ${target}.">
+            <span class="reflection-side-count" id="reflectionCountNum">${count}</span>
+            <span class="reflection-side-target">of ${target}</span>
+            <span class="reflection-side-hint">Tap +1</span>
+          </button>
+
+          <div class="reflection-side-actions">
+            <button type="button" class="btn" id="reflectionUndoBtn" data-action="undo-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""}>Undo</button>
+            <button type="button" class="btn btn-danger-soft" id="reflectionResetBtn" data-action="confirm-reset-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""}>Reset</button>
+          </div>
+        </aside>
       </div>
-      <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
-        ${allDhikr
-          .map((d) => {
-            const label = d.transliteration.length > 26 ? `${d.transliteration.slice(0, 24)}…` : d.transliteration;
-            return `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(label)}</button>`;
-          })
-          .join("")}
-      </div>
-    </section>
 
-    <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
-      <div class="section-row">
-        <span class="dhikr-meta-badge">Step ${activeStepIdx + 1} of ${Math.max(1, steps.length)} &middot; ${escapeHtml(activeStep.title)}</span>
-        <span class="section-label">${escapeHtml((track?.themeMood || "calm twilight").replace("-", " "))}</span>
-      </div>
+      <section class="card" aria-label="Offline reflection note">
+        <div class="section-row">
+          <span class="section-label">Reflection Note (Step ${activeStepIdx + 1})</span>
+          <span class="source-caption">Visible in Profile</span>
+        </div>
+        <textarea class="reflection-note-input" id="reflectionNoteInput" data-stage-key="${escapeHtml(noteKey)}" placeholder="Write a quiet blessing reflection or dua note for this step (saved locally offline)…">${escapeHtml(savedNote)}</textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn btn-soft" data-action="save-reflection-note" data-stage-key="${escapeHtml(noteKey)}" data-dhikr-id="${escapeHtml(selectedDhikr.id)}">Save Checkpoint</button>
+        </div>
+      </section>
 
-      <h3 style="margin:10px 0 4px;font-size:1.1rem;">${escapeHtml(track?.title || selectedDhikr.transliteration)}</h3>
-      <p style="margin:0 0 8px;font-size:0.88rem;line-height:1.5;color:var(--text-muted);">${escapeHtml(track?.meaningSummary || selectedDhikr.briefNote)}</p>
-
-      <div class="reflection-visual-frame" id="reflectionVisualFrame">
-        ${renderReflectionVisualSVG(track, count, target)}
-      </div>
-
-      <div style="font-size:0.78rem;color:var(--accent);font-weight:600;text-align:center;margin-bottom:8px;">
-        Visual cue: ${escapeHtml(activeStep.visualCue)}
-      </div>
-
-      <div class="card" style="background:var(--bg-inset);box-shadow:none;margin-bottom:10px;">
-        <p class="arabic-text" dir="rtl" lang="ar" style="margin:2px 0;">${escapeHtml(selectedDhikr.arabic)}</p>
-        <p class="translit-text">${escapeHtml(selectedDhikr.transliteration)}</p>
-        <p class="translation-text">${escapeHtml(selectedDhikr.translation)}</p>
-      </div>
-
-      ${
-        track?.keyWords?.length
-          ? `<div class="section-label" style="margin-top:6px;">Key Word Context</div>
-             <div class="reflection-keywords">
-               ${track.keyWords
-                 .map(
-                   (kw) => `
-                     <div class="keyword-pill">
-                       <span class="keyword-arabic" dir="rtl" lang="ar">${escapeHtml(kw.arabic)}</span>
-                       <strong style="font-size:0.84rem;color:var(--primary);">${escapeHtml(kw.transliteration)}</strong>
-                       <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(kw.meaning)}</span>
-                     </div>
-                   `
-                 )
-                 .join("")}
-             </div>`
-          : ""
-      }
-
-      <div class="card" style="background:var(--primary-soft);border-color:rgba(102,194,163,0.3);box-shadow:none;margin:12px 0;">
-        <div class="section-label" style="color:var(--primary);">Reflective Prompt</div>
-        <p style="margin:6px 0 4px;font-size:0.92rem;line-height:1.52;">${escapeHtml(activeStep.prompt)}</p>
-        <p class="source-caption" style="margin:0;">Meaning: ${escapeHtml(activeStep.meaning)} &middot; Blessing focus: ${escapeHtml(activeStep.blessingFocus)}</p>
-      </div>
-
-      <div class="progress-track" style="margin-bottom:10px;">
-        <div class="progress-fill" id="reflectionProgressFill" style="width:${pct}%"></div>
-      </div>
-
-      <button type="button" class="thumb-pad" data-action="increment-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Tap to count reflection for ${escapeHtml(selectedDhikr.transliteration)}. Current count ${count} of ${target}.">
-        <span class="thumb-pad-count" id="reflectionCountNum">${count}</span>
-        <span class="thumb-pad-target">of ${target} &middot; ${escapeHtml(activeStep.title)}</span>
-        <span class="thumb-pad-hint">Tap slowly as you reflect on each phrase</span>
-      </button>
-
-      <div class="counter-controls" style="margin-top:10px;grid-template-columns:1fr auto auto;">
-        <span class="section-label">Offline Note</span>
-        <button type="button" class="btn" data-action="undo-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""}>Undo</button>
-        <button type="button" class="btn btn-danger-soft" data-action="confirm-reset-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""}>Reset</button>
-      </div>
-
-      <textarea class="reflection-note-input" id="reflectionNoteInput" data-stage-key="${escapeHtml(noteKey)}" placeholder="Write a quiet blessing reflection or dua note for this step (saved locally offline)…">${escapeHtml(savedNote)}</textarea>
-      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-        <button type="button" class="btn btn-soft" data-action="save-reflection-note" data-stage-key="${escapeHtml(noteKey)}" data-dhikr-id="${escapeHtml(selectedDhikr.id)}">Save Checkpoint</button>
-      </div>
-    </section>
-
-    <section class="card" aria-label="All reflection steps for this dhikr">
-      <div class="section-label" style="margin-bottom:8px;">Step-by-Step Reflection Path</div>
-      <div class="reflection-steps">
-        ${steps
-          .map((st, idx) => {
-            const current = idx === activeStepIdx;
-            return `
-              <div class="reflection-step-card ${current ? "is-current" : ""}">
-                <div class="section-row">
-                  <strong style="font-size:0.86rem;">${st.step}. ${escapeHtml(st.title)}</strong>
-                  <span class="dhikr-meta-badge">${escapeHtml(st.blessingFocus)}</span>
+      <details class="card" aria-label="All reflection steps for this dhikr">
+        <summary class="section-label" style="cursor:pointer;">All Reflection Steps (${steps.length})</summary>
+        <div class="reflection-steps">
+          ${steps
+            .map((st, idx) => {
+              const current = idx === activeStepIdx;
+              return `
+                <div class="reflection-step-card ${current ? "is-current" : ""}">
+                  <div class="section-row">
+                    <strong style="font-size:0.86rem;">${st.step}. ${escapeHtml(st.title)}</strong>
+                    <span class="dhikr-meta-badge">${escapeHtml(st.blessingFocus)}</span>
+                  </div>
+                  <p style="margin:5px 0 0;font-size:0.82rem;color:var(--text-muted);line-height:var(--body-lh);">${escapeHtml(st.prompt)}</p>
                 </div>
-                <p style="margin:5px 0 0;font-size:0.82rem;color:var(--text-muted);line-height:1.45;">${escapeHtml(st.prompt)}</p>
-              </div>
-            `;
-          })
-          .join("")}
-      </div>
-    </section>
+              `;
+            })
+            .join("")}
+        </div>
+      </details>
+    </div>
   `;
 }
 
@@ -442,12 +463,12 @@ export function renderNamesView(data, state) {
           : filtered
               .map((n) => {
                 const fav = state.favoriteNameIds.includes(n.id);
-                const nameCount = state.nameContemplations?.[n.id] || 0;
+                const hasNote = Boolean((state.nameNotes?.[n.id] || "").trim());
                 return `
                   <article class="name-card" tabindex="0" role="button" data-action="open-name-detail" data-name-id="${n.id}" aria-label="${escapeHtml(n.transliteration)}: ${escapeHtml(n.translation)}">
                     <div class="name-card-top">
                       <span>#${n.id}</span>
-                      <span>${nameCount > 0 ? `${nameCount} ` : ""}${fav ? "&#9733;" : ""}</span>
+                      <span>${hasNote ? "Note " : ""}${fav ? "&#9733;" : ""}</span>
                     </div>
                     ${renderNameMotifSVG(n, 58, `-card-${n.id}`)}
                     <div class="name-arabic" dir="rtl" lang="ar">${escapeHtml(n.arabic.script)}</div>
@@ -541,13 +562,28 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
     </section>
 
     <section class="card settings-group" aria-label="Typography settings">
-      <h2 style="margin:0;font-size:0.98rem;">Arabic &amp; Reading</h2>
-      <div class="section-label">Arabic Size</div>
+      <h2 style="margin:0;font-size:0.98rem;">Font Sizes &amp; Reading</h2>
+      <div class="section-label">Arabic Script Size</div>
       <div class="chip-row">
         ${typography.arabicFontSizeScale
           .map(
             (s) =>
               `<button type="button" class="chip ${state.settings.arabicFontSize === s.id ? "is-active" : ""}" data-action="set-arabic-size" data-size="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="section-label">English &amp; App Content Size</div>
+      <div class="chip-row">
+        ${(typography.contentFontSizeScale || [
+          { id: "small", label: "Small" },
+          { id: "medium", label: "Medium" },
+          { id: "large", label: "Large" },
+          { id: "extra-large", label: "Extra Large" }
+        ])
+          .map(
+            (s) =>
+              `<button type="button" class="chip ${(state.settings.contentFontSize || "medium") === s.id ? "is-active" : ""}" data-action="set-content-size" data-size="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
           )
           .join("")}
       </div>
@@ -589,6 +625,7 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
       </div>
 
       <div class="chip-row">
+        <button type="button" class="btn btn-soft" data-action="switch-tab" data-tab="profile">Open Profile &amp; Saved</button>
         <button type="button" class="btn btn-soft" data-action="export-progress">Export Backup JSON</button>
         <button type="button" class="btn btn-danger-soft" data-action="confirm-clear-all">Clear Local Progress</button>
       </div>
@@ -596,37 +633,276 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
   `;
 }
 
-export function renderNameDetailModal(nameItem, isFavorite, nameCount = 0) {
-  const recommendedCount = nameItem.tasbih?.recommendedCounts?.[0] || 33;
+export function renderProfileView(data, state) {
+  const allDhikr = data.dhikrData.dhikr || [];
+  const allNames = data.namesData.names || [];
+  const allModes = data.gameModesData.gameModes || [];
+  const reflectionTracks = data.reflectionData?.tracks || [];
+
+  const favoriteNames = (state.favoriteNameIds || [])
+    .map((id) => allNames.find((n) => n.id === id))
+    .filter(Boolean);
+
+  const reflectionNotesEntries = Object.entries(state.reflectionNotes || {})
+    .filter(([, text]) => String(text || "").trim().length > 0)
+    .map(([key, text]) => {
+      const m = key.match(/^reflection-(.+)-step-(\d+)$/);
+      const dhikrId = m ? m[1] : "";
+      const stepNum = m ? Number(m[2]) : null;
+      const dhikrObj = allDhikr.find((d) => d.id === dhikrId);
+      return {
+        key,
+        dhikrId,
+        stepNum,
+        title: dhikrObj ? dhikrObj.transliteration : key,
+        text: String(text).trim()
+      };
+    });
+
+  const nameNotesEntries = Object.entries(state.nameNotes || {})
+    .filter(([, text]) => String(text || "").trim().length > 0)
+    .map(([idStr, text]) => {
+      const id = Number(idStr);
+      const item = allNames.find((n) => n.id === id);
+      return {
+        id,
+        title: item ? `#${item.id} ${item.transliteration} — ${item.translation}` : `Name #${idStr}`,
+        text: String(text).trim()
+      };
+    });
+
+  const dhikrProgress = allDhikr
+    .map((d) => ({
+      item: d,
+      count: state.countsByDhikr?.[d.id] || 0,
+      target: state.targetsByDhikr?.[d.id] ?? d.defaultTarget ?? 33
+    }))
+    .filter((row) => row.count > 0);
+
+  const reflectionProgress = allDhikr
+    .map((d) => {
+      const track = reflectionTracks.find((t) => t.dhikrId === d.id || t.id === d.visuals?.reflectionTrackId);
+      const count = state.reflectionCountsByDhikr?.[d.id] || 0;
+      const target = track?.recommendedTarget || d.defaultTarget || 33;
+      return { item: d, count, target };
+    })
+    .filter((row) => row.count > 0);
+
+  const gameProgress = allModes
+    .map((m) => ({
+      mode: m,
+      count: state.gameCounts?.[m.id] || 0,
+      target: state.targetsByDhikr?.[`game-${m.id}`] ?? m.defaultTarget ?? 33
+    }))
+    .filter((row) => row.count > 0);
+
+  const totalNotes = reflectionNotesEntries.length + nameNotesEntries.length;
+
+  return `
+    <section class="card" aria-label="Profile remembrance summary">
+      <div class="section-row" style="margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.05rem;">Your Sanctuary Profile</h2>
+          <p class="source-caption" style="margin:2px 0 0;">Saved names, contemplation notes &amp; offline progress</p>
+        </div>
+        <button type="button" class="btn btn-soft" style="min-height:38px;padding:6px 12px;font-size:0.78rem;" data-action="switch-tab" data-tab="settings">Settings</button>
+      </div>
+
+      <div class="profile-stats-grid">
+        <div class="profile-stat-card">
+          <span class="profile-stat-value">${state.totalRemembrances || 0}</span>
+          <span class="profile-stat-label">Total Remembrances</span>
+        </div>
+        <div class="profile-stat-card">
+          <span class="profile-stat-value">${state.sessionsCompleted || 0}</span>
+          <span class="profile-stat-label">Completed Cycles</span>
+        </div>
+        <div class="profile-stat-card">
+          <span class="profile-stat-value">${favoriteNames.length}</span>
+          <span class="profile-stat-label">Saved Names</span>
+        </div>
+        <div class="profile-stat-card">
+          <span class="profile-stat-value">${totalNotes}</span>
+          <span class="profile-stat-label">Saved Notes</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Saved 99 Names">
+      <div class="section-row" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:0.96rem;">Saved Names (${favoriteNames.length})</h3>
+        <button type="button" class="btn" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="switch-tab" data-tab="99-names">Browse Names</button>
+      </div>
+      ${
+        favoriteNames.length === 0
+          ? `<p class="source-caption" style="margin:0;">No Names saved yet. Open any Name in Asma al-Husna and tap Save Name &#9734;.</p>`
+          : `<div class="profile-list">
+               ${favoriteNames
+                 .map((n) => {
+                   const note = (state.nameNotes?.[n.id] || "").trim();
+                   return `
+                     <div class="profile-item-card">
+                       <div class="section-row">
+                         <div>
+                           <strong style="font-size:0.9rem;color:var(--primary);">#${n.id} ${escapeHtml(n.transliteration)}</strong>
+                           <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(n.translation)}</div>
+                         </div>
+                         <span class="arabic-text" dir="rtl" lang="ar" style="margin:0;font-size:calc(var(--arabic-size) * 0.86);">${escapeHtml(n.arabic.script)}</span>
+                       </div>
+                       ${note ? `<p style="margin:4px 0 0;font-size:0.82rem;color:var(--text);">${escapeHtml(note)}</p>` : ""}
+                       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+                         <button type="button" class="btn btn-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="open-name-detail" data-name-id="${n.id}">Open</button>
+                         <button type="button" class="btn btn-danger-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="remove-favorite-name" data-name-id="${n.id}">Remove</button>
+                       </div>
+                     </div>
+                   `;
+                 })
+                 .join("")}
+             </div>`
+      }
+    </section>
+
+    <section class="card" aria-label="Saved notes and reflection checkpoints">
+      <div class="section-row" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:0.96rem;">Saved Notes (${totalNotes})</h3>
+        <span class="section-label">Reflection &amp; Names</span>
+      </div>
+      ${
+        totalNotes === 0
+          ? `<p class="source-caption" style="margin:0;">No personal notes saved yet. Write a Reflection checkpoint note or save a contemplation note on any Name.</p>`
+          : `<div class="profile-list">
+               ${reflectionNotesEntries
+                 .map(
+                   (entry) => `
+                     <div class="profile-item-card">
+                       <div class="section-row">
+                         <strong style="font-size:0.86rem;color:var(--primary);">${escapeHtml(entry.title)}${entry.stepNum ? ` &middot; Step ${entry.stepNum}` : ""}</strong>
+                         <span class="dhikr-meta-badge">Reflection</span>
+                       </div>
+                       <p style="margin:2px 0;font-size:0.84rem;line-height:var(--body-lh);">${escapeHtml(entry.text)}</p>
+                       <div style="display:flex;justify-content:flex-end;gap:8px;">
+                         ${entry.dhikrId ? `<button type="button" class="btn btn-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="open-reflection-from-profile" data-dhikr-id="${escapeHtml(entry.dhikrId)}">Open Reflection</button>` : ""}
+                         <button type="button" class="btn btn-danger-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="delete-reflection-note" data-stage-key="${escapeHtml(entry.key)}">Delete</button>
+                       </div>
+                     </div>
+                   `
+                 )
+                 .join("")}
+               ${nameNotesEntries
+                 .map(
+                   (entry) => `
+                     <div class="profile-item-card">
+                       <div class="section-row">
+                         <strong style="font-size:0.86rem;color:var(--primary);">${escapeHtml(entry.title)}</strong>
+                         <span class="dhikr-meta-badge">99 Names</span>
+                       </div>
+                       <p style="margin:2px 0;font-size:0.84rem;line-height:var(--body-lh);">${escapeHtml(entry.text)}</p>
+                       <div style="display:flex;justify-content:flex-end;gap:8px;">
+                         <button type="button" class="btn btn-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="open-name-detail" data-name-id="${entry.id}">Open Name</button>
+                         <button type="button" class="btn btn-danger-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="delete-name-note" data-name-id="${entry.id}">Delete</button>
+                       </div>
+                     </div>
+                   `
+                 )
+                 .join("")}
+             </div>`
+      }
+    </section>
+
+    <section class="card" aria-label="Saved dhikr and reflection progress">
+      <div class="section-row" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:0.96rem;">Dhikr &amp; Visual Progress</h3>
+        <span class="section-label">${dhikrProgress.length + reflectionProgress.length + gameProgress.length} active</span>
+      </div>
+      ${
+        dhikrProgress.length + reflectionProgress.length + gameProgress.length === 0
+          ? `<p class="source-caption" style="margin:0;">Start counting in Dhikr, Game Mode, or Reflection to see your saved progress here.</p>`
+          : `<div class="profile-list">
+               ${dhikrProgress
+                 .map(({ item, count, target }) => {
+                   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+                   return `
+                     <div class="profile-item-card">
+                       <div class="section-row">
+                         <strong style="font-size:0.86rem;">${escapeHtml(item.transliteration)}</strong>
+                         <span class="dhikr-meta-badge">Dhikr &middot; ${count}/${target}</span>
+                       </div>
+                       <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+                       <div style="display:flex;justify-content:flex-end;">
+                         <button type="button" class="btn btn-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="resume-dhikr-from-profile" data-dhikr-id="${escapeHtml(item.id)}">Resume</button>
+                       </div>
+                     </div>
+                   `;
+                 })
+                 .join("")}
+               ${reflectionProgress
+                 .map(({ item, count, target }) => {
+                   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+                   return `
+                     <div class="profile-item-card">
+                       <div class="section-row">
+                         <strong style="font-size:0.86rem;">${escapeHtml(item.transliteration)}</strong>
+                         <span class="dhikr-meta-badge">Reflection &middot; ${count}/${target}</span>
+                       </div>
+                       <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+                       <div style="display:flex;justify-content:flex-end;">
+                         <button type="button" class="btn btn-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="open-reflection-from-profile" data-dhikr-id="${escapeHtml(item.id)}">Resume</button>
+                       </div>
+                     </div>
+                   `;
+                 })
+                 .join("")}
+               ${gameProgress
+                 .map(({ mode, count, target }) => {
+                   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+                   return `
+                     <div class="profile-item-card">
+                       <div class="section-row">
+                         <strong style="font-size:0.86rem;">${escapeHtml(mode.name)}</strong>
+                         <span class="dhikr-meta-badge">Game &middot; ${count}/${target}</span>
+                       </div>
+                       <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+                       <div style="display:flex;justify-content:flex-end;">
+                         <button type="button" class="btn btn-soft" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(mode.id)}">Resume</button>
+                       </div>
+                     </div>
+                   `;
+                 })
+                 .join("")}
+             </div>`
+      }
+    </section>
+  `;
+}
+
+export function renderNameDetailModal(nameItem, isFavorite, savedNote = "") {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;">
       ${renderNameMotifSVG(nameItem, 96, `-modal-${nameItem.id}`)}
       <span class="meta-badge">Asma al-Husna #${nameItem.id}</span>
-      <div class="arabic-text" dir="rtl" lang="ar" style="font-size:2.35rem;margin:2px 0;">${escapeHtml(nameItem.arabic.script)}</div>
+      <div class="arabic-text name-detail-arabic" dir="rtl" lang="ar">${escapeHtml(nameItem.arabic.script)}</div>
       <div style="font-size:1.18rem;font-weight:700;color:var(--primary);">${escapeHtml(nameItem.transliteration)}</div>
       <div style="font-size:0.96rem;color:var(--text-muted);">${escapeHtml(nameItem.translation)}</div>
     </div>
 
     <div class="card" style="background:var(--bg-subtle);box-shadow:none;">
       <div class="section-label">Meaning &amp; Tafsir</div>
-      <p style="margin:6px 0 0;font-size:0.88rem;line-height:1.58;">${escapeHtml(nameItem.tafsir)}</p>
+      <p style="margin:6px 0 0;font-size:0.88rem;line-height:var(--body-lh);">${escapeHtml(nameItem.tafsir)}</p>
     </div>
 
     <div class="card" style="background:var(--primary-soft);border-color:rgba(102,194,163,0.28);box-shadow:none;">
       <div class="section-label" style="color:var(--primary);">Quiet Contemplation</div>
-      <p style="margin:6px 0 0;font-size:0.88rem;line-height:1.58;">${escapeHtml(nameItem.reflection)}</p>
+      <p style="margin:6px 0 0;font-size:0.88rem;line-height:var(--body-lh);">${escapeHtml(nameItem.reflection)}</p>
     </div>
 
     <div class="card" style="background:var(--bg-inset);box-shadow:none;">
-      <div class="section-row" style="margin-bottom:8px;">
-        <span class="section-label">Asma al-Husna Remembrance</span>
-        <span class="section-label">${nameCount} / ${recommendedCount}</span>
+      <div class="section-row" style="margin-bottom:4px;">
+        <span class="section-label">Personal Note</span>
+        <span class="source-caption">Saved in Profile</span>
       </div>
-      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
-        <button type="button" class="btn btn-primary" data-action="increment-name-count" data-name-id="${nameItem.id}">
-          Ya ${escapeHtml(nameItem.transliteration)} (${nameCount})
-        </button>
-        <button type="button" class="btn btn-danger-soft" data-action="reset-name-count" data-name-id="${nameItem.id}" ${nameCount <= 0 ? "disabled" : ""}>Reset</button>
+      <textarea class="reflection-note-input" id="nameNoteInput" data-name-id="${nameItem.id}" placeholder="Write a quiet reflection or note on ${escapeHtml(nameItem.transliteration)}…">${escapeHtml(savedNote)}</textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn btn-soft" style="min-height:38px;padding:6px 14px;" data-action="save-name-note" data-name-id="${nameItem.id}">Save Note</button>
       </div>
     </div>
 

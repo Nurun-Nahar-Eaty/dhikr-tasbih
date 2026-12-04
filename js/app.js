@@ -1,6 +1,7 @@
 import {
   DEFAULT_STATE,
   clearAllSavedProgress,
+  deleteReflectionCheckpoint,
   getReflectionCheckpoints,
   loadLocalState,
   saveLocalState,
@@ -15,6 +16,7 @@ import {
   renderGameModeView,
   renderNameDetailModal,
   renderNamesView,
+  renderProfileView,
   renderReflectionView,
   renderSettingsView
 } from "./views.js";
@@ -31,6 +33,7 @@ const app = {
 const els = {
   viewContainer: document.getElementById("viewContainer"),
   headerSubtitle: document.getElementById("headerSubtitle"),
+  profileNavBtn: document.getElementById("profileNavBtn"),
   motionToggleBtn: document.getElementById("motionToggleBtn"),
   motionToggleLabel: document.getElementById("motionToggleLabel"),
   installAppBtn: document.getElementById("installAppBtn"),
@@ -67,14 +70,26 @@ function applyPreferencesToDOM() {
   els.motionToggleLabel.textContent = reduced ? "Motion Off" : "Motion On";
 
   if (app.data?.appConfig?.typography) {
-    const scale = app.data.appConfig.typography.arabicFontSizeScale.find(
+    const typography = app.data.appConfig.typography;
+    const scale = typography.arabicFontSizeScale.find(
       (s) => s.id === app.state.settings.arabicFontSize
     );
-    const lh = app.data.appConfig.typography.lineHeightPresets.find(
+    const contentScale = (typography.contentFontSizeScale || []).find(
+      (s) => s.id === (app.state.settings.contentFontSize || "medium")
+    );
+    const lh = typography.lineHeightPresets.find(
       (l) => l.id === app.state.settings.lineHeight
     );
+    if (contentScale) {
+      document.documentElement.style.setProperty("--base-font-size", `${contentScale.px}px`);
+      document.documentElement.style.setProperty("--content-scale", String(contentScale.scale));
+    }
     if (scale) document.documentElement.style.setProperty("--arabic-size", `${scale.rem}rem`);
-    if (lh) document.documentElement.style.setProperty("--arabic-lh", String(lh.value));
+    if (lh) {
+      document.documentElement.style.setProperty("--arabic-lh", String(lh.value));
+      const bodyLh = (1.22 + (lh.value - 1.5) * 0.65).toFixed(2);
+      document.documentElement.style.setProperty("--body-lh", bodyLh);
+    }
   }
 }
 
@@ -120,9 +135,17 @@ function updateNavUI() {
     "game-mode": "Calm Visual Progression",
     reflection: "Meaning & Guided Reflection",
     "99-names": "Asma al-Husna",
-    settings: "Theme, Beads & Accessibility"
+    settings: "Theme, Beads & Fonts",
+    profile: "Saved Names, Notes & Progress"
   };
   els.headerSubtitle.textContent = subtitles[app.state.activeTab] || "Calm Remembrance";
+
+  const isProfile = app.state.activeTab === "profile";
+  if (els.profileNavBtn) {
+    els.profileNavBtn.classList.toggle("is-active", isProfile);
+    if (isProfile) els.profileNavBtn.setAttribute("aria-current", "page");
+    else els.profileNavBtn.removeAttribute("aria-current");
+  }
 
   els.navItems.forEach((btn) => {
     const active = btn.dataset.tab === app.state.activeTab;
@@ -149,6 +172,9 @@ function renderCurrentTab(preserveFocus = false) {
       break;
     case "settings":
       html = renderSettingsView(app.data, app.state, isEffectiveReduceMotion());
+      break;
+    case "profile":
+      html = renderProfileView(app.data, app.state);
       break;
     case "dhikr":
     default:
@@ -517,40 +543,22 @@ async function handleAction(el) {
       const item = app.data.namesData.names.find((n) => n.id === id);
       if (item) {
         const fav = app.state.favoriteNameIds.includes(id);
-        const count = app.state.nameContemplations?.[id] || 0;
-        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, count));
+        const savedNote = app.state.nameNotes?.[id] || "";
+        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, savedNote));
       }
       break;
     }
 
-    case "increment-name-count": {
+    case "save-name-note": {
       const id = Number(el.dataset.nameId);
-      const item = app.data.namesData.names.find((n) => n.id === id);
-      if (item) {
-        app.state.nameContemplations = app.state.nameContemplations || {};
-        const next = (app.state.nameContemplations[id] || 0) + 1;
-        app.state.nameContemplations[id] = next;
-        const target = item.tasbih?.recommendedCounts?.[0] || 33;
-        handleCountFeedback(next, target);
-        saveLocalState(app.state);
-        const fav = app.state.favoriteNameIds.includes(id);
-        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, next));
-        renderCurrentTab(false);
-      }
-      break;
-    }
-
-    case "reset-name-count": {
-      const id = Number(el.dataset.nameId);
-      const item = app.data.namesData.names.find((n) => n.id === id);
-      if (item) {
-        app.state.nameContemplations = app.state.nameContemplations || {};
-        app.state.nameContemplations[id] = 0;
-        saveLocalState(app.state);
-        const fav = app.state.favoriteNameIds.includes(id);
-        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, 0));
-        renderCurrentTab(false);
-      }
+      const input = document.getElementById("nameNoteInput");
+      const text = input?.value?.trim() || "";
+      app.state.nameNotes = app.state.nameNotes || {};
+      if (text) app.state.nameNotes[id] = text;
+      else delete app.state.nameNotes[id];
+      saveLocalState(app.state);
+      renderCurrentTab(false);
+      showToast(text ? "Name note saved in Profile." : "Name note cleared.");
       break;
     }
 
@@ -562,9 +570,52 @@ async function handleAction(el) {
         : [...app.state.favoriteNameIds, id];
       saveLocalState(app.state);
       const item = app.data.namesData.names.find((n) => n.id === id);
-      const count = app.state.nameContemplations?.[id] || 0;
-      if (item) openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, !exists, count));
+      const savedNote = app.state.nameNotes?.[id] || "";
+      if (item) openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, !exists, savedNote));
       renderCurrentTab(false);
+      break;
+    }
+
+    case "remove-favorite-name": {
+      const id = Number(el.dataset.nameId);
+      app.state.favoriteNameIds = app.state.favoriteNameIds.filter((x) => x !== id);
+      persistAndRender(false);
+      showToast("Removed from Saved Names.");
+      break;
+    }
+
+    case "delete-name-note": {
+      const id = Number(el.dataset.nameId);
+      if (app.state.nameNotes) delete app.state.nameNotes[id];
+      persistAndRender(false);
+      showToast("Name note deleted.");
+      break;
+    }
+
+    case "delete-reflection-note": {
+      const key = el.dataset.stageKey;
+      if (key && app.state.reflectionNotes) {
+        delete app.state.reflectionNotes[key];
+      }
+      if (key) await deleteReflectionCheckpoint(key);
+      persistAndRender(false);
+      showToast("Reflection note deleted.");
+      break;
+    }
+
+    case "open-reflection-from-profile": {
+      app.state.activeReflectionDhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
+      app.state.activeTab = "reflection";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      break;
+    }
+
+    case "resume-dhikr-from-profile": {
+      app.state.activeDhikrId = el.dataset.dhikrId || app.state.activeDhikrId;
+      app.state.activeTab = "dhikr";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
       break;
     }
 
@@ -614,6 +665,12 @@ async function handleAction(el) {
 
     case "set-arabic-size": {
       app.state.settings.arabicFontSize = el.dataset.size;
+      persistAndRender(false);
+      break;
+    }
+
+    case "set-content-size": {
+      app.state.settings.contentFontSize = el.dataset.size;
       persistAndRender(false);
       break;
     }
