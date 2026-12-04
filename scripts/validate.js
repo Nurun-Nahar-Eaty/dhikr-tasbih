@@ -1,0 +1,203 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { renderGameSceneSVG, renderNameMotifSVG, renderReflectionVisualSVG } from "../js/svg-scenes.js";
+import { renderBeadRailSVG, renderBeadSwatchSVG } from "../js/tasbih-beads.js";
+import {
+  renderDhikrView,
+  renderGameModeView,
+  renderNameDetailModal,
+  renderNamesView,
+  renderReflectionView,
+  renderSettingsView
+} from "../js/views.js";
+
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// 1. Verify required JSON files parse cleanly
+const jsonFiles = [
+  "manifest.webmanifest",
+  "data/app-config.json",
+  "data/asmaul_husna_99.json",
+  "data/dhikr.json",
+  "data/game-modes.json",
+  "data/reflection.json",
+  "data/tasbih-beads.json",
+  "data/visual-themes.json"
+];
+
+const parsed = {};
+for (const rel of jsonFiles) {
+  const full = path.join(rootDir, rel);
+  assert.ok(fs.existsSync(full), `Missing file: ${rel}`);
+  parsed[rel] = JSON.parse(fs.readFileSync(full, "utf8"));
+}
+
+// 2. Verify sw.js PRECACHE_ASSETS match files on disk
+const swText = fs.readFileSync(path.join(rootDir, "sw.js"), "utf8");
+const matches = [...swText.matchAll(/"(\.\/[^"]+)"/g)].map((m) => m[1]);
+for (const asset of matches) {
+  if (asset === "./") continue;
+  const target = path.join(rootDir, asset.replace(/^\.\//, ""));
+  assert.ok(fs.existsSync(target), `Pre-cached asset missing on disk: ${asset}`);
+}
+
+// 3. Cross-file schema integrity checks
+const appCfg = parsed["data/app-config.json"];
+assert.equal(appCfg.ui?.defaultTheme, "dark");
+assert.ok(appCfg.storageKeys?.settings && appCfg.storageKeys?.reflectionCheckpoints);
+assert.ok(appCfg.offlineCache.coreDataFiles.includes("/data/asmaul_husna_99.json"));
+assert.ok(appCfg.offlineCache.coreDataFiles.includes("/data/reflection.json"));
+
+const names = parsed["data/asmaul_husna_99.json"].names;
+assert.equal(names.length, 99, "Expected 99 names");
+assert.equal(new Set(names.map((n) => n.slug)).size, 99, "Slugs must be unique");
+assert.equal(names.find((n) => n.id === 65)?.slug, "al-majid-noble");
+assert.equal(names.find((n) => n.id === 11)?.arabic.plain, "الخالق");
+assert.equal(names.find((n) => n.id === 80)?.arabic.script, "التَّوَّابُ");
+assert.equal(names.find((n) => n.id === 80)?.arabic.plain, "التواب");
+assert.equal(names.find((n) => n.id === 83)?.arabic.script, "الرَّءُوفُ");
+assert.equal(names.find((n) => n.id === 83)?.arabic.plain, "الرءوف");
+
+const vt = parsed["data/visual-themes.json"];
+assert.ok(!JSON.stringify(vt).includes("Al-Mizan"), "Al-Mizan must be removed");
+const motifIds = new Set(vt.nameVisualMotifs.map((m) => m.id));
+for (const n of names) {
+  assert.ok(n.tags?.length > 0 && n.searchKeywords?.length > 0, `Missing metadata on #${n.id}`);
+  assert.ok(motifIds.has(n.visual?.motifId), `Unknown motifId ${n.visual?.motifId} on #${n.id}`);
+  assert.ok(n.tasbih?.recommendedCounts?.length > 0 && n.tasbih?.defaultGameTheme, `Missing tasbih info on #${n.id}`);
+}
+
+const beadsCfg = parsed["data/tasbih-beads.json"];
+assert.equal(beadsCfg.showBeadLabelOnCounter, false);
+assert.ok(Array.isArray(beadsCfg.hapticPatterns) && beadsCfg.hapticPatterns.every((p) => p.id && p.label));
+assert.ok(Array.isArray(beadsCfg.soundPresets) && beadsCfg.soundPresets.every((p) => p.id && p.label));
+
+const dhikrList = parsed["data/dhikr.json"].dhikr;
+const reflectionTracks = parsed["data/reflection.json"].tracks;
+assert.equal(reflectionTracks.length, dhikrList.length, "Reflection tracks must cover every dhikr");
+
+const reflectionById = new Map(reflectionTracks.map((t) => [t.id, t]));
+for (const d of dhikrList) {
+  assert.ok(!d.source.reference.includes("VERIFY_SOURCE"), `VERIFY_SOURCE still inside reference for ${d.id}`);
+  assert.ok(!d.transliteration.includes("...") && !d.translation.includes("..."), `Truncation remains on ${d.id}`);
+  const track = reflectionById.get(d.visuals?.reflectionTrackId);
+  assert.ok(track && track.dhikrId === d.id, `Missing reflection track for ${d.id}`);
+  assert.ok(track.meaningSummary && track.waves?.length > 0 && track.steps?.every((s) => s.visualCue));
+}
+
+// 4. Verify all 5 Game Mode SVGs & layerProgression rules
+for (const mode of parsed["data/game-modes.json"].gameModes) {
+  assert.ok(Array.isArray(mode.layerProgressions) && mode.layerProgressions.length === mode.svgLayerIds.length);
+  for (const count of [0, 33, 100]) {
+    const svg = renderGameSceneSVG(mode, count, mode.defaultTarget || 100);
+    assert.ok(svg.includes("<svg"), `Missing <svg> for mode ${mode.id}`);
+    for (const layerId of mode.svgLayerIds) {
+      assert.ok(svg.includes(`id="${layerId}"`), `Missing layer ${layerId} in mode ${mode.id}`);
+    }
+  }
+}
+
+// 5. Verify all 6 bead styles & divider rendering
+for (const bead of beadsCfg.beadStyles) {
+  const rail = renderBeadRailSVG(bead, 33, 33);
+  const swatch = renderBeadSwatchSVG(bead);
+  assert.ok(rail.includes("<svg") && swatch.includes("<svg"), `Invalid bead SVG for ${bead.id}`);
+}
+
+// 6. Verify all 99 names render motifs cleanly
+for (const n of names) {
+  const motif = renderNameMotifSVG(n, 48);
+  assert.ok(motif.includes("<svg"), `Invalid motif SVG for #${n.id}`);
+}
+
+// 7. Verify UI renderers satisfy UX constraints
+const mockData = {
+  appConfig: appCfg,
+  dhikrData: parsed["data/dhikr.json"],
+  gameModesData: parsed["data/game-modes.json"],
+  beadsData: beadsCfg,
+  visualThemesData: vt,
+  namesData: parsed["data/asmaul_husna_99.json"],
+  reflectionData: parsed["data/reflection.json"]
+};
+
+const mockState = {
+  activeTab: "dhikr",
+  activeDhikrId: "tasbih-subhanallah",
+  activeGameModeId: "garden",
+  activeBeadId: "olive-wood",
+  activeCategoryFilter: "all",
+  activeTagFilter: "all",
+  countsByDhikr: { "tasbih-subhanallah": 33 },
+  targetsByDhikr: { "tasbih-subhanallah": 33 },
+  gameCounts: { garden: 33 },
+  activeReflectionDhikrId: "tasbih-alhamdulillah",
+  reflectionCountsByDhikr: { "tasbih-alhamdulillah": 15 },
+  reflectionNotes: {},
+  nameContemplations: { 1: 12 },
+  totalRemembrances: 61,
+  sessionsCompleted: 1,
+  settings: {
+    theme: "dark",
+    soundPreset: "soft-wood-click",
+    soundEnabled: true,
+    hapticEnabled: true,
+    hapticPreset: "gentle-tap",
+    arabicFontSize: "medium",
+    lineHeight: "comfortable",
+    showTransliteration: true,
+    showTranslation: true,
+    reduceMotion: false,
+    highContrast: false,
+    screenReaderAnnouncements: true
+  },
+  namesSearchQuery: "mercy",
+  namesTagFilter: "all",
+  favoriteNameIds: [1]
+};
+
+const dhikrHtml = renderDhikrView(mockData, mockState);
+assert.ok(dhikrHtml.includes("tasbih-stage"));
+assert.ok(!dhikrHtml.includes("Olive Wood"), "Counter must not show bead material label");
+
+assert.ok(renderGameModeView(mockData, mockState).includes("scene-shell"));
+
+// Verify every single dhikr renders a valid Reflection tab + visual SVG
+for (const d of dhikrList) {
+  const s = { ...mockState, activeReflectionDhikrId: d.id };
+  const reflHtml = renderReflectionView(mockData, s);
+  assert.ok(reflHtml.includes("reflection-card") && reflHtml.includes("reflection-visual-frame"));
+  assert.ok(renderReflectionVisualSVG(reflectionById.get(d.visuals.reflectionTrackId), 10, 33).includes("<svg"));
+}
+
+const namesHtml = renderNamesView(mockData, mockState);
+const modalHtml = renderNameDetailModal(names[0], true, 12);
+assert.ok(namesHtml.includes("names-grid"));
+assert.ok(!/dhikr/i.test(namesHtml), "99 Names view must not call Names dhikr");
+assert.ok(!/dhikr/i.test(modalHtml), "99 Names modal must not call Names dhikr");
+assert.ok(modalHtml.includes(names[0].transliteration));
+
+const settingsHtml = renderSettingsView(mockData, mockState, false);
+assert.ok(settingsHtml.includes("bead-grid") && settingsHtml.includes("Calm Night (Dark)"));
+
+console.log(
+  JSON.stringify(
+    {
+      status: "ok",
+      jsonFilesValidated: jsonFiles.length,
+      precacheAssetsVerified: matches.length,
+      gameModesVerified: parsed["data/game-modes.json"].gameModes.length,
+      beadStylesVerified: beadsCfg.beadStyles.length,
+      namesMotifsVerified: names.length,
+      dhikrItemsVerified: dhikrList.length,
+      reflectionTracksVerified: reflectionTracks.length,
+      needsManualSourceVerification: dhikrList
+        .filter((d) => d.source.needsVerification)
+        .map((d) => `${d.id} (${d.source.collection} ${d.source.reference})`)
+    },
+    null,
+    2
+  )
+);

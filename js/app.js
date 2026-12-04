@@ -1,0 +1,816 @@
+import {
+  DEFAULT_STATE,
+  clearAllSavedProgress,
+  getReflectionCheckpoints,
+  loadLocalState,
+  saveLocalState,
+  saveReflectionCheckpoint
+} from "./storage.js";
+import { playTasbihSound, triggerHaptic } from "./audio-haptics.js";
+import { animateBeadStep, renderBeadRailSVG } from "./tasbih-beads.js";
+import { renderReflectionVisualSVG } from "./svg-scenes.js";
+import {
+  escapeHtml,
+  renderDhikrView,
+  renderGameModeView,
+  renderNameDetailModal,
+  renderNamesView,
+  renderReflectionView,
+  renderSettingsView
+} from "./views.js";
+
+const osReduceMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const app = {
+  state: loadLocalState(),
+  data: null,
+  deferredInstallPrompt: null,
+  toastTimer: null
+};
+
+const els = {
+  viewContainer: document.getElementById("viewContainer"),
+  headerSubtitle: document.getElementById("headerSubtitle"),
+  motionToggleBtn: document.getElementById("motionToggleBtn"),
+  motionToggleLabel: document.getElementById("motionToggleLabel"),
+  installAppBtn: document.getElementById("installAppBtn"),
+  offlineBadge: document.getElementById("offlineBadge"),
+  modalOverlay: document.getElementById("modalOverlay"),
+  modalTitle: document.getElementById("modalTitle"),
+  modalBody: document.getElementById("modalBody"),
+  modalCloseBtn: document.getElementById("modalCloseBtn"),
+  toastBanner: document.getElementById("toastBanner"),
+  srAnnouncer: document.getElementById("srAnnouncer"),
+  navItems: Array.from(document.querySelectorAll(".bottom-nav .nav-item"))
+};
+
+function isEffectiveReduceMotion() {
+  if (app.state.settings.reduceMotion === true) return true;
+  if (app.state.settings.reduceMotion === false) return false;
+  return osReduceMotionMedia.matches;
+}
+
+function applyPreferencesToDOM() {
+  const reduced = isEffectiveReduceMotion();
+  const theme = app.state.settings.theme || app.data?.appConfig?.ui?.defaultTheme || "dark";
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.reduceMotion = String(reduced);
+  document.documentElement.dataset.contrast =
+    app.state.settings.highContrast || theme === "high-contrast" ? "high" : "normal";
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute("content", theme === "light" ? "#f6f3ec" : "#0e1430");
+  }
+
+  els.motionToggleBtn.setAttribute("aria-pressed", String(reduced));
+  els.motionToggleLabel.textContent = reduced ? "Motion Off" : "Motion On";
+
+  if (app.data?.appConfig?.typography) {
+    const scale = app.data.appConfig.typography.arabicFontSizeScale.find(
+      (s) => s.id === app.state.settings.arabicFontSize
+    );
+    const lh = app.data.appConfig.typography.lineHeightPresets.find(
+      (l) => l.id === app.state.settings.lineHeight
+    );
+    if (scale) document.documentElement.style.setProperty("--arabic-size", `${scale.rem}rem`);
+    if (lh) document.documentElement.style.setProperty("--arabic-lh", String(lh.value));
+  }
+}
+
+function showToast(message) {
+  if (!message) return;
+  els.toastBanner.textContent = message;
+  els.toastBanner.classList.remove("hidden");
+  clearTimeout(app.toastTimer);
+  app.toastTimer = setTimeout(() => {
+    els.toastBanner.classList.add("hidden");
+  }, 2800);
+}
+
+function announceSR(text) {
+  if (!app.state.settings.screenReaderAnnouncements) return;
+  els.srAnnouncer.textContent = "";
+  requestAnimationFrame(() => {
+    els.srAnnouncer.textContent = text;
+  });
+}
+
+function openModal(title, html) {
+  els.modalTitle.textContent = title;
+  els.modalBody.innerHTML = html;
+  els.modalOverlay.classList.remove("hidden");
+  els.modalCloseBtn.focus();
+}
+
+function closeModal() {
+  els.modalOverlay.classList.add("hidden");
+  els.modalBody.innerHTML = "";
+}
+
+function persistAndRender(skipRouteScroll = true) {
+  saveLocalState(app.state);
+  applyPreferencesToDOM();
+  renderCurrentTab(skipRouteScroll);
+}
+
+function updateNavUI() {
+  const subtitles = {
+    dhikr: "Digital Tasbih & Adhkar",
+    "game-mode": "Calm Visual Progression",
+    reflection: "Meaning & Guided Reflection",
+    "99-names": "Asma al-Husna",
+    settings: "Theme, Beads & Accessibility"
+  };
+  els.headerSubtitle.textContent = subtitles[app.state.activeTab] || "Calm Remembrance";
+
+  els.navItems.forEach((btn) => {
+    const active = btn.dataset.tab === app.state.activeTab;
+    btn.classList.toggle("is-active", active);
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  });
+}
+
+function renderCurrentTab(preserveFocus = false) {
+  if (!app.data) return;
+  updateNavUI();
+
+  let html = "";
+  switch (app.state.activeTab) {
+    case "game-mode":
+      html = renderGameModeView(app.data, app.state);
+      break;
+    case "reflection":
+      html = renderReflectionView(app.data, app.state);
+      break;
+    case "99-names":
+      html = renderNamesView(app.data, app.state);
+      break;
+    case "settings":
+      html = renderSettingsView(app.data, app.state, isEffectiveReduceMotion());
+      break;
+    case "dhikr":
+    default:
+      html = renderDhikrView(app.data, app.state);
+      break;
+  }
+
+  const prevFocusId = preserveFocus ? document.activeElement?.id : null;
+  const prevCursorPos =
+    prevFocusId === "namesSearchInput" && document.activeElement instanceof HTMLInputElement
+      ? document.activeElement.selectionStart
+      : null;
+
+  els.viewContainer.innerHTML = html;
+
+  if (prevFocusId) {
+    const target = document.getElementById(prevFocusId);
+    if (target) {
+      target.focus({ preventScroll: true });
+      if (prevCursorPos !== null && target instanceof HTMLInputElement) {
+        target.setSelectionRange(prevCursorPos, prevCursorPos);
+      }
+    }
+  }
+}
+
+function updateDhikrCounterInPlace(dhikrObj, count, target, direction = 1) {
+  const railEl = document.getElementById("dhikrBeadRail");
+  const countEl = document.getElementById("dhikrCountNum");
+  const targetEl = document.getElementById("dhikrCountTarget");
+  const fillEl = document.getElementById("dhikrProgressFill");
+  const pctEl = document.getElementById("dhikrPercentLabel");
+  const padEl = document.getElementById("dhikrTapPad");
+  const undoBtn = document.getElementById("dhikrUndoBtn");
+  const resetBtn = document.getElementById("dhikrResetBtn");
+
+  if (!railEl || !countEl) {
+    renderCurrentTab(true);
+    return;
+  }
+
+  const beadStyle =
+    app.data.beadsData.beadStyles.find((b) => b.id === app.state.activeBeadId) || app.data.beadsData.beadStyles[0];
+  const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+  const isAtMilestone = count > 0 && (count % 33 === 0 || count === 100 || count === target);
+
+  railEl.classList.toggle("is-milestone", isAtMilestone);
+  railEl.innerHTML = renderBeadRailSVG(beadStyle, count, target);
+  animateBeadStep(railEl, direction, isEffectiveReduceMotion());
+
+  countEl.textContent = String(count);
+  if (targetEl) targetEl.textContent = `of ${target}`;
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (padEl) {
+    padEl.setAttribute(
+      "aria-label",
+      `Tap to count ${dhikrObj?.transliteration || "dhikr"}. Current count ${count} of ${target}.`
+    );
+  }
+  if (undoBtn) undoBtn.disabled = count <= 0;
+  if (resetBtn) resetBtn.disabled = count <= 0;
+}
+
+function handleCountFeedback(newCount, target) {
+  const { hapticPatterns, soundPresets } = app.data.beadsData;
+  const isTargetReached = target > 0 && newCount === target;
+  const is33Milestone = newCount > 0 && newCount % 33 === 0;
+
+  if (isTargetReached && target >= 100) {
+    triggerHaptic("completion-100", hapticPatterns, app.state.settings.hapticEnabled);
+    playTasbihSound(app.state.settings.soundPreset, soundPresets, app.state.settings.soundEnabled, true);
+    app.state.sessionsCompleted = (app.state.sessionsCompleted || 0) + 1;
+    showToast(`Completed ${target}. May your heart find calm.`);
+    announceSR(`Completed ${target} remembrances`);
+  } else if (isTargetReached || is33Milestone) {
+    triggerHaptic("milestone-33", hapticPatterns, app.state.settings.hapticEnabled);
+    playTasbihSound(app.state.settings.soundPreset, soundPresets, app.state.settings.soundEnabled, true);
+    if (isTargetReached) {
+      app.state.sessionsCompleted = (app.state.sessionsCompleted || 0) + 1;
+      showToast(`Target ${target} reached.`);
+      announceSR(`Target ${target} reached`);
+    } else {
+      showToast(`Milestone ${newCount} reached.`);
+      announceSR(`Milestone ${newCount} reached`);
+    }
+  } else {
+    triggerHaptic(app.state.settings.hapticPreset || "gentle-tap", hapticPatterns, app.state.settings.hapticEnabled);
+    playTasbihSound(app.state.settings.soundPreset, soundPresets, app.state.settings.soundEnabled, false);
+    if (newCount % 5 === 0) {
+      announceSR(`Count ${newCount} of ${target}`);
+    }
+  }
+}
+
+async function handleAction(el) {
+  const action = el.dataset.action;
+  if (!action) return;
+
+  switch (action) {
+    case "switch-tab": {
+      app.state.activeTab = el.dataset.tab || "dhikr";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      break;
+    }
+
+    case "increment-dhikr": {
+      const id = el.dataset.dhikrId;
+      const next = (app.state.countsByDhikr[id] || 0) + 1;
+      const dhikrObj = app.data.dhikrData.dhikr.find((d) => d.id === id);
+      const target = app.state.targetsByDhikr[id] ?? dhikrObj?.defaultTarget ?? 33;
+      app.state.countsByDhikr[id] = next;
+      app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
+      handleCountFeedback(next, target);
+      saveLocalState(app.state);
+      updateDhikrCounterInPlace(dhikrObj, next, target, 1);
+      break;
+    }
+
+    case "undo-dhikr": {
+      const id = el.dataset.dhikrId;
+      const curr = app.state.countsByDhikr[id] || 0;
+      if (curr > 0) {
+        const next = curr - 1;
+        const dhikrObj = app.data.dhikrData.dhikr.find((d) => d.id === id);
+        const target = app.state.targetsByDhikr[id] ?? dhikrObj?.defaultTarget ?? 33;
+        app.state.countsByDhikr[id] = next;
+        saveLocalState(app.state);
+        updateDhikrCounterInPlace(dhikrObj, next, target, -1);
+      }
+      break;
+    }
+
+    case "confirm-reset-dhikr": {
+      const id = el.dataset.dhikrId;
+      openModal(
+        "Reset Counter?",
+        `<p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Reset current count for this dhikr back to 0? Your overall remembrance total stays preserved.</p>
+         <div style="display:flex;justify-content:flex-end;gap:8px;">
+           <button type="button" class="btn" data-action="close-modal">Cancel</button>
+           <button type="button" class="btn btn-danger-soft" data-action="execute-reset-dhikr" data-dhikr-id="${escapeHtml(id)}">Reset to 0</button>
+         </div>`
+      );
+      break;
+    }
+
+    case "execute-reset-dhikr": {
+      const id = el.dataset.dhikrId;
+      app.state.countsByDhikr[id] = 0;
+      closeModal();
+      persistAndRender(false);
+      break;
+    }
+
+    case "set-target": {
+      const id = el.dataset.dhikrId;
+      const targetVal = Number(el.dataset.target);
+      if (Number.isFinite(targetVal) && targetVal > 0) {
+        app.state.targetsByDhikr[id] = targetVal;
+        persistAndRender(true);
+      }
+      break;
+    }
+
+    case "open-custom-target": {
+      const id = el.dataset.dhikrId;
+      const currentTarget = app.state.targetsByDhikr[id] || 33;
+      openModal(
+        "Set Custom Target",
+        `<form id="customTargetForm" style="display:flex;flex-direction:column;gap:12px;">
+           <label style="font-size:0.86rem;font-weight:600;">Target count (1 to 10000):
+             <input id="customTargetInput" type="number" min="1" max="10000" value="${currentTarget}" required style="margin-top:6px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-subtle);" />
+           </label>
+           <div style="display:flex;justify-content:flex-end;gap:8px;">
+             <button type="button" class="btn" data-action="close-modal">Cancel</button>
+             <button type="submit" class="btn btn-primary" data-dhikr-id="${escapeHtml(id)}">Apply Target</button>
+           </div>
+         </form>`
+      );
+      document.getElementById("customTargetForm")?.addEventListener("submit", (evt) => {
+        evt.preventDefault();
+        const val = Number(document.getElementById("customTargetInput")?.value);
+        if (Number.isFinite(val) && val >= 1 && val <= 10000) {
+          app.state.targetsByDhikr[id] = Math.round(val);
+          closeModal();
+          persistAndRender(false);
+        }
+      });
+      break;
+    }
+
+    case "filter-category": {
+      app.state.activeCategoryFilter = el.dataset.category || "all";
+      persistAndRender(false);
+      break;
+    }
+
+    case "filter-dhikr-tag": {
+      app.state.activeTagFilter = el.dataset.tag || "all";
+      persistAndRender(false);
+      break;
+    }
+
+    case "select-dhikr": {
+      app.state.activeDhikrId = el.dataset.dhikrId;
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: isEffectiveReduceMotion() ? "instant" : "smooth" });
+      break;
+    }
+
+    case "pair-reflection": {
+      app.state.activeReflectionDhikrId = el.dataset.dhikrId || app.state.activeDhikrId;
+      app.state.activeTab = "reflection";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      break;
+    }
+
+    case "launch-game-with-dhikr": {
+      app.state.activeGameModeId = el.dataset.theme || "garden";
+      app.state.activeTab = "game-mode";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      break;
+    }
+
+    case "select-game-mode": {
+      app.state.activeGameModeId = el.dataset.modeId;
+      persistAndRender(false);
+      break;
+    }
+
+    case "set-game-target": {
+      const modeId = el.dataset.modeId;
+      const targetVal = Number(el.dataset.target);
+      if (Number.isFinite(targetVal) && targetVal > 0) {
+        app.state.targetsByDhikr[`game-${modeId}`] = targetVal;
+        persistAndRender(false);
+      }
+      break;
+    }
+
+    case "increment-game": {
+      const modeId = el.dataset.modeId;
+      const mode = app.data.gameModesData.gameModes.find((m) => m.id === modeId);
+      const next = (app.state.gameCounts[modeId] || 0) + 1;
+      const target = app.state.targetsByDhikr[`game-${modeId}`] ?? mode?.defaultTarget ?? 33;
+      app.state.gameCounts[modeId] = next;
+      app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
+      const milestone = mode?.milestones?.find((ms) => ms.atCount === next);
+      if (milestone) showToast(`${milestone.title}: ${milestone.message}`);
+      handleCountFeedback(next, target);
+      persistAndRender(true);
+      break;
+    }
+
+    case "undo-game": {
+      const modeId = el.dataset.modeId;
+      const curr = app.state.gameCounts[modeId] || 0;
+      if (curr > 0) {
+        app.state.gameCounts[modeId] = curr - 1;
+        persistAndRender(true);
+      }
+      break;
+    }
+
+    case "confirm-reset-game": {
+      const modeId = el.dataset.modeId;
+      openModal(
+        "Reset Visual Scene?",
+        `<p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Start this visual scene gently from count 0 again?</p>
+         <div style="display:flex;justify-content:flex-end;gap:8px;">
+           <button type="button" class="btn" data-action="close-modal">Cancel</button>
+           <button type="button" class="btn btn-danger-soft" data-action="execute-reset-game" data-mode-id="${escapeHtml(modeId)}">Reset Scene</button>
+         </div>`
+      );
+      break;
+    }
+
+    case "execute-reset-game": {
+      const modeId = el.dataset.modeId;
+      app.state.gameCounts[modeId] = 0;
+      closeModal();
+      persistAndRender(false);
+      break;
+    }
+
+    case "select-reflection-dhikr": {
+      app.state.activeReflectionDhikrId = el.dataset.dhikrId;
+      persistAndRender(false);
+      break;
+    }
+
+    case "increment-reflection": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
+      app.state.reflectionCountsByDhikr = app.state.reflectionCountsByDhikr || {};
+      const next = (app.state.reflectionCountsByDhikr[dhikrId] || 0) + 1;
+      app.state.reflectionCountsByDhikr[dhikrId] = next;
+      app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
+      const track = app.data.reflectionData?.tracks?.find((t) => t.dhikrId === dhikrId);
+      const target = track?.recommendedTarget || 33;
+      handleCountFeedback(next, target);
+      persistAndRender(true);
+      break;
+    }
+
+    case "undo-reflection": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
+      const curr = app.state.reflectionCountsByDhikr?.[dhikrId] || 0;
+      if (curr > 0) {
+        app.state.reflectionCountsByDhikr[dhikrId] = curr - 1;
+        persistAndRender(true);
+      }
+      break;
+    }
+
+    case "confirm-reset-reflection": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
+      openModal(
+        "Reset Reflection Count?",
+        `<p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Reset the reflection count for this dhikr back to 0? Your written notes stay saved.</p>
+         <div style="display:flex;justify-content:flex-end;gap:8px;">
+           <button type="button" class="btn" data-action="close-modal">Cancel</button>
+           <button type="button" class="btn btn-danger-soft" data-action="execute-reset-reflection" data-dhikr-id="${escapeHtml(dhikrId)}">Reset Count</button>
+         </div>`
+      );
+      break;
+    }
+
+    case "execute-reset-reflection": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
+      app.state.reflectionCountsByDhikr = app.state.reflectionCountsByDhikr || {};
+      app.state.reflectionCountsByDhikr[dhikrId] = 0;
+      closeModal();
+      persistAndRender(false);
+      break;
+    }
+
+    case "save-reflection-note": {
+      const key = el.dataset.stageKey;
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
+      const input = document.getElementById("reflectionNoteInput");
+      const text = input?.value?.trim() || "";
+      app.state.reflectionNotes[key] = text;
+      saveLocalState(app.state);
+      await saveReflectionCheckpoint({
+        id: key,
+        dhikrId,
+        note: text,
+        count: app.state.reflectionCountsByDhikr?.[dhikrId] || 0,
+        updatedAt: Date.now()
+      });
+      showToast("Reflection checkpoint saved offline.");
+      break;
+    }
+
+    case "filter-names-tag": {
+      app.state.namesTagFilter = el.dataset.tag || "all";
+      persistAndRender(false);
+      break;
+    }
+
+    case "open-name-detail": {
+      const id = Number(el.dataset.nameId);
+      const item = app.data.namesData.names.find((n) => n.id === id);
+      if (item) {
+        const fav = app.state.favoriteNameIds.includes(id);
+        const count = app.state.nameContemplations?.[id] || 0;
+        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, count));
+      }
+      break;
+    }
+
+    case "increment-name-count": {
+      const id = Number(el.dataset.nameId);
+      const item = app.data.namesData.names.find((n) => n.id === id);
+      if (item) {
+        app.state.nameContemplations = app.state.nameContemplations || {};
+        const next = (app.state.nameContemplations[id] || 0) + 1;
+        app.state.nameContemplations[id] = next;
+        const target = item.tasbih?.recommendedCounts?.[0] || 33;
+        handleCountFeedback(next, target);
+        saveLocalState(app.state);
+        const fav = app.state.favoriteNameIds.includes(id);
+        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, next));
+        renderCurrentTab(false);
+      }
+      break;
+    }
+
+    case "reset-name-count": {
+      const id = Number(el.dataset.nameId);
+      const item = app.data.namesData.names.find((n) => n.id === id);
+      if (item) {
+        app.state.nameContemplations = app.state.nameContemplations || {};
+        app.state.nameContemplations[id] = 0;
+        saveLocalState(app.state);
+        const fav = app.state.favoriteNameIds.includes(id);
+        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, 0));
+        renderCurrentTab(false);
+      }
+      break;
+    }
+
+    case "toggle-favorite-name": {
+      const id = Number(el.dataset.nameId);
+      const exists = app.state.favoriteNameIds.includes(id);
+      app.state.favoriteNameIds = exists
+        ? app.state.favoriteNameIds.filter((x) => x !== id)
+        : [...app.state.favoriteNameIds, id];
+      saveLocalState(app.state);
+      const item = app.data.namesData.names.find((n) => n.id === id);
+      const count = app.state.nameContemplations?.[id] || 0;
+      if (item) openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, !exists, count));
+      renderCurrentTab(false);
+      break;
+    }
+
+    case "set-theme": {
+      const theme = el.dataset.theme || "dark";
+      app.state.settings.theme = theme;
+      app.state.settings.highContrast = theme === "high-contrast";
+      persistAndRender(false);
+      break;
+    }
+
+    case "select-bead": {
+      app.state.activeBeadId = el.dataset.beadId;
+      persistAndRender(false);
+      showToast("Tasbih bead style updated.");
+      break;
+    }
+
+    case "set-sound-preset": {
+      const preset = el.dataset.preset;
+      app.state.settings.soundPreset = preset;
+      app.state.settings.soundEnabled = preset !== "silent";
+      playTasbihSound(preset, app.data.beadsData.soundPresets, app.state.settings.soundEnabled, false);
+      persistAndRender(false);
+      break;
+    }
+
+    case "toggle-haptic": {
+      app.state.settings.hapticEnabled = !app.state.settings.hapticEnabled;
+      persistAndRender(false);
+      break;
+    }
+
+    case "set-haptic-preset": {
+      app.state.settings.hapticPreset = el.dataset.preset;
+      triggerHaptic(el.dataset.preset, app.data.beadsData.hapticPatterns, app.state.settings.hapticEnabled);
+      persistAndRender(false);
+      break;
+    }
+
+    case "preview-feedback": {
+      triggerHaptic(app.state.settings.hapticPreset, app.data.beadsData.hapticPatterns, app.state.settings.hapticEnabled);
+      playTasbihSound(app.state.settings.soundPreset, app.data.beadsData.soundPresets, app.state.settings.soundEnabled, false);
+      showToast("Feedback preview played.");
+      break;
+    }
+
+    case "set-arabic-size": {
+      app.state.settings.arabicFontSize = el.dataset.size;
+      persistAndRender(false);
+      break;
+    }
+
+    case "set-line-height": {
+      app.state.settings.lineHeight = el.dataset.lh;
+      persistAndRender(false);
+      break;
+    }
+
+    case "toggle-translit": {
+      app.state.settings.showTransliteration = !app.state.settings.showTransliteration;
+      persistAndRender(false);
+      break;
+    }
+
+    case "toggle-translation": {
+      app.state.settings.showTranslation = !app.state.settings.showTranslation;
+      persistAndRender(false);
+      break;
+    }
+
+    case "toggle-motion": {
+      app.state.settings.reduceMotion = !isEffectiveReduceMotion();
+      persistAndRender(false);
+      break;
+    }
+
+    case "toggle-contrast": {
+      app.state.settings.highContrast = !app.state.settings.highContrast;
+      persistAndRender(false);
+      break;
+    }
+
+    case "export-progress": {
+      const checkpoints = await getReflectionCheckpoints();
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        state: app.state,
+        checkpoints
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dhikr-tasbih-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON downloaded.");
+      break;
+    }
+
+    case "confirm-clear-all": {
+      openModal(
+        "Clear Local Progress?",
+        `<p style="margin:0;font-size:0.9rem;color:var(--text-muted);">This clears all local counts, reflection notes, and settings on this device.</p>
+         <div style="display:flex;justify-content:flex-end;gap:8px;">
+           <button type="button" class="btn" data-action="close-modal">Cancel</button>
+           <button type="button" class="btn btn-danger-soft" data-action="execute-clear-all">Clear Everything</button>
+         </div>`
+      );
+      break;
+    }
+
+    case "execute-clear-all": {
+      await clearAllSavedProgress();
+      app.state = structuredClone(DEFAULT_STATE);
+      closeModal();
+      persistAndRender(false);
+      showToast("Local progress cleared.");
+      break;
+    }
+
+    case "close-modal": {
+      closeModal();
+      break;
+    }
+  }
+}
+
+function bindEvents() {
+  document.addEventListener("click", (evt) => {
+    const actionEl = evt.target.closest("[data-action]");
+    if (actionEl) {
+      handleAction(actionEl);
+      return;
+    }
+
+    const navEl = evt.target.closest(".bottom-nav .nav-item, .brand-btn[data-nav]");
+    if (navEl) {
+      app.state.activeTab = navEl.dataset.tab || navEl.dataset.nav || "dhikr";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  });
+
+  document.addEventListener("keydown", (evt) => {
+    if (evt.key === "Escape" && !els.modalOverlay.classList.contains("hidden")) {
+      closeModal();
+      return;
+    }
+    if ((evt.key === "Enter" || evt.key === " ") && evt.target.matches(".name-card[data-action]")) {
+      evt.preventDefault();
+      handleAction(evt.target);
+    }
+  });
+
+  document.addEventListener("input", (evt) => {
+    if (evt.target.id === "namesSearchInput") {
+      app.state.namesSearchQuery = evt.target.value;
+      saveLocalState(app.state);
+      renderCurrentTab(true);
+    }
+  });
+
+  els.motionToggleBtn.addEventListener("click", () => {
+    app.state.settings.reduceMotion = !isEffectiveReduceMotion();
+    persistAndRender(false);
+  });
+
+  els.modalCloseBtn.addEventListener("click", closeModal);
+  els.modalOverlay.addEventListener("click", (evt) => {
+    if (evt.target === els.modalOverlay) closeModal();
+  });
+
+  osReduceMotionMedia.addEventListener("change", () => {
+    if (app.state.settings.reduceMotion === null) {
+      applyPreferencesToDOM();
+    }
+  });
+
+  const syncOnlineStatus = () => {
+    els.offlineBadge.classList.toggle("hidden", navigator.onLine);
+  };
+  window.addEventListener("online", syncOnlineStatus);
+  window.addEventListener("offline", syncOnlineStatus);
+  syncOnlineStatus();
+
+  window.addEventListener("beforeinstallprompt", (evt) => {
+    evt.preventDefault();
+    app.deferredInstallPrompt = evt;
+    els.installAppBtn.classList.remove("hidden");
+  });
+
+  els.installAppBtn.addEventListener("click", async () => {
+    if (!app.deferredInstallPrompt) return;
+    app.deferredInstallPrompt.prompt();
+    await app.deferredInstallPrompt.userChoice;
+    app.deferredInstallPrompt = null;
+    els.installAppBtn.classList.add("hidden");
+  });
+}
+
+async function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+  } catch {
+    // Ignore SW errors in restricted environments
+  }
+}
+
+async function init() {
+  bindEvents();
+  registerServiceWorker();
+
+  try {
+    const [appConfig, dhikrData, gameModesData, beadsData, visualThemesData, namesData, reflectionData] =
+      await Promise.all([
+        fetch("./data/app-config.json").then((r) => r.json()),
+        fetch("./data/dhikr.json").then((r) => r.json()),
+        fetch("./data/game-modes.json").then((r) => r.json()),
+        fetch("./data/tasbih-beads.json").then((r) => r.json()),
+        fetch("./data/visual-themes.json").then((r) => r.json()),
+        fetch("./data/asmaul_husna_99.json").then((r) => r.json()),
+        fetch("./data/reflection.json").then((r) => r.json())
+      ]);
+
+    app.data = {
+      appConfig,
+      dhikrData,
+      gameModesData,
+      beadsData,
+      visualThemesData,
+      namesData,
+      reflectionData
+    };
+    applyPreferencesToDOM();
+    renderCurrentTab(false);
+  } catch (err) {
+    els.viewContainer.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <h2>Unable to Load Datasets</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Serve the PWA over HTTP (e.g. <code>npx serve .</code>) so JSON files and the service worker can load cleanly.</p>
+      </div>
+    `;
+  }
+}
+
+init();

@@ -1,0 +1,3766 @@
+{
+  "meta": {
+    "title": "Asma-ul-Husna (99 Names of Allah)",
+    "total": 99,
+    "ordering": "traditional",
+    "source_handle": "@nurqalbnotes"
+  },
+  "names": [
+    {
+      "id": 1,
+      "slug": "ar-rahman",
+      "arabic": {
+        "script": "الرَّحْمَنُ",
+        "plain": "الرحمن"
+      },
+      "transliteration": "Ar-Rahman",
+      "translation": "The Entirely Merciful",
+      "tafsir": "The term originates from the root R-H-M, meaning \"womb.\" Like a womb nurturing a child without request, Ar-Rahman cares for all believers, non-believers, humans, and animals out of generosity.",
+      "reflection": "You don't need to be \"perfect\" for His mercy. His sunlight and rain reach all. If He gives to those who ignore Him, imagine what awaits those who seek Him.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "mercy",
+        "compassion",
+        "hope"
+      ],
+      "searchKeywords": [
+        "ar-rahman",
+        "ar rahman",
+        "arrahman",
+        "الرحمن",
+        "entirely",
+        "merciful",
+        "r-h-m"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "ar-rahim",
+      "arabic": {
+        "script": "الرَّحِيمُ",
+        "plain": "الرحيم"
+      },
+      "transliteration": "Ar-Rahim",
+      "translation": "The Especially Merciful",
+      "tafsir": "While Ar-Rahman is His \"state\" of being merciful to everyone, Ar-Rahim is His \"action\" toward those who strive for Him. It is a targeted, intimate mercy that guides you, forgives your repetitive sins, and grants you peace in your heart.",
+      "reflection": "Ar-Rahman gave you life; Ar-Rahim gives you faith. Ask Him to wrap you in His Rahma when your soul feels tired.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "mercy",
+        "forgiveness",
+        "guidance"
+      ],
+      "searchKeywords": [
+        "ar-rahim",
+        "ar rahim",
+        "arrahim",
+        "الرحيم",
+        "especially",
+        "merciful"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "al-malik",
+      "arabic": {
+        "script": "الْمَلِكُ",
+        "plain": "الملك"
+      },
+      "transliteration": "Al-Malik",
+      "translation": "The King and Owner of Dominion",
+      "tafsir": "Human kings own land but not hearts; they have authority but not permanence. Al-Malik owns the physical universe and the unseen realms. He is the King who is never tired, never needs advisors, and whose kingdom never ends.",
+      "reflection": "If the King of the Universe is your Protector, why do you fear the \"bosses\" or \"powers\" of this world? True honor comes from serving the King, not the creation.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "sovereignty",
+        "authority",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-malik",
+        "al malik",
+        "almalik",
+        "الملك",
+        "king",
+        "owner",
+        "dominion"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "al-quddus",
+      "arabic": {
+        "script": "الْقُدُّوسُ",
+        "plain": "القدوس"
+      },
+      "transliteration": "Al-Quddus",
+      "translation": "The Absolutely Pure and Perfect",
+      "tafsir": "Al-Quddus comes from Quds, meaning purity or being set apart. He is far removed from any human weakness. He doesn't sleep, He doesn't forget, and He is never unjust. He is \"Pure\" from anything your mind might wrongly imagine about Him.",
+      "reflection": "When the world feels \"messy\" or when people let you down with their flaws, turn to Al-Quddus. Only His perfection can bring clarity to your soul.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "purity",
+        "clarity",
+        "peace"
+      ],
+      "searchKeywords": [
+        "al-quddus",
+        "al quddus",
+        "alquddus",
+        "al-quddūs",
+        "القدوس",
+        "absolutely",
+        "pure",
+        "perfect"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "as-salam",
+      "arabic": {
+        "script": "السَّلَامُ",
+        "plain": "السلام"
+      },
+      "transliteration": "As-Salam",
+      "translation": "The Perfection and Giver of Peace",
+      "tafsir": "He is the only source of true Sakina (tranquility). You cannot find lasting peace in money, relationships, or status because those things are inherently unstable. Peace is a gift that As-Salam \"pours\" into the hearts of those who turn to Him.",
+      "reflection": "Are you searching for peace in a chaotic world? You are looking for the \"gift\" while ignoring the \"Giver.\" Ask As-Salam to descend peace upon your home and heart today.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "peace",
+        "safety",
+        "calm"
+      ],
+      "searchKeywords": [
+        "as-salam",
+        "as salam",
+        "assalam",
+        "as-salām",
+        "السلام",
+        "perfection",
+        "giver",
+        "peace"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "al-mu-min",
+      "arabic": {
+        "script": "الْمُؤْمِنُ",
+        "plain": "المؤمن"
+      },
+      "transliteration": "Al-Mu'min",
+      "translation": "The Granter of Security and Faith",
+      "tafsir": "Derived from Aman (security/peace). He is the One who makes His creation feel safe. He is also the \"Confirmer of Truth\". He fulfills every promise He makes to His servants.",
+      "reflection": "In a world full of anxiety and unpredictability, Al-Mu'min is your sanctuary. When you feel overwhelmed by the \"what ifs\" of life, remember that true security only comes from Him.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "security",
+        "faith",
+        "reassurance"
+      ],
+      "searchKeywords": [
+        "al-mu'min",
+        "al mu'min",
+        "almumin",
+        "المؤمن",
+        "granter",
+        "security",
+        "faith"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "al-muhaymin",
+      "arabic": {
+        "script": "الْمُهَيْمِنُ",
+        "plain": "المهيمن"
+      },
+      "transliteration": "Al-Muhaymin",
+      "translation": "The Guardian, The Witness",
+      "tafsir": "He is the ultimate Watchman. Unlike a human guard who might sleep or miss a detail, Al-Muhaymin sees the movement of a black ant on a black stone in the dark of night. He protects you even from the dangers you don't see coming.",
+      "reflection": "You are never truly alone. Every tear you shed in private and every effort you make is seen and preserved by your Guardian.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "guardian",
+        "protection",
+        "witness"
+      ],
+      "searchKeywords": [
+        "al-muhaymin",
+        "al muhaymin",
+        "almuhaymin",
+        "المهيمن",
+        "guardian",
+        "witness"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "al-aziz",
+      "arabic": {
+        "script": "الْعَزِيزُ",
+        "plain": "العزيز"
+      },
+      "transliteration": "Al-'Aziz",
+      "translation": "The Almighty, The All-Powerful",
+      "tafsir": "Al-'Aziz represents power combined with nobility. He is so powerful that He is never defeated, yet He is so High that He does not require anyone. His \"Izah\" (honor) is the source of all honor in this world.",
+      "reflection": "If you seek dignity, seek it through Him. When people try to bring you down, remember that the \"Almighty\" is the only one who decides your worth.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "strength",
+        "honor",
+        "dignity"
+      ],
+      "searchKeywords": [
+        "al-'aziz",
+        "al 'aziz",
+        "alaziz",
+        "al-'azīz",
+        "العزيز",
+        "almighty",
+        "powerful"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "al-jabbar",
+      "arabic": {
+        "script": "الْجَبَّارُ",
+        "plain": "الجبار"
+      },
+      "transliteration": "Al-Jabbar",
+      "translation": "The Compeller, The Restorer",
+      "tafsir": "This name has a dual beauty. He is Jabbar in that no one can escape His decree. But linguistically, Jabira also means to set a broken bone. He is the \"Mender of Hearts.\" He is the only one who can fix a soul that feels shattered.",
+      "reflection": "Are you feeling broken? Call upon Al-Jabbar. He doesn't just \"fix\" things; He restores them to be stronger than they were before.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "strength",
+        "restoration",
+        "comfort"
+      ],
+      "searchKeywords": [
+        "al-jabbar",
+        "al jabbar",
+        "aljabbar",
+        "الجبار",
+        "compeller",
+        "restorer"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "al-mutakabbir",
+      "arabic": {
+        "script": "الْمُتَكَبِّرُ",
+        "plain": "المتكبر"
+      },
+      "transliteration": "Al-Mutakabbir",
+      "translation": "The Supreme, The Majestic",
+      "tafsir": "This name belongs only to Allah. While \"pride\" is a flaw in humans (who are needy), it is a perfection for Allah (who is the Creator). He is far above any defect, any partner, and any likeness. He is the only one who truly possesses Greatness.",
+      "reflection": "When we realize how Great He is, our own problems start to look small. Let this name humble you and remove any arrogance from your own heart.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "majesty",
+        "humility",
+        "greatness"
+      ],
+      "searchKeywords": [
+        "al-mutakabbir",
+        "al mutakabbir",
+        "almutakabbir",
+        "المتكبر",
+        "supreme",
+        "majestic"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "al-khaliq",
+      "arabic": {
+        "script": "الْخَالِقُ",
+        "plain": "الخالق"
+      },
+      "transliteration": "Al-Khaliq",
+      "translation": "The Creator, The Maker",
+      "tafsir": "Derived from Khalq, meaning to measure or proportion. Al-Khaliq doesn't just \"make\" things; He determines their nature, their lifespan, and their qualities before they even exist.",
+      "reflection": "Everything about you — your height, your talents, your personality — was measured specifically by Him. You are not an accident; you are a purposeful creation.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "creation",
+        "wonder",
+        "purpose"
+      ],
+      "searchKeywords": [
+        "al-khaliq",
+        "al khaliq",
+        "alkhaliq",
+        "الخالق",
+        "creator",
+        "maker"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "al-bari",
+      "arabic": {
+        "script": "الْبَارِئُ",
+        "plain": "البارئ"
+      },
+      "transliteration": "Al-Bari",
+      "translation": "The Originator, The Inventor",
+      "tafsir": "While Al-Khaliq plans the creation, Al-Bari brings it into physical reality with perfect harmony. It also carries the meaning of being \"free from faults.\" He creates everything perfectly suited for its purpose.",
+      "reflection": "Notice how perfectly your body functions without you even having to think about it. Al-Bari designed the systems that keep you alive.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "creation",
+        "originality",
+        "wonder"
+      ],
+      "searchKeywords": [
+        "al-bari",
+        "al bari",
+        "albari",
+        "al-bāri",
+        "البارئ",
+        "originator",
+        "inventor"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "al-musawwir",
+      "arabic": {
+        "script": "الْمُصَوِّرُ",
+        "plain": "المصور"
+      },
+      "transliteration": "Al-Musawwir",
+      "translation": "The Fashioner, The Shaper",
+      "tafsir": "He is the Ultimate Artist. Out of billions of humans, no two fingerprints or irises are the same. He gives every flower, every star, and every human their distinct \"look\" and beauty.",
+      "reflection": "When you look in the mirror, remember you are the handiwork of Al-Musawwir. Never belittle your appearance; you are a unique masterpiece of the Divine.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "creation",
+        "beauty",
+        "wonder"
+      ],
+      "searchKeywords": [
+        "al-musawwir",
+        "al musawwir",
+        "almusawwir",
+        "al-muşawwir",
+        "المصور",
+        "fashioner",
+        "shaper"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 14,
+      "slug": "al-ghaffar",
+      "arabic": {
+        "script": "الْغَفَّارُ",
+        "plain": "الغفار"
+      },
+      "transliteration": "Al-Ghaffar",
+      "translation": "The Constant Forgiver",
+      "tafsir": "From the root Gha-fa-ra, which means to cover or shield. Al-Ghaffar does not just forgive the sin; He veils it and protects you from the consequences of it. He is the one who accepts the person who sins 100 times and repents 101 times.",
+      "reflection": "No matter how heavy your past is, His \"covering\" is wider than your mistakes. Don't let Shaytan convince you that you've sinned too much to return.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "forgiveness",
+        "mercy",
+        "repentance"
+      ],
+      "searchKeywords": [
+        "al-ghaffar",
+        "al ghaffar",
+        "alghaffar",
+        "الغفار",
+        "constant",
+        "forgiver"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "al-qahhar",
+      "arabic": {
+        "script": "الْقَهَّارُ",
+        "plain": "القهار"
+      },
+      "transliteration": "Al-Qahhar",
+      "translation": "The Subduer, The Ever-Dominating",
+      "tafsir": "He is the One who breaks the backs of tyrants and before whom every soul will eventually stand. Even the most \"powerful\" person on earth is under the absolute control of Al-Qahhar. It reminds us that only Allah has the final word.",
+      "reflection": "If you are being oppressed or feel like things are out of control, remember that Al-Qahhar is above all worldly powers. Nothing happens without His permission.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "power",
+        "justice",
+        "humility"
+      ],
+      "searchKeywords": [
+        "al-qahhar",
+        "al qahhar",
+        "alqahhar",
+        "القهار",
+        "subduer",
+        "ever",
+        "dominating"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 16,
+      "slug": "al-wahhab",
+      "arabic": {
+        "script": "الْوَهَّابُ",
+        "plain": "الوهاب"
+      },
+      "transliteration": "Al-Wahhab",
+      "translation": "The Giver of Gifts",
+      "tafsir": "Al-Wahhab comes from the root W-H-B, meaning to give freely without expectation or return. Allah gives not because we deserve, but because He is generous by nature. His gifts are not limited to wealth. They include guidance, peace, patience, and unseen blessings.",
+      "reflection": "Think of a blessing you didn't work for — a sudden ease or a helpful friend. That was a direct gift from Al-Wahhab. Gratitude increases the gifts.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "generosity",
+        "gifts",
+        "provision"
+      ],
+      "searchKeywords": [
+        "al-wahhab",
+        "al wahhab",
+        "alwahhab",
+        "الوهاب",
+        "giver",
+        "gifts",
+        "w-h-b"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 17,
+      "slug": "ar-razzaq",
+      "arabic": {
+        "script": "الرَّزَّاقُ",
+        "plain": "الرزاق"
+      },
+      "transliteration": "Ar-Razzaq",
+      "translation": "The Ever-Providing",
+      "tafsir": "Provision (Rizq) isn't just money. It's food, knowledge, faith, and even the air you breathe. No creature is left without a written portion of sustenance.",
+      "reflection": "Your Rizq is already written and can never be taken away from you. Work hard, but leave the anxiety to Him; the Provider never forgets a soul.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "provision",
+        "sustenance",
+        "gratitude"
+      ],
+      "searchKeywords": [
+        "ar-razzaq",
+        "ar razzaq",
+        "arrazzaq",
+        "الرزاق",
+        "ever",
+        "providing"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 18,
+      "slug": "al-fattah",
+      "arabic": {
+        "script": "الْفَتَاحُ",
+        "plain": "الفتاح"
+      },
+      "transliteration": "Al-Fattah",
+      "translation": "The Opener",
+      "tafsir": "He opens doors that seem dead-bolted-doors of mercy, career, marriage, or even the opening of the heart to understand the Quran.",
+      "reflection": "When you feel stuck in a \"dead end,\" remember Al-Fattah. He can create a way out of a place you never expected.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "opening",
+        "guidance",
+        "hope"
+      ],
+      "searchKeywords": [
+        "al-fattah",
+        "al fattah",
+        "alfattah",
+        "الفتاح",
+        "opener"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 19,
+      "slug": "al-alim",
+      "arabic": {
+        "script": "الْعَلِيمُ",
+        "plain": "العليم"
+      },
+      "transliteration": "Al-'Alim",
+      "translation": "The All-Knowing",
+      "tafsir": "His knowledge is absolute. He knows the past, the present, the future, and even the \"what if\" (what would have happened if something else had occurred).",
+      "reflection": "He knows your struggle even when you can't find the words to explain it. You don't have to explain yourself to the One who already knows your heart.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "knowledge",
+        "wisdom",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-'alim",
+        "al 'alim",
+        "alalim",
+        "al-'alīm",
+        "العليم",
+        "knowing"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 20,
+      "slug": "al-qabid",
+      "arabic": {
+        "script": "الْقَابِضُ",
+        "plain": "القابض"
+      },
+      "transliteration": "Al-Qabid",
+      "translation": "The Withholder",
+      "tafsir": "He restricts provision or feelings to test our patience or to protect us. Sometimes, withholding a \"blessing\" is the greatest blessing because that thing would have harmed us.",
+      "reflection": "If He closes a door you desperately wanted open, trust that Al-Qabid is protecting you from a burden you aren't ready to carry.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "trust",
+        "patience",
+        "acceptance"
+      ],
+      "searchKeywords": [
+        "al-qabid",
+        "al qabid",
+        "alqabid",
+        "al-qābid",
+        "القابض",
+        "withholder"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 21,
+      "slug": "al-basit",
+      "arabic": {
+        "script": "الْبَاسِطُ",
+        "plain": "الباسط"
+      },
+      "transliteration": "Al-Basit",
+      "translation": "The Extender",
+      "tafsir": "The counterpart to Al-Qabid. He expands the heart with joy after sadness and broadens provision after a period of tightness.",
+      "reflection": "Every period of \"tightness\" in your life is a setup for \"expansion.\" If you are in a hard season, Al-Basit is ready to expand your heart with relief.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "expansion",
+        "ease",
+        "generosity"
+      ],
+      "searchKeywords": [
+        "al-basit",
+        "al basit",
+        "albasit",
+        "الباسط",
+        "extender"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 22,
+      "slug": "al-khafid",
+      "arabic": {
+        "script": "الْخَافِضُ",
+        "plain": "الخافض"
+      },
+      "transliteration": "Al-Khafid",
+      "translation": "The Abaser",
+      "tafsir": "He lowers those who are arrogant and brings down those who think they are gods on earth. He humbles the proud so they might return to Him.",
+      "reflection": "True humility before Allah protects you from being lowered by His decree. Please be sure to check your heart for pride daily.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "humility",
+        "justice",
+        "perspective"
+      ],
+      "searchKeywords": [
+        "al-khafid",
+        "al khafid",
+        "alkhafid",
+        "الخافض",
+        "abaser"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 23,
+      "slug": "ar-rafi",
+      "arabic": {
+        "script": "الرَّافِعُ",
+        "plain": "الرافع"
+      },
+      "transliteration": "Ar-Rafi",
+      "translation": "The Exalter",
+      "tafsir": "He raises the status of the humble. In this life, He honors believers, and in the next life, He gives them great rewards in Jannah.",
+      "reflection": "Seeking the approval of people is a low path. Seeking the approval of Allah is the only way to be \"Exalted\" in a way that lasts forever.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "honor",
+        "elevation",
+        "hope"
+      ],
+      "searchKeywords": [
+        "ar-rafi",
+        "ar rafi",
+        "arrafi",
+        "الرافع",
+        "exalter"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 24,
+      "slug": "al-mu-izz",
+      "arabic": {
+        "script": "الْمُعِزُ",
+        "plain": "المعز"
+      },
+      "transliteration": "Al-Mu'izz",
+      "translation": "The Honourer",
+      "tafsir": "He gives honor and strength. When Allah gives you Izzah (honor), no amount of gossip or worldly failure can take it away.",
+      "reflection": "If you feel humiliated by the world or your past, turn to Al-Mu'izz. Real dignity is found in being His servant.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "honor",
+        "dignity",
+        "support"
+      ],
+      "searchKeywords": [
+        "al-mu'izz",
+        "al mu'izz",
+        "almuizz",
+        "المعز",
+        "honourer"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 25,
+      "slug": "al-mudhill",
+      "arabic": {
+        "script": "الْمُذِلُّ",
+        "plain": "المذل"
+      },
+      "transliteration": "Al-Mudhill",
+      "translation": "The Dishonourer",
+      "tafsir": "He reveals the reality of those who seek honor in sin or in hurting others, eventually leading them to public or private disgrace. Al-Mudhill removes false honor from those who persist in arrogance and injustice.",
+      "reflection": "Avoid seeking fame or honor through wrong means; what is built on Al-Mudhill's displeasure will eventually crumble.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "justice",
+        "humility",
+        "accountability"
+      ],
+      "searchKeywords": [
+        "al-mudhill",
+        "al mudhill",
+        "almudhill",
+        "المذل",
+        "dishonourer"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 26,
+      "slug": "as-sami",
+      "arabic": {
+        "script": "السَّمِيعُ",
+        "plain": "السميع"
+      },
+      "transliteration": "As-Sami",
+      "translation": "The All-Hearing",
+      "tafsir": "As-Sami means Allah hears everything, not only spoken words, but whispered prayers, silent tears, and thoughts that never reach the tongue. Distance, language, and volume do not limit Him. Every call reaches Him instantly.",
+      "reflection": "You are never unheard. Every \"Dua\" made in the middle of the night, even the ones you were too tired to finish, reached Him perfectly.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "hearing",
+        "closeness",
+        "prayer"
+      ],
+      "searchKeywords": [
+        "as-sami",
+        "as sami",
+        "assami",
+        "السميع",
+        "hearing"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 27,
+      "slug": "al-basir",
+      "arabic": {
+        "script": "الْبَصِيرُ",
+        "plain": "البصير"
+      },
+      "transliteration": "Al-Basir",
+      "translation": "The All-Seeing",
+      "tafsir": "Al-Basir sees all things clearly, what is visible and what is hidden. He sees intentions behind actions and struggles behind smiles. Nothing escapes His sight, even when you feel unnoticed.",
+      "reflection": "Let His sight of you be a comfort when you do good in secret, and a reminder when you are tempted to sin because \"no one is watching.\".",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "sight",
+        "awareness",
+        "closeness"
+      ],
+      "searchKeywords": [
+        "al-basir",
+        "al basir",
+        "albasir",
+        "al-baṣīr",
+        "البصير",
+        "seeing"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 28,
+      "slug": "al-hakam",
+      "arabic": {
+        "script": "الْحَكَمُ",
+        "plain": "الحكم"
+      },
+      "transliteration": "Al-Hakam",
+      "translation": "The Judge",
+      "tafsir": "Al-Hakam judges with perfect justice and wisdom. His decisions are never rushed, unfair, or mistaken. When human judgment fails or hurts, Allah's judgment remains balanced and true.",
+      "reflection": "When you are treated unfairly, don't waste your energy on revenge. Trust that Al-Hakam will settle all accounts with perfect timing.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "justice",
+        "judgment",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-hakam",
+        "al hakam",
+        "alhakam",
+        "الحكم",
+        "judge"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 29,
+      "slug": "al-adl",
+      "arabic": {
+        "script": "الْعَدْلُ",
+        "plain": "العدل"
+      },
+      "transliteration": "Al-'Adl",
+      "translation": "The Utterly Just",
+      "tafsir": "Al-'Adl ensures that every soul receives complete justice. No good deed is ignored, and no injustice goes unanswered. Even if justice feels delayed, it is never denied.",
+      "reflection": "Trust His timing. Justice may not appear today, but Al-'Adl never misses a single detail. He is never \"late\" with justice.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "justice",
+        "fairness",
+        "balance"
+      ],
+      "searchKeywords": [
+        "al-'adl",
+        "al 'adl",
+        "aladl",
+        "العدل",
+        "utterly",
+        "just"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 30,
+      "slug": "al-latif",
+      "arabic": {
+        "script": "اللَّطِيفُ",
+        "plain": "اللطيف"
+      },
+      "transliteration": "Al-Latif",
+      "translation": "The Most Gentle / Subtle",
+      "tafsir": "Al-Latif works in ways so gentle they often go unnoticed. He brings ease through small changes, protects you without you realizing it, and guides your heart softly through difficulty.",
+      "reflection": "Not all mercy is loud. Sometimes Allah's kindness comes quietly in delays, redirections, and unseen protection.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "gentleness",
+        "subtlety",
+        "care"
+      ],
+      "searchKeywords": [
+        "al-latif",
+        "al latif",
+        "allatif",
+        "اللطيف",
+        "gentle",
+        "subtle"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 31,
+      "slug": "al-khabir",
+      "arabic": {
+        "script": "الْخَبِيرُ",
+        "plain": "الخبير"
+      },
+      "transliteration": "Al-Khabir",
+      "translation": "The All-Aware",
+      "tafsir": "Al-Khabir knows the depth of every situation. He understands your intentions, struggles, and emotions completely. Nothing about your pain or sincerity is misunderstood by Him.",
+      "reflection": "Be honest with yourself in your prayers, for He is already aware of the fears you are trying to hide from everyone else.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "awareness",
+        "knowledge",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-khabir",
+        "al khabir",
+        "alkhabir",
+        "الخبير",
+        "aware"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 32,
+      "slug": "al-halim",
+      "arabic": {
+        "script": "الْحَلِيمُ",
+        "plain": "الحليم"
+      },
+      "transliteration": "Al-Halim",
+      "translation": "The Most Forbearing",
+      "tafsir": "Al-Halim does not rush to punish. Despite repeated mistakes, He gives time, chances, and space to return. His patience with His servants is vast and gentle.",
+      "reflection": "His patience with us is a gift. Don't mistake His forbearance for \"not caring.\" Use the time He gives you to repent and change.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "patience",
+        "forbearance",
+        "calm"
+      ],
+      "searchKeywords": [
+        "al-halim",
+        "al halim",
+        "alhalim",
+        "الحليم",
+        "forbearing"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 33,
+      "slug": "al-azim",
+      "arabic": {
+        "script": "الْعَظِيمُ",
+        "plain": "العظيم"
+      },
+      "transliteration": "Al-'Azim",
+      "translation": "The Magnificent",
+      "tafsir": "Al-'Azim describes Allah's greatness in every aspect: power, mercy, knowledge, and authority. Nothing compares to Him, and nothing overwhelms Him.",
+      "reflection": "Fill your heart with His greatness through Dhikr, and your worldly fears will naturally shrink to their true, small size.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "greatness",
+        "awe",
+        "humility"
+      ],
+      "searchKeywords": [
+        "al-'azim",
+        "al 'azim",
+        "alazim",
+        "al-azīm",
+        "العظيم",
+        "magnificent"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 34,
+      "slug": "al-ghafur",
+      "arabic": {
+        "script": "الْغَفُورُ",
+        "plain": "الغفور"
+      },
+      "transliteration": "Al-Ghafur",
+      "translation": "The Exceedingly Forgiving",
+      "tafsir": "Ghaffar highlights frequency, while Ghaffur focuses on depth and completeness. Al-Ghaffur forgives even the heaviest sins, offering deep mercy and hope to those who sincerely repent.",
+      "reflection": "No matter the size of the sin, Al-Ghafur's forgiveness is bigger. Never think you are \"too far gone\" to be forgiven.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "forgiveness",
+        "mercy",
+        "hope"
+      ],
+      "searchKeywords": [
+        "al-ghafur",
+        "al ghafur",
+        "alghafur",
+        "al-ghafūr",
+        "الغفور",
+        "exceedingly",
+        "forgiving"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 35,
+      "slug": "ash-shakur",
+      "arabic": {
+        "script": "الشَّكُورُ",
+        "plain": "الشكور"
+      },
+      "transliteration": "Ash-Shakur",
+      "translation": "The Most Appreciative",
+      "tafsir": "Ash-Shakur appreciates even the smallest good deeds. What seems insignificant to you is valued greatly by Allah. He multiplies rewards beyond expectation.",
+      "reflection": "No good deed is wasted. Even a small act of kindness or a moment of patience is seen and rewarded multiply by Ash-Shakur.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "gratitude",
+        "appreciation",
+        "reward"
+      ],
+      "searchKeywords": [
+        "ash-shakur",
+        "ash shakur",
+        "ashshakur",
+        "ash-shakūr",
+        "الشكور",
+        "appreciative"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 36,
+      "slug": "al-ali",
+      "arabic": {
+        "script": "الْعَلِيُّ",
+        "plain": "العلي"
+      },
+      "transliteration": "Al-'Ali",
+      "translation": "The Most High",
+      "tafsir": "Al-'Ali means Allah is above all creation in status, power, and perfection. Nothing rises above Him, and nothing can overpower Him. While He is Most High, He is also close to those who call upon Him.",
+      "reflection": "When life feels heavy, raise your heart to the One who is above every difficulty. What weighs you down cannot rise higher than Allah.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "majesty",
+        "elevation",
+        "humility"
+      ],
+      "searchKeywords": [
+        "al-'ali",
+        "al 'ali",
+        "alali",
+        "al-ali",
+        "العلي",
+        "high"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 37,
+      "slug": "al-kabir",
+      "arabic": {
+        "script": "الْكَبِيرُ",
+        "plain": "الكبير"
+      },
+      "transliteration": "Al-Kabir",
+      "translation": "The Greatest",
+      "tafsir": "Al-Kabir describes Allah's greatness that fills and surrounds everything. The perfection of greatness. He is greater than any problem, any debt, any illness, or any enemy you will ever face.",
+      "reflection": "What feels overwhelming to you is small before Allah. Hand it over to the One who is greater than all fears.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "greatness",
+        "majesty",
+        "awe"
+      ],
+      "searchKeywords": [
+        "al-kabir",
+        "al kabir",
+        "alkabir",
+        "الكبير",
+        "greatest"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 38,
+      "slug": "al-hafiz",
+      "arabic": {
+        "script": "الْحَفِيظُ",
+        "plain": "الحفيظ"
+      },
+      "transliteration": "Al-Hafiz",
+      "translation": "The Preserver",
+      "tafsir": "Al-Hafiz protects both the seen and unseen bodies, souls, deeds, and faith. He safeguards what matters most, even when you feel vulnerable. He records every single deed without forgetting a single atom.",
+      "reflection": "Trust Him with your children, your health, and your future. If the Preserver is guarding you, no one can harm you without His permission.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "protection",
+        "preservation",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-hafiz",
+        "al hafiz",
+        "alhafiz",
+        "الحفيظ",
+        "preserver"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 39,
+      "slug": "al-muqit",
+      "arabic": {
+        "script": "الْمُقِيتُ",
+        "plain": "المقيت"
+      },
+      "transliteration": "Al-Muqit",
+      "translation": "The Sustainer",
+      "tafsir": "Al-Muqit nourishes both body and soul, providing strength, patience, and emotional support when resources feel limited.",
+      "reflection": "His command sustains you. When you feel drained, ask Al-Muqit to nourish your soul with the strength it needs to continue.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "sustenance",
+        "nourishment",
+        "care"
+      ],
+      "searchKeywords": [
+        "al-muqit",
+        "al muqit",
+        "almuqit",
+        "المقيت",
+        "sustainer"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 40,
+      "slug": "al-hasib",
+      "arabic": {
+        "script": "الْحَسِيبُ",
+        "plain": "الحسيب"
+      },
+      "transliteration": "Al-Hasib",
+      "translation": "The Reckoner",
+      "tafsir": "He is sufficient as a caretaker and perfectly precise in accounting for all things. On the Day of Judgment, His reckoning will be lightning fast.",
+      "reflection": "Live your life knowing every action has a count, but also know that He is \"sufficient\" for you. You don't need anyone else if you have Al-Hasib.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "accountability",
+        "justice",
+        "reflection"
+      ],
+      "searchKeywords": [
+        "al-hasib",
+        "al hasib",
+        "alhasib",
+        "الحسيب",
+        "reckoner"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 41,
+      "slug": "al-jalil",
+      "arabic": {
+        "script": "الْجَلِيلُ",
+        "plain": "الجليل"
+      },
+      "transliteration": "Al-Jalil",
+      "translation": "The Majestic",
+      "tafsir": "Al-Jalil describes Allah's greatness that fills the heart with awe and respect. His majesty commands humility and reminds us who truly deserves honor.",
+      "reflection": "True peace begins when the heart recognizes Allah's greatness above everything else.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "majesty",
+        "honor",
+        "awe"
+      ],
+      "searchKeywords": [
+        "al-jalil",
+        "al jalil",
+        "aljalil",
+        "الجليل",
+        "majestic"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 42,
+      "slug": "al-karim",
+      "arabic": {
+        "script": "الْكَرِيمُ",
+        "plain": "الكريم"
+      },
+      "transliteration": "Al-Karim",
+      "translation": "The Most Generous",
+      "tafsir": "He gives before being asked, He gives more than is deserved, and He continues giving even when we are ungrateful for His past gifts.",
+      "reflection": "Be generous with others to reflect this name. Know that Al-Karim never leaves a hand empty that is raised to Him in Dua.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "generosity",
+        "honor",
+        "kindness"
+      ],
+      "searchKeywords": [
+        "al-karim",
+        "al karim",
+        "alkarim",
+        "الكريم",
+        "generous"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 43,
+      "slug": "ar-raqib",
+      "arabic": {
+        "script": "الرَّقِيبُ",
+        "plain": "الرقيب"
+      },
+      "transliteration": "Ar-Raqib",
+      "translation": "The Watchful",
+      "tafsir": "Ar-Raqib watches over every moment of your life. His watchfulness is not to trap you, but to protect and guide you. Nothing you go through is unnoticed.",
+      "reflection": "Awareness of Ar-Raqib is the key to Ihsan (excellence). Do your best work because you know He is watching your effort.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "watchfulness",
+        "care",
+        "awareness"
+      ],
+      "searchKeywords": [
+        "ar-raqib",
+        "ar raqib",
+        "arraqib",
+        "الرقيب",
+        "watchful"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 44,
+      "slug": "al-mujib",
+      "arabic": {
+        "script": "الْمُجِيبُ",
+        "plain": "المجيب"
+      },
+      "transliteration": "Al-Mujib",
+      "translation": "The Responsive",
+      "tafsir": "Al-Mujib responds to every sincere prayer. Sometimes the answer comes immediately, sometimes later, and sometimes in a different form, but never without wisdom.",
+      "reflection": "Never stop making Dua. The silence you hear isn't a \"No,\" it's Al-Mujib preparing the best response for your specific situation. Trust Allah's timing.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "prayer",
+        "response",
+        "hope"
+      ],
+      "searchKeywords": [
+        "al-mujib",
+        "al mujib",
+        "almujib",
+        "المجيب",
+        "responsive"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 45,
+      "slug": "al-wasi",
+      "arabic": {
+        "script": "الْوَاسِعُ",
+        "plain": "الواسع"
+      },
+      "transliteration": "Al-Wasi",
+      "translation": "The Boundless / All-Encompassing",
+      "tafsir": "His mercy, knowledge, and power have no limits. He is never \"out of\" anything; His resources are infinite. No matter how much you fall short, His mercy still has space for you.",
+      "reflection": "Don't limit your requests to Allah. He is Al-Wasi; ask for the impossible, because nothing is too much for Him.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "vastness",
+        "abundance",
+        "mercy"
+      ],
+      "searchKeywords": [
+        "al-wasi",
+        "al wasi",
+        "alwasi",
+        "الواسع",
+        "boundless",
+        "encompassing"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 46,
+      "slug": "al-hakim",
+      "arabic": {
+        "script": "الْحَكِيمُ",
+        "plain": "الحكيم"
+      },
+      "transliteration": "Al-Hakim",
+      "translation": "The All-Wise",
+      "tafsir": "Every decree of His has a perfect purpose. He places things exactly where they belong. His wisdom is far beyond our limited human logic.",
+      "reflection": "When life doesn't make sense, lean on His wisdom. You see the single thread; He sees the entire tapestry.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "wisdom",
+        "judgment",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-hakim",
+        "al hakim",
+        "alhakim",
+        "الحكيم",
+        "wise"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 47,
+      "slug": "al-wadud",
+      "arabic": {
+        "script": "الْوَدُودُ",
+        "plain": "الودود"
+      },
+      "transliteration": "Al-Wadud",
+      "translation": "The Most Loving",
+      "tafsir": "From Wudd (active, showing love). Al-Wadud loves His servants deeply and constantly. His love does not depend on perfection; it remains even when you struggle or fall short.",
+      "reflection": "Do you feel unloved? Turn to Al-Wadud. His love is the only one that will never leave you, fail you, or judge you unfairly.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "love",
+        "closeness",
+        "kindness"
+      ],
+      "searchKeywords": [
+        "al-wadud",
+        "al wadud",
+        "alwadud",
+        "الودود",
+        "loving"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 48,
+      "slug": "al-majid",
+      "arabic": {
+        "script": "الْمَجِيدُ",
+        "plain": "المجيد"
+      },
+      "transliteration": "Al-Majid",
+      "translation": "The Glorious",
+      "tafsir": "Al-Majid describes Allah's honor and greatness that never fades. Everything else rises and falls, but Allah's glory remains forever. He is the ultimate in rank and in giving.",
+      "reflection": "Living for the \"glory\" of this world is exhausting. Live for the Glory of Al-Majid, and you will find true fulfillment.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "glory",
+        "honor",
+        "majesty"
+      ],
+      "searchKeywords": [
+        "al-majid",
+        "al majid",
+        "almajid",
+        "المجيد",
+        "glorious"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 49,
+      "slug": "al-ba-ith",
+      "arabic": {
+        "script": "الْبَاعِثُ",
+        "plain": "الباعث"
+      },
+      "transliteration": "Al-Ba'ith",
+      "translation": "The Resurrector",
+      "tafsir": "Al-Ba'ith brings life after death and hope after despair. Just as He will resurrect bodies, He also revives hearts that feel empty or lost.",
+      "reflection": "If you feel \"dead\" inside, ask Al-Ba'ith to breathe life back into your soul and your faith. It's never too late for a revival.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "resurrection",
+        "renewal",
+        "hope"
+      ],
+      "searchKeywords": [
+        "al-ba'ith",
+        "al ba'ith",
+        "albaith",
+        "al-bāʻith",
+        "الباعث",
+        "resurrector"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 50,
+      "slug": "as-shahid",
+      "arabic": {
+        "script": "الشَّهِيدُ",
+        "plain": "الشهيد"
+      },
+      "transliteration": "Ash-Shahid",
+      "translation": "The All-Witnessing",
+      "tafsir": "He is present everywhere at all times. Ash-Shahid witnesses every action, intention, and struggle. Nothing sincere is forgotten, even if no one else notices.",
+      "reflection": "If the world doesn't believe your truth, don't worry. Ash-Shahid is your witness, and His testimony is the only one that matters in the end.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "witness",
+        "truth",
+        "accountability"
+      ],
+      "searchKeywords": [
+        "ash-shahid",
+        "ash shahid",
+        "as-shahid",
+        "as shahid",
+        "asshahid",
+        "الشهيد",
+        "witnessing"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 51,
+      "slug": "al-haqq",
+      "arabic": {
+        "script": "الْحَقُّ",
+        "plain": "الحق"
+      },
+      "transliteration": "Al-Haqq",
+      "translation": "The Absolute Truth",
+      "tafsir": "He is the only reality. Everything else in this world is fleeting, temporary, and dependent on Him. He is the Truth that clarifies all falsehood.",
+      "reflection": "In a world of \"fake news\" and deception, hold onto Al-Haqq. The truth always prevails in the end because He is the Truth.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "truth",
+        "reality",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-haqq",
+        "al haqq",
+        "alhaqq",
+        "الحق",
+        "absolute",
+        "truth"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 52,
+      "slug": "al-wakil",
+      "arabic": {
+        "script": "الْوَكِيلُ",
+        "plain": "الوكيل"
+      },
+      "transliteration": "Al-Wakil",
+      "translation": "The Trustee",
+      "tafsir": "Al-Wakil means Allah takes care of affairs for those who trust Him. When you hand over your worries sincerely, He manages what you cannot control. Trusting Allah does not mean doing nothing; it means knowing the outcome is in His hands.",
+      "reflection": "Say \"Hasbunallahu wa ni'mal Wakil\" (Allah is sufficient for us, and He is the best Trustee). Let go of the stress and let Him manage the outcome.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "trust",
+        "reliance",
+        "peace"
+      ],
+      "searchKeywords": [
+        "al-wakil",
+        "al wakil",
+        "alwakil",
+        "الوكيل",
+        "trustee"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 53,
+      "slug": "al-qawiyy",
+      "arabic": {
+        "script": "الْقَوِيُّ",
+        "plain": "القوي"
+      },
+      "transliteration": "Al-Qawiyy",
+      "translation": "The All-Strong",
+      "tafsir": "Al-Qawiyy means Allah's strength is complete and never weakens. He is not exhausted by sustaining creation or answering prayers. Every form of power exists only because Allah allows it.",
+      "reflection": "When you feel weak or overwhelmed, remember you are relying on the One whose strength never fades. Your strength comes from your connection to the All-Strong.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "strength",
+        "power",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-qawiyy",
+        "al qawiyy",
+        "alqawiyy",
+        "القوي",
+        "strong"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 54,
+      "slug": "al-matin",
+      "arabic": {
+        "script": "الْمَتِينُ",
+        "plain": "المتين"
+      },
+      "transliteration": "Al-Matin",
+      "translation": "The Firm",
+      "tafsir": "Al-Matin describes Allah's power as solid and unbreakable. His plans are never fragile, and His control is never shaken. Nothing can disturb what Allah has firmly established. His power is consistent; He never gets \"tired\" of being powerful or helping you.",
+      "reflection": "Use His name to find firmness in your own faith. Ask Al-Matin to make your heart firm in His religion.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "strength",
+        "firmness",
+        "stability"
+      ],
+      "searchKeywords": [
+        "al-matin",
+        "al matin",
+        "almatin",
+        "المتين",
+        "firm"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 55,
+      "slug": "al-waliyy",
+      "arabic": {
+        "script": "الْوَلِيُّ",
+        "plain": "الولي"
+      },
+      "transliteration": "Al-Waliyy",
+      "translation": "The Protector / Close Friend",
+      "tafsir": "Al-Waliyy means Allah is close to His servants: guiding, protecting, and supporting them. He does not abandon those who turn to Him, even when they feel distant or unworthy. He is the one who takes your hand and leads you out of darkness into light.",
+      "reflection": "You are never friendless. Al-Waliyy is closer to you than your jugular vein. Talk to Him like the close Friend He is.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "protection",
+        "closeness",
+        "comfort"
+      ],
+      "searchKeywords": [
+        "al-waliyy",
+        "al waliyy",
+        "alwaliyy",
+        "الولي",
+        "protector",
+        "close",
+        "friend"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 56,
+      "slug": "al-hamid",
+      "arabic": {
+        "script": "الْحَمِيدُ",
+        "plain": "الحميد"
+      },
+      "transliteration": "Al-Hamid",
+      "translation": "The Praiseworthy",
+      "tafsir": "Al-Hamid means Allah deserves praise in every situation: not only when life is easy, but also when it is difficult. Even when we do not understand His decisions, His actions remain full of wisdom, mercy, and justice. Praise belongs to Him whether we recognize it or not.",
+      "reflection": "Practice saying \"Alhamdulillah\" in both ease and hardship. Al-Hamid is worthy of praise even when we don't understand our trials.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "praise",
+        "gratitude",
+        "worthiness"
+      ],
+      "searchKeywords": [
+        "al-hamid",
+        "al hamid",
+        "alhamid",
+        "الحميد",
+        "praiseworthy"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 57,
+      "slug": "al-muhsi",
+      "arabic": {
+        "script": "الْمُحْصِي",
+        "plain": "المحصي"
+      },
+      "transliteration": "Al-Muhsi",
+      "translation": "The One Who Counts and Records Everything",
+      "tafsir": "Al-Muhsi means Allah records every detail of our lives, actions, intentions, patience, and struggles. Nothing is forgotten or overlooked, not even the smallest good deed done quietly or the pain endured silently.",
+      "reflection": "Your small good deeds may be forgotten by others, but Al-Muhsi has recorded and saved them for your reward.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "accountability",
+        "awareness",
+        "justice"
+      ],
+      "searchKeywords": [
+        "al-muhsi",
+        "al muhsi",
+        "almuhsi",
+        "al-muḥși",
+        "المحصي",
+        "counts",
+        "records",
+        "everything"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 58,
+      "slug": "al-mubdi",
+      "arabic": {
+        "script": "الْمُبْدِئُ",
+        "plain": "المبدئ"
+      },
+      "transliteration": "Al-Mubdi",
+      "translation": "The Initiator",
+      "tafsir": "Al-Mubdi brings things into existence from nothing. Every beginning starts with Allah: creation, guidance, and renewal. He gives fresh starts when hope feels distant.",
+      "reflection": "No matter how late it feels, a new beginning with Allah is always possible.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "creation",
+        "beginning",
+        "wonder"
+      ],
+      "searchKeywords": [
+        "al-mubdi",
+        "al mubdi",
+        "almubdi",
+        "المبدئ",
+        "initiator"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 59,
+      "slug": "al-mu-id",
+      "arabic": {
+        "script": "الْمُعِيدُ",
+        "plain": "المعيد"
+      },
+      "transliteration": "Al-Mu'id",
+      "translation": "The Restorer",
+      "tafsir": "Al-Mu'id returns what was lost, whether it is faith, hope, peace, or direction. Just as Allah will resurrect creation, He also restores hearts in this life.",
+      "reflection": "Did you lose your path? Your peace? Your health? Ask Al-Mu'id to restore what was taken from you in a way that is better.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "renewal",
+        "return",
+        "hope"
+      ],
+      "searchKeywords": [
+        "al-mu'id",
+        "al mu'id",
+        "almuid",
+        "المعيد",
+        "restorer"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 60,
+      "slug": "al-muhyi",
+      "arabic": {
+        "script": "الْمُحْيِي",
+        "plain": "المحيي"
+      },
+      "transliteration": "Al-Muhyi",
+      "translation": "The Giver of Life",
+      "tafsir": "Al-Muhyi gives life to bodies and revives hearts that feel empty, tired, or distant. He brings faith, hope, and meaning back into hearts that feel lifeless.",
+      "reflection": "Use this name when you feel spiritually \"dry.\" Ask Al-Muhyi to bring life and passion back into your worship.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "life",
+        "renewal",
+        "mercy"
+      ],
+      "searchKeywords": [
+        "al-muhyi",
+        "al muhyi",
+        "almuhyi",
+        "المحيي",
+        "giver",
+        "life"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 61,
+      "slug": "al-mumit",
+      "arabic": {
+        "script": "الْمُمِيتُ",
+        "plain": "المميت"
+      },
+      "transliteration": "Al-Mumit",
+      "translation": "The Creator of Death",
+      "tafsir": "Al-Mumit reminds us that Allah alone controls life and death. Death is not random or accidental; it happens by His wisdom and timing. It is not the end, but a transition from this temporary world to the eternal one.",
+      "reflection": "Use the thought of death to prioritize what truly matters. Al-Mumit reminds us that this life is temporary. Remembering this name helps us live more consciously and purposefully.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "mortality",
+        "reflection",
+        "accountability"
+      ],
+      "searchKeywords": [
+        "al-mumit",
+        "al mumit",
+        "almumit",
+        "المميت",
+        "creator",
+        "death"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 62,
+      "slug": "al-hayy",
+      "arabic": {
+        "script": "الْحَيُّ",
+        "plain": "الحي"
+      },
+      "transliteration": "Al-Hayy",
+      "translation": "The Ever-Living",
+      "tafsir": "Al-Hayy means Allah is perfectly alive: without beginning, without end, and without weakness. He is the only one who has always existed and will never die. Everything else lives because He gives it life, and everything eventually fades except Him.",
+      "reflection": "Don't tie your happiness to mortals who will die. Tie your heart to Al-Hayy, the One who will never leave you.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "life",
+        "eternity",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-hayy",
+        "al hayy",
+        "alhayy",
+        "الحي",
+        "ever",
+        "living"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 63,
+      "slug": "al-qayyum",
+      "arabic": {
+        "script": "الْقَيُّومُ",
+        "plain": "القيوم"
+      },
+      "transliteration": "Al-Qayyum",
+      "translation": "The Self-Subsisting Sustainer",
+      "tafsir": "Al-Qayyum means Allah does not depend on anything, yet everything depends on Him. He maintains the universe without effort, rest, or support. Every breath you take is sustained by His will. If He stopped sustaining for a second, the universe would vanish.",
+      "reflection": "Use the powerful Dua: \"Ya Hayyu Ya Qayyum, bi rahmatika astagheeth\" (O Ever-Living, O Sustainer, by Your mercy I seek help) when you feel overwhelmed.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "sustenance",
+        "permanence",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-qayyum",
+        "al qayyum",
+        "alqayyum",
+        "al-qayyūm",
+        "القيوم",
+        "self",
+        "subsisting",
+        "sustainer"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 64,
+      "slug": "al-wajid",
+      "arabic": {
+        "script": "الْوَاجِدُ",
+        "plain": "الواجد"
+      },
+      "transliteration": "Al-Wajid",
+      "translation": "The Self-Sufficient, The Finder",
+      "tafsir": "Al-Wajid means Allah lacks nothing and is never in need. He is not dependent on creation, yet we are completely dependent on Him. He also finds and grants what is sought, providing His servants with what they need at the right time.",
+      "reflection": "You may feel incomplete, but Allah is complete. Turn to Him for what you seek. If you're lost, remember that Al-Wajid has already \"found\" you and knows your needs.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "sufficiency",
+        "finding",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-wajid",
+        "al wajid",
+        "alwajid",
+        "الواجد",
+        "self",
+        "sufficient",
+        "finder"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 65,
+      "slug": "al-majid-noble",
+      "arabic": {
+        "script": "الْمَاجِدُ",
+        "plain": "الماجد"
+      },
+      "transliteration": "Al-Majid",
+      "translation": "The Noble, The Most Honorable",
+      "tafsir": "Related to Al-Majid (48), emphasizing the abundance of His noble qualities and the vastness of His generosity. Al-Majid (48) emphasizes His perfect glory in essence, while Al-Majid (65) highlights how that glory is revealed through noble and generous deeds.",
+      "reflection": "When Allah blesses you beyond what you deserve, that is from Al-Majid, the One whose glory is shown through generous giving.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "glory",
+        "honor",
+        "generosity"
+      ],
+      "searchKeywords": [
+        "al-majid",
+        "al majid",
+        "almajid",
+        "الماجد",
+        "noble",
+        "honorable"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 66,
+      "slug": "al-wahid",
+      "arabic": {
+        "script": "الْوَاحِدُ",
+        "plain": "الواحد"
+      },
+      "transliteration": "Al-Wahid",
+      "translation": "The One",
+      "tafsir": "Al-Wahid means Allah is absolutely One without partner, division, or equal. There is nothing like Him in His essence, attributes, or actions.",
+      "reflection": "When your heart feels scattered between many attachments, remember your worship belongs to One.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "oneness",
+        "tawhid",
+        "clarity"
+      ],
+      "searchKeywords": [
+        "al-wahid",
+        "al wahid",
+        "alwahid",
+        "الواحد"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 67,
+      "slug": "al-ahad",
+      "arabic": {
+        "script": "الْأَحَدُ",
+        "plain": "الأحد"
+      },
+      "transliteration": "Al-Ahad",
+      "translation": "The Unique",
+      "tafsir": "Al-Ahad means Allah is uniquely One in a way that cannot be broken down, shared, or compared. While Al-Wahid affirms His oneness, Al-Ahad removes any possibility of similarity or equality.",
+      "reflection": "Nothing in creation can fill the space meant for the One who is completely unique.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "oneness",
+        "tawhid",
+        "uniqueness"
+      ],
+      "searchKeywords": [
+        "al-ahad",
+        "al ahad",
+        "alahad",
+        "الأحد",
+        "unique"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 68,
+      "slug": "as-samad",
+      "arabic": {
+        "script": "الصَّمَدُ",
+        "plain": "الصمد"
+      },
+      "transliteration": "As-Samad",
+      "translation": "The Eternal",
+      "tafsir": "Everyone and everything needs Him, but He needs no one. He is the one we turn to for every need, from a glass of water to Jannah.",
+      "reflection": "Go to Him first for everything. People may fail you, but As-Samad never depends on anyone and never fails anyone.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "independence",
+        "eternity",
+        "trust"
+      ],
+      "searchKeywords": [
+        "as-samad",
+        "as samad",
+        "assamad",
+        "aş-şamad",
+        "الصمد",
+        "eternal"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 69,
+      "slug": "al-qadir",
+      "arabic": {
+        "script": "الْقَادِرُ",
+        "plain": "القادر"
+      },
+      "transliteration": "Al-Qadir",
+      "translation": "The Omnipotent",
+      "tafsir": "Al-Qadir means Allah has complete ability over everything. Nothing limits His power, not time, not space, not difficulty. What seems impossible to us is effortless for Him.",
+      "reflection": "When something feels impossible in your life, remember it is only impossible to you, not to Al-Qadir.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "power",
+        "ability",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-qadir",
+        "al qadir",
+        "alqadir",
+        "al-qādir",
+        "القادر",
+        "omnipotent"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 70,
+      "slug": "al-muqtadir",
+      "arabic": {
+        "script": "الْمُقْتَدِرُ",
+        "plain": "المقتدر"
+      },
+      "transliteration": "Al-Muqtadir",
+      "translation": "The All-Powerful / Determinant",
+      "tafsir": "Al-Muqtadir strengthens the meaning of Al-Qadir. It emphasizes not just ability, but absolute, precise, and deliberate power. Everything happens according to His measured decree. His power is always paired with wisdom.",
+      "reflection": "When things feel out of control, remind yourself that Al-Muqtadir is the one determining the outcome of every situation.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "power",
+        "determination",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-muqtadir",
+        "al muqtadir",
+        "almuqtadir",
+        "المقتدر",
+        "powerful",
+        "determinant"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 71,
+      "slug": "al-muqaddim",
+      "arabic": {
+        "script": "الْمُقَدِّمُ",
+        "plain": "المقدم"
+      },
+      "transliteration": "Al-Muqaddim",
+      "translation": "The One Who Brings Forward",
+      "tafsir": "Al-Muqaddim is the One who advances whatever He wills. He brings people forward in status, honor, opportunity, guidance, or provision. He moves events ahead according to His wisdom.",
+      "reflection": "If you want to move forward in life, ask Al-Muqaddim to accelerate your progress and bring you closer to your goals.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "timing",
+        "guidance",
+        "purpose"
+      ],
+      "searchKeywords": [
+        "al-muqaddim",
+        "al muqaddim",
+        "almuqaddim",
+        "المقدم",
+        "brings",
+        "forward"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 72,
+      "slug": "al-mu-akhkhir",
+      "arabic": {
+        "script": "الْمُؤَخِّرُ",
+        "plain": "المؤخر"
+      },
+      "transliteration": "Al-Mu'akhkhir",
+      "translation": "The Delayer",
+      "tafsir": "Al-Mu'akhkhir is the One who postpones whatever He wills. He delays provision, success, answers, or even consequences out of wisdom, not neglect. This name aligns with Al-Muqaddim, who brings some things forward while delaying others for protection, testing, or better timing.",
+      "reflection": "Be patient with \"delayed\" prayers. Al-Mu'akhkhir knows the perfect time for everything. Trust the delay.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "timing",
+        "patience",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-mu'akhkhir",
+        "al mu'akhkhir",
+        "almuakhkhir",
+        "المؤخر",
+        "delayer"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 73,
+      "slug": "al-awwal",
+      "arabic": {
+        "script": "الْأَوَّلُ",
+        "plain": "الأول"
+      },
+      "transliteration": "Al-Awwal",
+      "translation": "The First",
+      "tafsir": "Al-Awwal means Allah existed before everything. There was nothing before Him. No beginning, no origin, no creator above Him. This relates to names like Al-Wahid and Al-Ahad, highlighting uniqueness and eternal existence. Everything else had a starting point. He did not.",
+      "reflection": "Make Him the \"First\" in your day, the \"First\" in your decisions, and the \"First\" in your heart.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "beginning",
+        "origin",
+        "eternity"
+      ],
+      "searchKeywords": [
+        "al-awwal",
+        "al awwal",
+        "alawwal",
+        "الأول",
+        "first"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 74,
+      "slug": "al-akhir",
+      "arabic": {
+        "script": "الْآخِرُ",
+        "plain": "الآخر"
+      },
+      "transliteration": "Al-Akhir",
+      "translation": "The Last",
+      "tafsir": "Al-Akhir means Allah remains after everything ends. When creation ceases, when worlds are folded, when time ends, He remains. Al-Awwal and Al-Akhir together show His control over all time, beginning and end. Nothing outlasts Him.",
+      "reflection": "Everything we love in this world will end, but He remains. Invest in the \"Last\" (the Hereafter) rather than the temporary.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "ending",
+        "eternity",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-akhir",
+        "al akhir",
+        "alakhir",
+        "الآخر",
+        "last"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 75,
+      "slug": "az-zahir",
+      "arabic": {
+        "script": "الظَّاهِرُ",
+        "plain": "الظاهر"
+      },
+      "transliteration": "Az-Zahir",
+      "translation": "The Manifest",
+      "tafsir": "Az-Zahir means Allah's existence and signs are clear and evident. His creation, order, mercy, and power all point toward Him. He is not hidden in the sense of being absent. His signs are everywhere. Az-Zahir does not mean physically visible; rather, His proofs are undeniable.",
+      "reflection": "Look at the sunset, the complex human body, and the vast oceans. Az-Zahir is clearly visible through His work.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "manifest",
+        "signs",
+        "awareness"
+      ],
+      "searchKeywords": [
+        "az-zahir",
+        "az zahir",
+        "azzahir",
+        "az-zāhir",
+        "الظاهر",
+        "manifest"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 76,
+      "slug": "al-batin",
+      "arabic": {
+        "script": "الْبَاطِنُ",
+        "plain": "الباطن"
+      },
+      "transliteration": "Al-Batin",
+      "translation": "The Hidden One",
+      "tafsir": "Al-Batin means Allah is beyond human perception and full comprehension. We cannot see Him in this life, and our minds cannot fully grasp His reality. Allah is manifest through His signs and creation (Az-Zahir), yet hidden in His essence (Al-Batin). He is closer to you than anyone, yet beyond all imagination.",
+      "reflection": "Even when you don't see Him, Al-Batin is nearer to you than your own thoughts. Seek Him in the silence of your heart; that is where Al-Batin is found.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "hidden",
+        "nearness",
+        "reflection"
+      ],
+      "searchKeywords": [
+        "al-batin",
+        "al batin",
+        "albatin",
+        "al-bāţin",
+        "الباطن",
+        "hidden"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 77,
+      "slug": "al-wali",
+      "arabic": {
+        "script": "الْوَالِي",
+        "plain": "الوالي"
+      },
+      "transliteration": "Al-Wali",
+      "translation": "The Sole Governor",
+      "tafsir": "Al-Wali comes from the root W-L-Y, meaning to be near, to be in charge, and to govern. He is the sole planner, ruler, and manager of all affairs across creation, organizing every decree with complete wisdom and authority.",
+      "reflection": "When circumstances shift beyond your reach, remember that Al-Wali governs every outcome. Place your trust in the One whose plan never fails.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "governance",
+        "protection",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-wali",
+        "al wali",
+        "alwali",
+        "al-wālī",
+        "الوالي",
+        "sole",
+        "governor",
+        "w-l-y"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 78,
+      "slug": "muta-ali",
+      "arabic": {
+        "script": "الْمُتَعَالِي",
+        "plain": "المتعالي"
+      },
+      "transliteration": "Al-Muta'ali",
+      "translation": "The Self-Exalted",
+      "tafsir": "Al-Muta'ali means Allah is far above any weakness, injustice, limitation, or imperfection. His greatness is beyond comparison, and no status rivals His. He is exalted above what people wrongly attribute to Him.",
+      "reflection": "When you describe Allah, know that He is even more Great than what you can say. Let this fill you with awe.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "majesty",
+        "transcendence",
+        "humility"
+      ],
+      "searchKeywords": [
+        "al-muta'ali",
+        "al muta'ali",
+        "muta'ali",
+        "mutaali",
+        "mutaʻali",
+        "المتعالي",
+        "self",
+        "exalted"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 79,
+      "slug": "al-barr",
+      "arabic": {
+        "script": "الْبَر",
+        "plain": "البر"
+      },
+      "transliteration": "Al-Barr",
+      "translation": "The Source of Goodness",
+      "tafsir": "Al-Barr means Allah is perfectly kind, gentle, and the source of all goodness. His goodness reaches His creation constantly through forgiveness, provision, guidance, and mercy. This connects to Ar-Rahman and Ar-Rahim, but Al-Barr emphasizes active goodness and sincerity in giving.",
+      "reflection": "Every blessing, even the ones you overlook, is from Al-Barr. Be a \"Barr\" (kind) person to everyone to reflect His goodness through your own character.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "goodness",
+        "kindness",
+        "gratitude"
+      ],
+      "searchKeywords": [
+        "al-barr",
+        "al barr",
+        "albarr",
+        "البر",
+        "source",
+        "goodness"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 80,
+      "slug": "at-tawwab",
+      "arabic": {
+        "script": "التَّوَّابُ",
+        "plain": "التواب"
+      },
+      "transliteration": "At-Tawwab",
+      "translation": "Acceptor of Repentance",
+      "tafsir": "At-Tawwab means Allah repeatedly accepts repentance. No matter how many times a servant returns sincerely, He continues to forgive. Al-Ghafur forgives greatly. Al-Ghaffar forgives repeatedly. At-Tawwab emphasizes that He lovingly turns toward the one who turns back to Him.",
+      "reflection": "Never feel guilty enough to stop praying. At-Tawwab is waiting for your return. One \"Astaghfirullah\" can change your entire life.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "repentance",
+        "forgiveness",
+        "hope"
+      ],
+      "searchKeywords": [
+        "at-tawwab",
+        "at tawwab",
+        "attawwab",
+        "at-tawwāb",
+        "التواب",
+        "acceptor",
+        "repentance"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 81,
+      "slug": "al-muntaqim",
+      "arabic": {
+        "script": "الْمُنْتَقِمُ",
+        "plain": "المنتقم"
+      },
+      "transliteration": "Al-Muntaqim",
+      "translation": "The Avenger",
+      "tafsir": "Al-Muntaqim means Allah holds wrongdoers, oppressors, and persistent tyrants strictly accountable when they refuse to repent. His retribution is never reckless or driven by anger; it is measured, exact, and rooted in justice.",
+      "reflection": "Never take oppression lightly, and never despair when injustice seems unchecked. Al-Muntaqim ensures every wrong is answered in due time.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "justice",
+        "accountability",
+        "balance"
+      ],
+      "searchKeywords": [
+        "al-muntaqim",
+        "al muntaqim",
+        "almuntaqim",
+        "المنتقم",
+        "avenger"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 82,
+      "slug": "al-afuw",
+      "arabic": {
+        "script": "الْعَفُوٌّ",
+        "plain": "العفو"
+      },
+      "transliteration": "Al-'Afuw",
+      "translation": "The Pardoner",
+      "tafsir": "Unlike Ghaffar (veiling), Afuw means to completely \"wipe away\" the sin, as if it never existed on your record at all. Al-'Afuww removes the sin fully.",
+      "reflection": "No matter how heavy your past feels, Allah can wipe it away completely. He loves to erase sins when we sincerely say sorry and try to change.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "pardon",
+        "forgiveness",
+        "mercy"
+      ],
+      "searchKeywords": [
+        "al-'afuw",
+        "al 'afuw",
+        "alafuw",
+        "al-'afūw",
+        "العفو",
+        "pardoner"
+      ],
+      "visual": {
+        "motifId": "calm-waters",
+        "svgComponentKey": "motif-calm-waters",
+        "accentColor": "#6FA8A8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 83,
+      "slug": "ar-ra-uf",
+      "arabic": {
+        "script": "الرَّءُوفُ",
+        "plain": "الرءوف"
+      },
+      "transliteration": "Ar-Ra'uf",
+      "translation": "The Most Kind",
+      "tafsir": "Ar-Ra'uf means Allah is extremely gentle and kind with His servants. His mercy is soft and caring. He shows this by delaying punishment, giving many chances, guiding us back after mistakes, and protecting us from harm we don't even see. Ar-Ra'uf highlights emotional softness and care.",
+      "reflection": "Look at the small mercies in your day. That is the Ra'fa (compassion) of Allah keeping you safe.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "kindness",
+        "compassion",
+        "mercy"
+      ],
+      "searchKeywords": [
+        "ar-ra'uf",
+        "ar ra'uf",
+        "arrauf",
+        "ar-ra'ūf",
+        "الرءوف",
+        "kind"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    },
+    {
+      "id": 84,
+      "slug": "malik-al-mulk",
+      "arabic": {
+        "script": "مَالِكُ الْمُلْكِ",
+        "plain": "مالك الملك"
+      },
+      "transliteration": "Malik al-Mulk",
+      "translation": "Master of the Kingdom",
+      "tafsir": "Malik al-Mulk means Allah owns all power, authority, wealth, and control. No one truly owns anything forever. Everything we have is from Allah, and it can change at any time.",
+      "reflection": "Everything you \"own\" your car, your house, your skills actually belongs to Him. Be a good steward of His property.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "sovereignty",
+        "dominion",
+        "majesty"
+      ],
+      "searchKeywords": [
+        "malik al-mulk",
+        "malik al mulk",
+        "malik almulk",
+        "mālik al-mulk",
+        "مالك الملك",
+        "master",
+        "kingdom"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 85,
+      "slug": "dhu-al-jalali-wa-l-ikram",
+      "arabic": {
+        "script": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+        "plain": "ذو الجلال والإكرام"
+      },
+      "transliteration": "Dhu al-Jalali wa'l-Ikram",
+      "translation": "Possessor of Glory and Honor",
+      "tafsir": "This Name shows two sides of Allah together: He is Great and Powerful, and He is Kind and Generous Allah is not only someone we fear, but also someone who honors and gives.",
+      "reflection": "Spend your life honoring the One who holds all Glory. The more you honor Him, the more He honors you.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "majesty",
+        "honor",
+        "generosity"
+      ],
+      "searchKeywords": [
+        "dhu al-jalali wa'l-ikram",
+        "dhu al jalali wa'l ikram",
+        "dhu aljalali walikram",
+        "dhū al-jalāli wa'l-ikrām",
+        "ذو الجلال والإكرام",
+        "possessor",
+        "glory",
+        "honor"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 86,
+      "slug": "al-muqsit",
+      "arabic": {
+        "script": "الْمُقْسِطُ",
+        "plain": "المقسط"
+      },
+      "transliteration": "Al-Muqsit",
+      "translation": "The Just One",
+      "tafsir": "Al-Muqsit means Allah is always fair. He gives everyone their rights. He never treats anyone unfairly. This Name is connected to Al- Adl (The Most Just), but Al-Muqsit shows how Allah actively gives justice. He fixes wrong situations and restores balance.",
+      "reflection": "Please be careful with your dealings with family and coworkers. Al-Muqsit loves those who act with equity.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "justice",
+        "fairness",
+        "balance"
+      ],
+      "searchKeywords": [
+        "al-muqsit",
+        "al muqsit",
+        "almuqsit",
+        "المقسط",
+        "just"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 87,
+      "slug": "al-jami",
+      "arabic": {
+        "script": "الْجَامِعُ",
+        "plain": "الجامع"
+      },
+      "transliteration": "Al-Jami",
+      "translation": "The Gatherer",
+      "tafsir": "Al-Jami means Allah brings things and people together. He gathers hearts, families, souls, and even all creation on the Day of Judgment.",
+      "reflection": "If people drift apart, Allah can bring them back together. If your life feels broken into pieces, Allah can reunite what is scattered.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "gathering",
+        "unity",
+        "hope"
+      ],
+      "searchKeywords": [
+        "al-jami",
+        "al jami",
+        "aljami",
+        "al-jāmi",
+        "الجامع",
+        "gatherer"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 88,
+      "slug": "al-ghaniyy",
+      "arabic": {
+        "script": "الْغَنِيُّ",
+        "plain": "الغني"
+      },
+      "transliteration": "Al-Ghaniyy",
+      "translation": "The Self-Sufficient / Wealthy",
+      "tafsir": "Al-Ghani means Allah does not need anything from anyone. He is complete and perfect on His own. We need food, rest, love, and help, but Allah needs nothing.",
+      "reflection": "When you ask Him, remember you are asking the One who owns the treasures of the heavens and earth. Don't be shy.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "independence",
+        "abundance",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-ghaniyy",
+        "al ghaniyy",
+        "alghaniyy",
+        "الغني",
+        "self",
+        "sufficient",
+        "wealthy"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 89,
+      "slug": "al-mughni",
+      "arabic": {
+        "script": "الْمُغْنِي",
+        "plain": "المغني"
+      },
+      "transliteration": "Al-Mughni",
+      "translation": "The Enricher",
+      "tafsir": "Al-Mughni means Allah gives richness and sufficiency. He makes people independent from others by providing for them. Richness is not only money. It can be: peace in the heart, contentment, emotional strength, or enough of what you need.",
+      "reflection": "True wealth is the \"wealth of the soul.\" Ask Al-Mughni to enrich your heart with contentment (Qana'ah).",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "provision",
+        "enrichment",
+        "generosity"
+      ],
+      "searchKeywords": [
+        "al-mughni",
+        "al mughni",
+        "almughni",
+        "المغني",
+        "enricher"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 90,
+      "slug": "al-mani",
+      "arabic": {
+        "script": "الْمَانِعُ",
+        "plain": "المانع"
+      },
+      "transliteration": "Al-Mani",
+      "translation": "The Withholder / Preventer",
+      "tafsir": "Al-Mani means Allah sometimes stops things from reaching us. He may block a plan, delay a wish, or close a door not to hurt us, but to protect us. What we want is not always what is good for us. Allah sees what we cannot see.",
+      "reflection": "Thank Him for the \"unanswered\" prayers. Al-Mani was likely protecting you from a storm you couldn't see.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "protection",
+        "limits",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-mani",
+        "al mani",
+        "almani",
+        "al-māni",
+        "المانع",
+        "withholder",
+        "preventer"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 91,
+      "slug": "ad-darr",
+      "arabic": {
+        "script": "الضَّارُ",
+        "plain": "الضار"
+      },
+      "transliteration": "Ad-Darr",
+      "translation": "The Distresser",
+      "tafsir": "Ad-Darr means Allah allows hardship and pain to happen for a purpose. He never hurts without wisdom. No harm can reach anyone without His permission. Hard moments can: teach us patience, soften our hearts, bring us closer to Allah or protect us from a bigger harm.",
+      "reflection": "If Allah allowed this pain, He also allowed the strength inside you to survive it and the wisdom waiting to grow from it.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "trial",
+        "reflection",
+        "trust"
+      ],
+      "searchKeywords": [
+        "ad-darr",
+        "ad darr",
+        "addarr",
+        "الضار",
+        "distresser"
+      ],
+      "visual": {
+        "motifId": "balanced-scales",
+        "svgComponentKey": "motif-balanced-scales",
+        "accentColor": "#8FA7B8"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "mandala"
+      }
+    },
+    {
+      "id": 92,
+      "slug": "an-nafi",
+      "arabic": {
+        "script": "النَّافِعُ",
+        "plain": "النافع"
+      },
+      "transliteration": "An-Nafi",
+      "translation": "The Benefactor",
+      "tafsir": "An-Nafi means Allah is the One who gives benefit. No benefit can reach anyone without His permission. Every good thing in your life, health, peace, guidance, and love all come from Him. Allah allows hardship(Ad-Darr), but He also brings benefit from it.",
+      "reflection": "Harm and benefit are both from Him. Don't fear people; fear only the One who controls the outcome of every event.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "benefit",
+        "provision",
+        "gratitude"
+      ],
+      "searchKeywords": [
+        "an-nafi",
+        "an nafi",
+        "annafi",
+        "an-nāfi",
+        "النافع",
+        "benefactor"
+      ],
+      "visual": {
+        "motifId": "gentle-rain",
+        "svgComponentKey": "motif-gentle-rain",
+        "accentColor": "#5B8FB9"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "garden"
+      }
+    },
+    {
+      "id": 93,
+      "slug": "an-nur",
+      "arabic": {
+        "script": "النُّورُ",
+        "plain": "النور"
+      },
+      "transliteration": "An-Nur",
+      "translation": "The Light",
+      "tafsir": "An-Nur means Allah is the Light of the heavens and the earth. This does not mean physical light only. It means Allah is the source of guidance, truth, clarity, and peace. This Name connects to Al-Hadi (The Guide). Allah lights the way so we can find the right path.",
+      "reflection": "When life feels dark or confusing, ask An-Nur to illuminate your path and give you \"Basira\" (spiritual insight).",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "light",
+        "guidance",
+        "hope"
+      ],
+      "searchKeywords": [
+        "an-nur",
+        "an nur",
+        "annur",
+        "an-nūr",
+        "النور",
+        "light"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 94,
+      "slug": "al-hadi",
+      "arabic": {
+        "script": "الْهَادِي",
+        "plain": "الهادي"
+      },
+      "transliteration": "Al-Hadi",
+      "translation": "The Guide",
+      "tafsir": "Al-Hadi means Allah is the One who guides hearts to the truth. People can show directions, but only Allah can guide the heart to believe, change, and grow. Allah guides us gently or through mistakes and lessons. Even wrong turns can lead us back to the right path. This Name connects to An-Nur (The Light), as Allah lights our way.",
+      "reflection": "We say \"Ihdinas-sirat al-mustaqim\" (Guide us to the straight path) at least 17 times a day. Rely on Al-Hadi for every decision.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "guidance",
+        "direction",
+        "light"
+      ],
+      "searchKeywords": [
+        "al-hadi",
+        "al hadi",
+        "alhadi",
+        "الهادي",
+        "guide"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 95,
+      "slug": "al-badi",
+      "arabic": {
+        "script": "الْبَدِيعُ",
+        "plain": "البديع"
+      },
+      "transliteration": "Al-Badi",
+      "translation": "The Most Creative Originator",
+      "tafsir": "Al-Badi means Allah creates in unique and amazing ways, without copying anything. Every person, every sky, every leaf is created in a special design. This name refers to Al-Khaliq (The Creator) and Al-Musawwir (The Fashioner), emphasizing that Allah creates with beauty and uniqueness.",
+      "reflection": "Innovation and beauty come from Him. Look for the \"Badi\" (wonderful) details in a simple leaf or a sunset.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "creation",
+        "originality",
+        "wonder"
+      ],
+      "searchKeywords": [
+        "al-badi",
+        "al badi",
+        "albadi",
+        "البديع",
+        "creative",
+        "originator"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 96,
+      "slug": "al-baqi",
+      "arabic": {
+        "script": "الْبَاقِي",
+        "plain": "الباقي"
+      },
+      "transliteration": "Al-Baqi",
+      "translation": "The Ever-Lasting",
+      "tafsir": "Al-Baqi signifies that Allah is eternal and unchanging, while everything else, people, success, and the world, changes or fades away. This name relates to Al-Awwal (The First) and Al-Akhir (The Last), emphasizing that Allah existed before all and will endure after everything else is gone.",
+      "reflection": "Don't get too attached to this world. It's a hotel, not a home. Invest in the things that stay, your good deeds.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "permanence",
+        "eternity",
+        "trust"
+      ],
+      "searchKeywords": [
+        "al-baqi",
+        "al baqi",
+        "albaqi",
+        "الباقي",
+        "ever",
+        "lasting"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 97,
+      "slug": "al-warit",
+      "arabic": {
+        "script": "الْوَارِثُ",
+        "plain": "الوارث"
+      },
+      "transliteration": "Al-Warith",
+      "translation": "The Inheritor",
+      "tafsir": "Al-Warith means Allah is the One who remains after everything ends, and everything returns to Him. Humans inherit things from other humans. But Allah \"inherits\" all creation when people pass away, nations disappear, and the world ends.",
+      "reflection": "You are just \"borrowing\" your life and your property. Use them to please the Inheritor before you return them to Him.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "inheritance",
+        "permanence",
+        "reflection"
+      ],
+      "searchKeywords": [
+        "al-warith",
+        "al warith",
+        "al-warit",
+        "al warit",
+        "alwarit",
+        "الوارث",
+        "inheritor"
+      ],
+      "visual": {
+        "motifId": "open-horizon",
+        "svgComponentKey": "motif-open-horizon",
+        "accentColor": "#7FB3A6"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "galaxy"
+      }
+    },
+    {
+      "id": 98,
+      "slug": "ar-rashid",
+      "arabic": {
+        "script": "الرَّشِيدُ",
+        "plain": "الرشيد"
+      },
+      "transliteration": "Ar-Rashid",
+      "translation": "The Guide to the Right Path",
+      "tafsir": "Ar-Rashid means Allah guides people and events to what is right and best, even when we don't understand it. At times, Allah guides us by opening doors for us. Other times, He guides us by closing them. Ar-Rashid is guiding the outcome with wisdom we cannot yet see.",
+      "reflection": "What you desire may not be what you truly need. Trust the One who sees the entire journey. When faced with choices, seek guidance from Ar-Rashid to lead your heart toward the better option for your Akhirah.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "guidance",
+        "right path",
+        "wisdom"
+      ],
+      "searchKeywords": [
+        "ar-rashid",
+        "ar rashid",
+        "arrashid",
+        "الرشيد",
+        "guide",
+        "right",
+        "path"
+      ],
+      "visual": {
+        "motifId": "radiant-light",
+        "svgComponentKey": "motif-radiant-light",
+        "accentColor": "#E9C46A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "lantern"
+      }
+    },
+    {
+      "id": 99,
+      "slug": "as-sabur",
+      "arabic": {
+        "script": "الصَّبُورُ",
+        "plain": "الصبور"
+      },
+      "transliteration": "As-Sabur",
+      "translation": "The Patient",
+      "tafsir": "As-Sabur means Allah is extremely patient with people. He does not rush to punish when we sin. He gives time to reflect, return, and change. So As-Sabur teaches us that Allah wants our return, not our destruction.",
+      "reflection": "If the Creator is patient with you, you should be patient with yourself and with other people.",
+      "source": "@nurqalbnotes",
+      "tags": [
+        "patience",
+        "endurance",
+        "comfort"
+      ],
+      "searchKeywords": [
+        "as-sabur",
+        "as sabur",
+        "assabur",
+        "aş-şabūr",
+        "الصبور",
+        "patient"
+      ],
+      "visual": {
+        "motifId": "steadfast-mountain",
+        "svgComponentKey": "motif-steadfast-mountain",
+        "accentColor": "#7D8A6A"
+      },
+      "tasbih": {
+        "recommendedCounts": [
+          33,
+          100
+        ],
+        "defaultGameTheme": "river"
+      }
+    }
+  ]
+}

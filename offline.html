@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E1430" />
+  <title>Offline — Dhikr &amp; Asma al-Husna</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0e1430;
+      --surface: #141c3c;
+      --text: #f2f5ff;
+      --muted: #bac6e4;
+      --accent: #f0c66e;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid rgba(217, 184, 106, 0.25);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    h1 { font-size: 1.25rem; margin: 16px 0 8px; }
+    p { font-size: 0.94rem; color: var(--muted); line-height: 1.55; margin: 0 0 20px; }
+    button {
+      background: var(--accent);
+      color: #132520;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="14" y="14" width="36" height="36" rx="4" stroke="#D9B86A" stroke-width="2.5" />
+      <rect x="14" y="14" width="36" height="36" rx="4" transform="rotate(45 32 32)" stroke="#D9B86A" stroke-width="2.5" />
+      <circle cx="32" cy="32" r="10" fill="#163832" stroke="#D9B86A" stroke-width="2" />
+    </svg>
+    <h1>You Are Offline</h1>
+    <p>Open the cached sanctuary home screen to continue your Dhikr Tasbih, Game Modes, Reflections, and 99 Names offline.</p>
+    <button type="button" onclick="window.location.href='./index.html'">Return to App</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,130 @@
+{
+  "modeVisuals": {
+    "garden": {
+      "viewBox": "0 0 800 500",
+      "animationStyle": "grow-and-bloom",
+      "ambientMotion": "Gentle sway of stems and drifting petals",
+      "reducedMotionFallback": "Static bloom states that fade in without movement"
+    },
+    "galaxy": {
+      "viewBox": "0 0 800 500",
+      "animationStyle": "twinkle-and-swirl",
+      "ambientMotion": "Slow rotation of the nebula and soft star twinkle",
+      "reducedMotionFallback": "Static starfield with constellations fading in"
+    },
+    "mandala": {
+      "viewBox": "0 0 600 600",
+      "animationStyle": "radial-expand",
+      "ambientMotion": "Slow outward pulse of rings",
+      "reducedMotionFallback": "Rings appear fully drawn with no pulse"
+    },
+    "lantern": {
+      "viewBox": "0 0 800 500",
+      "animationStyle": "ignite-in-sequence",
+      "ambientMotion": "Soft flicker of lantern light",
+      "reducedMotionFallback": "Lanterns glow steadily with no flicker"
+    },
+    "river": {
+      "viewBox": "0 0 800 400",
+      "animationStyle": "ripple-outward",
+      "ambientMotion": "Gentle water ripples across the surface",
+      "reducedMotionFallback": "Stones appear with a static water surface"
+    }
+  },
+  "reflectionWaves": [
+    {
+      "stage": 1,
+      "startCount": 1,
+      "endCount": 25,
+      "title": "Blessings of Creation & Health",
+      "prompt": "Think of one part of your body or one gift of creation you are grateful for.",
+      "visualMood": "warm-dawn"
+    },
+    {
+      "stage": 2,
+      "startCount": 26,
+      "endCount": 50,
+      "title": "Relationships & Community",
+      "prompt": "Think of one person who has been kind to you and make a quiet prayer for them.",
+      "visualMood": "soft-gold"
+    },
+    {
+      "stage": 3,
+      "startCount": 51,
+      "endCount": 75,
+      "title": "Sustenance & Shelter",
+      "prompt": "Reflect on the food, home, and daily provisions that have sustained you.",
+      "visualMood": "gentle-green"
+    },
+    {
+      "stage": 4,
+      "startCount": 76,
+      "endCount": 100,
+      "title": "Guidance, Ease & Hope",
+      "prompt": "Ask Allah for guidance and ease, and hold a quiet hope for the days ahead.",
+      "visualMood": "calm-twilight"
+    }
+  ],
+  "nameVisualMotifs": [
+    {
+      "id": "radiant-light",
+      "name": "Radiant Light",
+      "associatedNames": [
+        "An-Nur",
+        "Al-Hadi"
+      ],
+      "description": "Soft rays of light spreading from a calm center.",
+      "imagery": "Abstract light rays, no figures"
+    },
+    {
+      "id": "balanced-scales",
+      "name": "Balanced Scales",
+      "associatedNames": [
+        "Al-'Adl",
+        "Al-Muqsit"
+      ],
+      "description": "Symmetrical geometric poise and equal measure without figures.",
+      "imagery": "Faceted abstract balance beam, concentric plumb lines, golden equilibrium rings"
+    },
+    {
+      "id": "gentle-rain",
+      "name": "Gentle Rain",
+      "associatedNames": [
+        "Al-Wadud",
+        "Al-Ghaffar"
+      ],
+      "description": "Soft droplets falling on still water.",
+      "imagery": "Fine rain lines and concentric ripples, no figures"
+    },
+    {
+      "id": "open-horizon",
+      "name": "Open Horizon",
+      "associatedNames": [
+        "Al-Basit",
+        "Al-Wasi"
+      ],
+      "description": "A wide, open landscape under a calm sky.",
+      "imagery": "Simple horizon line with sky gradient, no figures"
+    },
+    {
+      "id": "steadfast-mountain",
+      "name": "Steadfast Mountain",
+      "associatedNames": [
+        "Al-Matin",
+        "Al-Qayyum"
+      ],
+      "description": "A firm, unmoving mountain shape.",
+      "imagery": "Layered geometric mountain silhouettes, no figures"
+    },
+    {
+      "id": "calm-waters",
+      "name": "Calm Waters",
+      "associatedNames": [
+        "As-Salam",
+        "Al-Mu'min"
+      ],
+      "description": "Still water reflecting the sky.",
+      "imagery": "Smooth water surface with soft reflections, no figures"
+    }
+  ]
+}

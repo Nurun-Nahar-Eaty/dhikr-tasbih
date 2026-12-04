@@ -1,0 +1,156 @@
+{
+  "appMeta": {
+    "name": "Dhikr & Asma al-Husna",
+    "shortName": "Dhikr",
+    "version": "1.1.0",
+    "defaultLocale": "en",
+    "supportedTextDirections": [
+      "ltr",
+      "rtl"
+    ]
+  },
+  "tabs": [
+    {
+      "id": "dhikr",
+      "label": "Dhikr",
+      "route": "/dhikr",
+      "iconName": "fingerprint"
+    },
+    {
+      "id": "game-mode",
+      "label": "Game Mode",
+      "route": "/game",
+      "iconName": "flower"
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection",
+      "route": "/reflection",
+      "iconName": "sparkles"
+    },
+    {
+      "id": "99-names",
+      "label": "99 Names",
+      "route": "/names",
+      "iconName": "book-open"
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "route": "/settings",
+      "iconName": "settings"
+    }
+  ],
+  "typography": {
+    "arabicFontSizeScale": [
+      {
+        "id": "small",
+        "label": "Small",
+        "rem": 1.25
+      },
+      {
+        "id": "medium",
+        "label": "Medium",
+        "rem": 1.75
+      },
+      {
+        "id": "large",
+        "label": "Large",
+        "rem": 2.25
+      },
+      {
+        "id": "extra-large",
+        "label": "Extra Large",
+        "rem": 2.75
+      }
+    ],
+    "defaultArabicFontSize": "medium",
+    "transliterationEnabledDefault": true,
+    "translationEnabledDefault": true,
+    "lineHeightPresets": [
+      {
+        "id": "compact",
+        "label": "Compact",
+        "value": 1.5
+      },
+      {
+        "id": "comfortable",
+        "label": "Comfortable",
+        "value": 1.9
+      },
+      {
+        "id": "relaxed",
+        "label": "Relaxed",
+        "value": 2.2
+      }
+    ],
+    "defaultLineHeight": "comfortable"
+  },
+  "accessibility": {
+    "reduceMotionDefault": false,
+    "highContrastOption": {
+      "available": true,
+      "defaultEnabled": false,
+      "label": "High Contrast"
+    },
+    "screenReaderAnnouncements": {
+      "enabled": true,
+      "announceCountChanges": true,
+      "announceMilestones": true,
+      "announceCompletion": true
+    }
+  },
+  "offlineCache": {
+    "strategy": "cache-first-for-static-network-first-for-api",
+    "coreDataFiles": [
+      "/data/dhikr.json",
+      "/data/asmaul_husna_99.json",
+      "/data/game-modes.json",
+      "/data/tasbih-beads.json",
+      "/data/visual-themes.json",
+      "/data/reflection.json",
+      "/data/app-config.json"
+    ],
+    "coreRoutes": [
+      "/",
+      "/dhikr",
+      "/game",
+      "/reflection",
+      "/names",
+      "/settings"
+    ],
+    "staticAssets": [
+      "/manifest.webmanifest",
+      "/icons/icon-192.png",
+      "/icons/icon-512.png"
+    ]
+  },
+  "ui": {
+    "defaultTheme": "dark",
+    "themes": [
+      {
+        "id": "dark",
+        "label": "Calm Night (Dark)",
+        "default": true
+      },
+      {
+        "id": "light",
+        "label": "Warm Parchment (Light)",
+        "default": false
+      },
+      {
+        "id": "high-contrast",
+        "label": "High Contrast",
+        "default": false
+      }
+    ]
+  },
+  "storageKeys": {
+    "settings": "tasbih_settings_v1",
+    "dhikrCounts": "tasbih_dhikr_counts_v1",
+    "nameContemplations": "tasbih_name_contemplations_v1",
+    "gameProgress": "tasbih_game_progress_v1",
+    "reflectionCheckpoints": "tasbih_reflection_checkpoints_v1",
+    "sessionHistory": "tasbih_session_history_v1"
+  }
+}

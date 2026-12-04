@@ -1,0 +1,19 @@
+{
+  "name": "dhikr-asma-tasbih-pwa",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Calm, offline-first mobile PWA for Dhikr Tasbih, progressive SVG visual modes, gratitude reflections, and 99 Names of Allah.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 4173",
+    "validate": "node ./scripts/validate.js"
+  },
+  "keywords": [
+    "pwa",
+    "tasbih",
+    "dhikr",
+    "asma-al-husna",
+    "offline-first",
+    "svg"
+  ]
+}

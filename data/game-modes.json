@@ -1,0 +1,379 @@
+{
+  "gameModes": [
+    {
+      "id": "garden",
+      "name": "Garden Bloom",
+      "tagline": "Grow gently with every remembrance",
+      "description": "Soil, sprouts, flowers, and seasonal warmth unfold slowly as you count. No timers, no penalties, no streaks.",
+      "defaultTarget": 33,
+      "supportedTargets": [
+        10,
+        33,
+        66,
+        100
+      ],
+      "palette": {
+        "background": "#F4F1E8",
+        "primary": "#6B8F5E",
+        "accent": "#E6A8B8",
+        "text": "#2F3B2A"
+      },
+      "svgLayerIds": [
+        "garden-soil-base",
+        "garden-sprout-layer",
+        "garden-flower-layer",
+        "garden-seasonal-warmth"
+      ],
+      "milestones": [
+        {
+          "atCount": 10,
+          "title": "First Sprout",
+          "message": "A small green shoot breaks through the soil.",
+          "visualEffect": "sprout-emerge"
+        },
+        {
+          "atCount": 33,
+          "title": "Bloom Cluster",
+          "message": "Flowers open together in a soft cluster.",
+          "visualEffect": "bloom-cluster"
+        },
+        {
+          "atCount": 100,
+          "title": "Full Garden",
+          "message": "The whole garden is in bloom. Peace settles in.",
+          "visualEffect": "seasonal-glow"
+        }
+      ],
+      "layerProgressions": [
+        {
+          "layerId": "garden-soil-base",
+          "unlockAtPercent": 0,
+          "fullAtPercent": 10,
+          "countRule": "Visible immediately to anchor the calm soil bed",
+          "visualChange": "Soil richness settles in"
+        },
+        {
+          "layerId": "garden-sprout-layer",
+          "unlockAtPercent": 10,
+          "fullAtPercent": 45,
+          "countRule": "First sprout appears at 10% (or count 10); leaves unfurl step-by-step until 45%",
+          "visualChange": "Stems and leaves rise gradually"
+        },
+        {
+          "layerId": "garden-flower-layer",
+          "unlockAtPercent": 33,
+          "fullAtPercent": 90,
+          "countRule": "Buds open at 33% milestone and bloom petals progressively per count",
+          "visualChange": "Blossoms open one by one"
+        },
+        {
+          "layerId": "garden-seasonal-warmth",
+          "unlockAtPercent": 75,
+          "fullAtPercent": 100,
+          "countRule": "Golden atmospheric glow gathers from 75% to full 100% completion",
+          "visualChange": "Full warm sunlit canopy"
+        }
+      ]
+    },
+    {
+      "id": "galaxy",
+      "name": "Cosmic Galaxy",
+      "tagline": "Each count lights a new star",
+      "description": "Starlight gathers into a slow nebula swirl, and constellations appear one by one across the night sky.",
+      "defaultTarget": 100,
+      "supportedTargets": [
+        10,
+        33,
+        66,
+        100
+      ],
+      "palette": {
+        "background": "#0E1430",
+        "primary": "#7A8CD9",
+        "accent": "#F2D27A",
+        "text": "#E8ECFF"
+      },
+      "svgLayerIds": [
+        "galaxy-starfield",
+        "galaxy-nebula-swirl",
+        "galaxy-constellation-lines",
+        "galaxy-core-glow"
+      ],
+      "milestones": [
+        {
+          "atCount": 10,
+          "title": "First Star",
+          "message": "A single star shines in the dark.",
+          "visualEffect": "star-twinkle"
+        },
+        {
+          "atCount": 33,
+          "title": "Nebula Glow",
+          "message": "Soft light spreads through the nebula.",
+          "visualEffect": "nebula-glow"
+        },
+        {
+          "atCount": 100,
+          "title": "Constellation Complete",
+          "message": "The constellation is whole, and the sky is calm.",
+          "visualEffect": "constellation-complete"
+        }
+      ],
+      "layerProgressions": [
+        {
+          "layerId": "galaxy-starfield",
+          "unlockAtPercent": 1,
+          "fullAtPercent": 40,
+          "countRule": "Each count kindles a quiet star across the night sky up to 40%",
+          "visualChange": "Stars illuminate progressively"
+        },
+        {
+          "layerId": "galaxy-nebula-swirl",
+          "unlockAtPercent": 25,
+          "fullAtPercent": 75,
+          "countRule": "Soft indigo-violet nebula mist builds after the first quarter",
+          "visualChange": "Nebula opacity and halo expand"
+        },
+        {
+          "layerId": "galaxy-constellation-lines",
+          "unlockAtPercent": 50,
+          "fullAtPercent": 95,
+          "countRule": "Geometric star lines connect gradually between 50% and 95%",
+          "visualChange": "Constellation geometry links stars"
+        },
+        {
+          "layerId": "galaxy-core-glow",
+          "unlockAtPercent": 85,
+          "fullAtPercent": 100,
+          "countRule": "Luminous golden core settles cleanly upon approaching target",
+          "visualChange": "Calm celestial harmony at completion"
+        }
+      ]
+    },
+    {
+      "id": "mandala",
+      "name": "Luminous Mandala",
+      "tagline": "Balance, symmetry, and quiet rings",
+      "description": "Geometric patterns grow outward in symmetry. Soft rings close as your count moves toward completion.",
+      "defaultTarget": 33,
+      "supportedTargets": [
+        10,
+        33,
+        66,
+        100
+      ],
+      "palette": {
+        "background": "#FBF6EE",
+        "primary": "#B98A4E",
+        "accent": "#4E7FA3",
+        "text": "#3A2E22"
+      },
+      "svgLayerIds": [
+        "mandala-center-point",
+        "mandala-inner-ring",
+        "mandala-petal-ring",
+        "mandala-outer-ring"
+      ],
+      "milestones": [
+        {
+          "atCount": 10,
+          "title": "Center Point",
+          "message": "The center of the mandala is set.",
+          "visualEffect": "center-pulse"
+        },
+        {
+          "atCount": 33,
+          "title": "Ring Complete",
+          "message": "The first full ring closes in harmony.",
+          "visualEffect": "ring-complete"
+        },
+        {
+          "atCount": 100,
+          "title": "Symmetry Restored",
+          "message": "Every ring is in balance.",
+          "visualEffect": "symmetry-glow"
+        }
+      ],
+      "layerProgressions": [
+        {
+          "layerId": "mandala-center-point",
+          "unlockAtPercent": 0,
+          "fullAtPercent": 15,
+          "countRule": "Center seed point anchors intention from the very first tap",
+          "visualChange": "Inner seed radiates softly"
+        },
+        {
+          "layerId": "mandala-inner-ring",
+          "unlockAtPercent": 15,
+          "fullAtPercent": 45,
+          "countRule": "Inner geometric facets trace in step with early counts",
+          "visualChange": "First symmetry ring closes"
+        },
+        {
+          "layerId": "mandala-petal-ring",
+          "unlockAtPercent": 45,
+          "fullAtPercent": 80,
+          "countRule": "Eightfold petals unfurl symmetrically from 45% to 80%",
+          "visualChange": "Layered petals expand outward"
+        },
+        {
+          "layerId": "mandala-outer-ring",
+          "unlockAtPercent": 80,
+          "fullAtPercent": 100,
+          "countRule": "Outer celestial border seals the mandala on completion",
+          "visualChange": "Full balanced perimeter gleams"
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "name": "Starlight & Lanterns",
+      "tagline": "A quiet courtyard after sunset",
+      "description": "Lanterns glow one at a time along an evening courtyard while the night sky fills with stars above.",
+      "defaultTarget": 33,
+      "supportedTargets": [
+        10,
+        33,
+        66,
+        100
+      ],
+      "palette": {
+        "background": "#1C1A2E",
+        "primary": "#E9A85B",
+        "accent": "#8FB8DE",
+        "text": "#F5EBDD"
+      },
+      "svgLayerIds": [
+        "lantern-night-sky",
+        "lantern-courtyard-base",
+        "lantern-row",
+        "lantern-star-canopy"
+      ],
+      "milestones": [
+        {
+          "atCount": 10,
+          "title": "First Lantern",
+          "message": "The first lantern lights the path.",
+          "visualEffect": "lantern-ignite"
+        },
+        {
+          "atCount": 33,
+          "title": "Lantern Row",
+          "message": "A row of lanterns warms the courtyard.",
+          "visualEffect": "lantern-glow-row"
+        },
+        {
+          "atCount": 100,
+          "title": "Night Courtyard",
+          "message": "The courtyard glows under a full sky of stars.",
+          "visualEffect": "star-canopy-reveal"
+        }
+      ],
+      "layerProgressions": [
+        {
+          "layerId": "lantern-night-sky",
+          "unlockAtPercent": 0,
+          "fullAtPercent": 20,
+          "countRule": "Dusk sky settles over the courtyard on start",
+          "visualChange": "Twilight backdrop stabilizes"
+        },
+        {
+          "layerId": "lantern-courtyard-base",
+          "unlockAtPercent": 5,
+          "fullAtPercent": 30,
+          "countRule": "Quiet archway and stone terrace silhouette clarify early",
+          "visualChange": "Courtyard geometry appears"
+        },
+        {
+          "layerId": "lantern-row",
+          "unlockAtPercent": 15,
+          "fullAtPercent": 85,
+          "countRule": "Each milestone lights another hanging lantern across the arch",
+          "visualChange": "Warm amber lanterns ignite in sequence"
+        },
+        {
+          "layerId": "lantern-star-canopy",
+          "unlockAtPercent": 75,
+          "fullAtPercent": 100,
+          "countRule": "Crescent starlight canopy crowns the courtyard near target completion",
+          "visualChange": "Upper sky shimmers softly"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "name": "Calm River",
+      "tagline": "Step by step across still water",
+      "description": "Stepping stones appear across a gentle river. Each count sends a soft ripple across the surface.",
+      "defaultTarget": 100,
+      "supportedTargets": [
+        10,
+        33,
+        66,
+        100
+      ],
+      "palette": {
+        "background": "#E9F3F2",
+        "primary": "#4A8C8C",
+        "accent": "#A7C7B5",
+        "text": "#1E3A3A"
+      },
+      "svgLayerIds": [
+        "river-water-base",
+        "river-ripple-layer",
+        "river-stepping-stones",
+        "river-shoreline"
+      ],
+      "milestones": [
+        {
+          "atCount": 10,
+          "title": "First Stone",
+          "message": "The first stepping stone rises from the water.",
+          "visualEffect": "stone-appear"
+        },
+        {
+          "atCount": 33,
+          "title": "Gentle Crossing",
+          "message": "Stones form a path across the river.",
+          "visualEffect": "ripple-wave"
+        },
+        {
+          "atCount": 100,
+          "title": "Far Shore",
+          "message": "You have reached the far shore.",
+          "visualEffect": "shoreline-glow"
+        }
+      ],
+      "layerProgressions": [
+        {
+          "layerId": "river-water-base",
+          "unlockAtPercent": 0,
+          "fullAtPercent": 15,
+          "countRule": "Still water plane frames the crossing from count zero",
+          "visualChange": "Calm current tone deepens"
+        },
+        {
+          "layerId": "river-ripple-layer",
+          "unlockAtPercent": 10,
+          "fullAtPercent": 70,
+          "countRule": "Each count sends concentric rings gently across the surface",
+          "visualChange": "Ripples expand outward smoothly"
+        },
+        {
+          "layerId": "river-stepping-stones",
+          "unlockAtPercent": 20,
+          "fullAtPercent": 85,
+          "countRule": "Stepping stones rise across the river in balanced intervals",
+          "visualChange": "Path settles stone by stone"
+        },
+        {
+          "layerId": "river-shoreline",
+          "unlockAtPercent": 80,
+          "fullAtPercent": 100,
+          "countRule": "Far tranquil shore lights up as the set nears completion",
+          "visualChange": "Distant shore bank glows peacefully"
+        }
+      ]
+    }
+  ]
+}

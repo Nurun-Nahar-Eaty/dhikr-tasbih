@@ -1,0 +1,1419 @@
+{
+  "meta": {
+    "version": "1.1.0",
+    "coversAllDhikr": true,
+    "totalTracks": 20,
+    "defaultMood": "calm-twilight"
+  },
+  "tracks": [
+    {
+      "id": "reflect-sayyid-al-istighfar",
+      "dhikrId": "sayyid-al-istighfar",
+      "title": "Master Supplication of Forgiveness",
+      "themeMood": "calm-twilight",
+      "motifHint": "gentle-rain",
+      "recommendedTarget": 1,
+      "meaningSummary": "Confessing Allah's Lordship, recalling His blessings first, admitting human shortcoming sincerely, and turning straight back to His mercy.",
+      "keyWords": [
+        {
+          "arabic": "أَبُوءُ",
+          "transliteration": "Abu'u",
+          "meaning": "I openly acknowledge & return with"
+        },
+        {
+          "arabic": "بِنِعْمَتِكَ",
+          "transliteration": "Bi-ni'matika",
+          "meaning": "Your continuous favors upon me"
+        },
+        {
+          "arabic": "عَهْدِكَ",
+          "transliteration": "'Ahdika",
+          "meaning": "Your covenant of faith and faithfulness"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Anchor Lordship",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Count Favors Before Faults",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Release Into Mercy",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Anchor Lordship",
+          "prompt": "Begin by letting go of self-sufficiency: only He created, sustains, and forgives.",
+          "meaning": "Ya Allah, You alone are my Lord.",
+          "blessingFocus": "Existence, faith, and daily shelter",
+          "visualCue": "Still horizon settling before first light"
+        },
+        {
+          "step": 2,
+          "title": "Count Favors Before Faults",
+          "prompt": "Name one quiet blessing from today — sight, breath, family, or ease — before thinking of any slip.",
+          "meaning": "Acknowledging ni'mah softens guilt into gratitude.",
+          "blessingFocus": "Unnoticed mercies already received",
+          "visualCue": "Warm golden rain mist softening dark water"
+        },
+        {
+          "step": 3,
+          "title": "Release Into Mercy",
+          "prompt": "Hand your regret to Al-Ghaffar. Walk forward lighter, not weighed down by despair.",
+          "meaning": "None forgives sins except You.",
+          "blessingFocus": "Fresh beginning and quiet hope",
+          "visualCue": "Clear ripples opening outward across calm water"
+        }
+      ]
+    },
+    {
+      "id": "reflect-audhu-bikalimatillah",
+      "dhikrId": "audhu-bikalimatillah",
+      "title": "Shelter in Allah's Perfect Words",
+      "themeMood": "calm-twilight",
+      "motifHint": "lantern",
+      "recommendedTarget": 3,
+      "meaningSummary": "Seeking refuge not in human luck or anxiety, but in Allah's flawless decree and unshakeable speech as evening arrives.",
+      "keyWords": [
+        {
+          "arabic": "كَلِمَاتِ اللَّهِ",
+          "transliteration": "Kalimatillah",
+          "meaning": "Words & decrees of Allah"
+        },
+        {
+          "arabic": "التَّامَّاتِ",
+          "transliteration": "At-Tammat",
+          "meaning": "Complete, without flaw or deficit"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Acknowledge Hidden Vulnerability",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 2,
+          "title": "Gratitude & Blessing",
+          "focus": "Rest in Complete Protection",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 2,
+          "endCount": 3,
+          "title": "Peace & Continuation",
+          "focus": "Settle the Mind",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Acknowledge Hidden Vulnerability",
+          "prompt": "Quietly release worries you cannot control as night settles in.",
+          "meaning": "True safety lives beyond mortal planning.",
+          "blessingFocus": "Protection through sleep and stillness",
+          "visualCue": "First warm lantern glowing against evening dusk"
+        },
+        {
+          "step": 2,
+          "title": "Rest in Complete Protection",
+          "prompt": "Notice how a home, heartbeat, and night air remain safe without your effort.",
+          "meaning": "His words never fail or fall short.",
+          "blessingFocus": "Peaceful night and calm rest",
+          "visualCue": "Lantern halo widening gently across the courtyard"
+        },
+        {
+          "step": 3,
+          "title": "Settle the Mind",
+          "prompt": "Breathe slowly on the final count and entrust loved ones near and far to Al-Hafiz.",
+          "meaning": "He guards what lies beyond our sight.",
+          "blessingFocus": "Family safety and peaceful sleep",
+          "visualCue": "Overhead star canopy steadying in still light"
+        }
+      ]
+    },
+    {
+      "id": "reflect-bismillah-protection",
+      "dhikrId": "bismillah-protection",
+      "title": "Untouched Under Allah's Name",
+      "themeMood": "soft-gold",
+      "motifHint": "radiant-light",
+      "recommendedTarget": 3,
+      "meaningSummary": "Beginning morning and evening wrapped in the Name of the All-Hearing, All-Knowing — knowing nothing moves on earth or sky outside His leave.",
+      "keyWords": [
+        {
+          "arabic": "لَا يَضُرُّ",
+          "transliteration": "La yadurru",
+          "meaning": "Cannot bring harm"
+        },
+        {
+          "arabic": "السَّمِيعُ",
+          "transliteration": "As-Sami'",
+          "meaning": "The All-Hearing who hears every whisper"
+        },
+        {
+          "arabic": "الْعَلِيمُ",
+          "transliteration": "Al-'Alim",
+          "meaning": "The All-Knowing who sees every unseen risk"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Carry His Name Outward",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 2,
+          "title": "Gratitude & Blessing",
+          "focus": "Trust the Unseen",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 2,
+          "endCount": 3,
+          "title": "Peace & Continuation",
+          "focus": "Step Forward Steadily",
+          "visualMood": "soft-gold"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Carry His Name Outward",
+          "prompt": "Recall one task or worry awaiting you today and place Allah's Name ahead of it.",
+          "meaning": "With His Name comes tranquil strength.",
+          "blessingFocus": "Safety across travel and daily work",
+          "visualCue": "Golden ray breaking softly from the center"
+        },
+        {
+          "step": 2,
+          "title": "Trust the Unseen",
+          "prompt": "Feel reassurance that He already hears and knows what you have not voiced.",
+          "meaning": "As-Sami' and Al-'Alim are never caught off guard.",
+          "blessingFocus": "Hidden harms turned aside silently",
+          "visualCue": "Concentric light shields expanding calmly"
+        },
+        {
+          "step": 3,
+          "title": "Step Forward Steadily",
+          "prompt": "Finish the third recitation without rush, moving from fear to quiet readiness.",
+          "meaning": "Courage born from certainty in Allah.",
+          "blessingFocus": "Steady heart throughout the day or night",
+          "visualCue": "Radiant center settling into serene balance"
+        }
+      ]
+    },
+    {
+      "id": "reflect-hasbiyallah",
+      "dhikrId": "hasbiyallah",
+      "title": "Allah Is Sufficient for Me",
+      "themeMood": "warm-dawn",
+      "motifHint": "steadfast-mountain",
+      "recommendedTarget": 7,
+      "meaningSummary": "Transferring heavy mental burdens onto the Lord of the Mighty Throne through steady reliance (tawakkul).",
+      "keyWords": [
+        {
+          "arabic": "حَسْبِيَ اللَّهُ",
+          "transliteration": "Hasbiyallahu",
+          "meaning": "Allah alone suffices for me"
+        },
+        {
+          "arabic": "تَوَكَّلْتُ",
+          "transliteration": "Tawakkaltu",
+          "meaning": "I entrust my affair completely"
+        },
+        {
+          "arabic": "الْعَرْشِ",
+          "transliteration": "Al-'Arsh",
+          "meaning": "The Mighty Throne above all creation"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 2,
+          "title": "Presence & Meaning",
+          "focus": "Name What Feels Heavy",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 2,
+          "startCount": 2,
+          "endCount": 4,
+          "title": "Gratitude & Blessing",
+          "focus": "Hand Over the Outcome",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 4,
+          "endCount": 7,
+          "title": "Peace & Continuation",
+          "focus": "Rest in Sufficiency",
+          "visualMood": "warm-dawn"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Name What Feels Heavy",
+          "prompt": "Think of one uncertain situation in your life right now, without trying to solve all of it immediately.",
+          "meaning": "Small human shoulders meet infinite care.",
+          "blessingFocus": "Guidance in unclear decisions",
+          "visualCue": "Mountain silhouette grounding the horizon"
+        },
+        {
+          "step": 2,
+          "title": "Hand Over the Outcome",
+          "prompt": "Pair honest effort with total surrender of results across the middle counts.",
+          "meaning": "Tawakkul separates action from anxious control.",
+          "blessingFocus": "Calm mind despite ambiguity",
+          "visualCue": "Layered peaks catching steady morning light"
+        },
+        {
+          "step": 3,
+          "title": "Rest in Sufficiency",
+          "prompt": "Let the final seventh recitation quiet the urge to overthink.",
+          "meaning": "Whoever relies upon Allah, He is enough for them.",
+          "blessingFocus": "Inner composure and resilience",
+          "visualCue": "Golden summit glow holding firm"
+        }
+      ]
+    },
+    {
+      "id": "reflect-ayat-al-kursi",
+      "dhikrId": "ayat-al-kursi",
+      "title": "The Ever-Living Sustainer Who Never Sleeps",
+      "themeMood": "calm-twilight",
+      "motifHint": "galaxy",
+      "recommendedTarget": 1,
+      "meaningSummary": "Contemplating Allah's timeless wakefulness and infinite knowledge over heavens and earth — neither slumber nor fatigue ever touches Him.",
+      "keyWords": [
+        {
+          "arabic": "الْحَيُّ الْقَيُّومُ",
+          "transliteration": "Al-Hayyul-Qayyum",
+          "meaning": "The Ever-Living, Self-Subsisting Sustainer"
+        },
+        {
+          "arabic": "سِنَةٌ وَلَا نَوْمٌ",
+          "transliteration": "Sinatun wa la nawm",
+          "meaning": "Neither drowsiness nor sleep"
+        },
+        {
+          "arabic": "لَا يَئُودُهُ",
+          "transliteration": "La ya'uduhu",
+          "meaning": "Does not burden or tire Him"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Witness Effortless Care",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Trust Total Knowledge",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "End in Awe",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Witness Effortless Care",
+          "prompt": "Reflect that while we grow tired after hours of effort, He holds galaxies and heartbeats effortlessly.",
+          "meaning": "Nothing we carry ever exhausts Al-Qayyum.",
+          "blessingFocus": "Continuous mercy while we rest or forget",
+          "visualCue": "Deep cosmos settling into calm starlight"
+        },
+        {
+          "step": 2,
+          "title": "Trust Total Knowledge",
+          "prompt": "Pause at 'He knows what is before them and behind them' — past regrets and future fears are fully held by Him.",
+          "meaning": "His wisdom frames our whole timeline.",
+          "blessingFocus": "Protection after prayer and before sleep",
+          "visualCue": "Constellation geometry aligning silently"
+        },
+        {
+          "step": 3,
+          "title": "End in Awe",
+          "prompt": "Savor the closing Names: Al-'Aliyy (Most High), Al-'Azim (Most Great).",
+          "meaning": "Elevation and majesty bring deep inner stillness.",
+          "blessingFocus": "Tranquil heart after salah",
+          "visualCue": "Calm celestial core shining overhead"
+        }
+      ]
+    },
+    {
+      "id": "reflect-tasbih-subhanallah",
+      "dhikrId": "tasbih-subhanallah",
+      "title": "Wonder & Transcendence (Subhanallah)",
+      "themeMood": "warm-dawn",
+      "motifHint": "mandala",
+      "recommendedTarget": 33,
+      "meaningSummary": "Clearing our image of Allah from every flaw, limitation, or anxiety — marveling at the perfection of how He creates and governs.",
+      "keyWords": [
+        {
+          "arabic": "سُبْحَانَ",
+          "transliteration": "Subhana",
+          "meaning": "Far above every imperfection or limit"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 11,
+          "title": "Presence & Meaning",
+          "focus": "See Precision in Small Things",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 2,
+          "startCount": 11,
+          "endCount": 22,
+          "title": "Gratitude & Blessing",
+          "focus": "Clear Unfair Thoughts",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 22,
+          "endCount": 33,
+          "title": "Peace & Continuation",
+          "focus": "Breathe Out Tension",
+          "visualMood": "warm-dawn"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "See Precision in Small Things",
+          "prompt": "For counts 1–11, notice one tiny intricacy — lungs breathing, veins, light through leaves.",
+          "meaning": "Creation points to flawless design.",
+          "blessingFocus": "Health and living wonder",
+          "visualCue": "Center seed opening in geometric balance"
+        },
+        {
+          "step": 2,
+          "title": "Clear Unfair Thoughts",
+          "prompt": "For counts 12–22, declare Allah free of any impatience or suspicion we felt today.",
+          "meaning": "Subhanallah heals impatience with awe.",
+          "blessingFocus": "Clarity during delays or hardship",
+          "visualCue": "Inner mandala ring expanding smoothly"
+        },
+        {
+          "step": 3,
+          "title": "Breathe Out Tension",
+          "prompt": "For counts 23–33, let wonder replace hurriedness after prayer.",
+          "meaning": "Peaceful reverence settles the chest.",
+          "blessingFocus": "Unhurried heart after salah",
+          "visualCue": "Full balanced petals glowing cleanly"
+        }
+      ]
+    },
+    {
+      "id": "reflect-tasbih-alhamdulillah",
+      "dhikrId": "tasbih-alhamdulillah",
+      "title": "Abundant Gratitude (Alhamdulillah)",
+      "themeMood": "gentle-green",
+      "motifHint": "garden",
+      "recommendedTarget": 33,
+      "meaningSummary": "Recognizing that all true praise belongs to Allah — both for blessings we clearly celebrate and mercies quietly disguised.",
+      "keyWords": [
+        {
+          "arabic": "الْحَمْدُ",
+          "transliteration": "Al-Hamdu",
+          "meaning": "All loving praise & grateful acknowledgment"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 11,
+          "title": "Presence & Meaning",
+          "focus": "Blessings of Body & Breath",
+          "visualMood": "gentle-green"
+        },
+        {
+          "wave": 2,
+          "startCount": 11,
+          "endCount": 22,
+          "title": "Gratitude & Blessing",
+          "focus": "People & Daily Provision",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 22,
+          "endCount": 33,
+          "title": "Peace & Continuation",
+          "focus": "Quiet Grace in Delays",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Blessings of Body & Breath",
+          "prompt": "Counts 1–11: Thank Allah for senses, mobility, and a beating heart you never had to program.",
+          "meaning": "Gratitude begins inside our own skin.",
+          "blessingFocus": "Health and daily vitality",
+          "visualCue": "Green shoots rising gently from soil"
+        },
+        {
+          "step": 2,
+          "title": "People & Daily Provision",
+          "prompt": "Counts 12–22: Picture one kind person and one warm meal or safe roof.",
+          "meaning": "Provisions are gifts sent through human hands.",
+          "blessingFocus": "Family, community, and sustenance",
+          "visualCue": "Leaves and buds clustering brightly"
+        },
+        {
+          "step": 3,
+          "title": "Quiet Grace in Delays",
+          "prompt": "Counts 23–33: Thank Him even for doors He gently closed to protect you.",
+          "meaning": "Al-Hamdu covers every state with trust.",
+          "blessingFocus": "Contentment and serenity",
+          "visualCue": "Warm sunlit garden blooming full"
+        }
+      ]
+    },
+    {
+      "id": "reflect-tasbih-allahu-akbar",
+      "dhikrId": "tasbih-allahu-akbar",
+      "title": "Perspective & Humility (Allahu Akbar)",
+      "themeMood": "calm-twilight",
+      "motifHint": "open-horizon",
+      "recommendedTarget": 33,
+      "meaningSummary": "Placing Allah above every worry, deadline, ego, or fear — shrinking worldly pressures back to their true size.",
+      "keyWords": [
+        {
+          "arabic": "أَكْبَرُ",
+          "transliteration": "Akbar",
+          "meaning": "Greater than anything we can imagine or fear"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 11,
+          "title": "Presence & Meaning",
+          "focus": "Right-Size Worries",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 11,
+          "endCount": 22,
+          "title": "Gratitude & Blessing",
+          "focus": "Humble the Ego",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 22,
+          "endCount": 33,
+          "title": "Peace & Continuation",
+          "focus": "Rise With Quiet Dignity",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Right-Size Worries",
+          "prompt": "Counts 1–11: Hold up whatever felt overwhelming today — and state plainly: Allah is Greater.",
+          "meaning": "Anxiety shrinks when greatness is restored to Him.",
+          "blessingFocus": "Freedom from overthinking",
+          "visualCue": "Wide open sky pushing back tight walls"
+        },
+        {
+          "step": 2,
+          "title": "Humble the Ego",
+          "prompt": "Counts 12–22: Release pride over successes or sting from criticism; glory belongs to Him.",
+          "meaning": "Humility lifts invisible heaviness.",
+          "blessingFocus": "Calm confidence without arrogance",
+          "visualCue": "Clean horizon glow expanding steadily"
+        },
+        {
+          "step": 3,
+          "title": "Rise With Quiet Dignity",
+          "prompt": "Counts 23–33: Stand back up into daily duties remembering whom you truly serve.",
+          "meaning": "Only His pleasure defines worth.",
+          "blessingFocus": "Courage and noble purpose",
+          "visualCue": "Luminous night sky arching high"
+        }
+      ]
+    },
+    {
+      "id": "reflect-tahlil-completion",
+      "dhikrId": "tahlil-completion",
+      "title": "Completing the Hundred in Pure Oneness",
+      "themeMood": "soft-gold",
+      "motifHint": "mandala",
+      "recommendedTarget": 1,
+      "meaningSummary": "Sealing 33 + 33 + 33 with Tawhid — uniting dominion, praise, and power solely in the One with no partner.",
+      "keyWords": [
+        {
+          "arabic": "وَحْدَهُ",
+          "transliteration": "Wahdahu",
+          "meaning": "Alone, without partner or rival"
+        },
+        {
+          "arabic": "الْمُلْكُ",
+          "transliteration": "Al-Mulk",
+          "meaning": "Total sovereignty over all affairs"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Gather Scattered Attention",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Trust Infinite Power",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Trust Infinite Power",
+          "visualMood": "soft-gold"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Gather Scattered Attention",
+          "prompt": "Pause briefly before reciting this once; unify your heart after 99 praises.",
+          "meaning": "Every blessing and rule flows from One Source.",
+          "blessingFocus": "Unified intention",
+          "visualCue": "Outer golden symmetry ring closing gently"
+        },
+        {
+          "step": 2,
+          "title": "Trust Infinite Power",
+          "prompt": "Reflect on 'Wa huwa ala kulli shay'in qadir' — nothing broken in life is beyond His repair.",
+          "meaning": "No door is locked to Al-Qadir.",
+          "blessingFocus": "Hope in impossible-seeming seasons",
+          "visualCue": "Radiant mandala seal glowing whole"
+        }
+      ]
+    },
+    {
+      "id": "reflect-bismika-amutu-wa-ahya",
+      "dhikrId": "bismika-amutu-wa-ahya",
+      "title": "Entering Sleep in Allah's Care",
+      "themeMood": "calm-twilight",
+      "motifHint": "lantern",
+      "recommendedTarget": 1,
+      "meaningSummary": "Treating sleep as a nightly surrender of consciousness — placing both quiet rest and tomorrow's awakening in His Name.",
+      "keyWords": [
+        {
+          "arabic": "أَمُوتُ",
+          "transliteration": "Amutu",
+          "meaning": "I sleep / lose waking awareness"
+        },
+        {
+          "arabic": "وَأَحْيَا",
+          "transliteration": "Wa ahya",
+          "meaning": "And I wake / return to life"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Unclench the Day",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Entrust Tomorrow's Breath",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Entrust Tomorrow's Breath",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Unclench the Day",
+          "prompt": "Set down unfinished tasks on the pillow; tomorrow belongs to Allah before it belongs to you.",
+          "meaning": "Sleep is trust practiced nightly.",
+          "blessingFocus": "Calm mind at bedtime",
+          "visualCue": "Warm bedside lantern dimming softly"
+        },
+        {
+          "step": 2,
+          "title": "Entrust Tomorrow's Breath",
+          "prompt": "Say Bismika slowly as a gentle handoff to the Creator of life and rest.",
+          "meaning": "If waking comes, it comes by His mercy.",
+          "blessingFocus": "Peaceful rest and hopeful dawn",
+          "visualCue": "Gentle stars holding watch over darkness"
+        }
+      ]
+    },
+    {
+      "id": "reflect-baqarah-last-verses",
+      "dhikrId": "baqarah-last-verses",
+      "title": "Faith, Capacity & Mercy Before Sleep",
+      "themeMood": "calm-twilight",
+      "motifHint": "calm-waters",
+      "recommendedTarget": 1,
+      "meaningSummary": "Closing the night with the Quran's promise of fairness ('no soul charged beyond its capacity') and a tender plea for pardon.",
+      "keyWords": [
+        {
+          "arabic": "وُسْعَهَا",
+          "transliteration": "Wus'aha",
+          "meaning": "Its genuine human capacity"
+        },
+        {
+          "arabic": "غُفْرَانَكَ",
+          "transliteration": "Ghufranaka",
+          "meaning": "We seek Your sheltering forgiveness"
+        },
+        {
+          "arabic": "مَوْلَانَا",
+          "transliteration": "Mawlana",
+          "meaning": "Our loving Protector and Patron"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Hear 'We Hear and Obey'",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Rest in Fair Compassion",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Ask Gently Before Sleep",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Hear 'We Hear and Obey'",
+          "prompt": "Remember faith connects you to every prophet and believer before you.",
+          "meaning": "You belong to a faithful lineage.",
+          "blessingFocus": "Comfort and spiritual belonging",
+          "visualCue": "Smooth moonlit water stretching still"
+        },
+        {
+          "step": 2,
+          "title": "Rest in Fair Compassion",
+          "prompt": "Hold onto 'La yukallifullahu nafsan illa wus'aha' — He never demands strength He has not placed in you.",
+          "meaning": "Allah knows your limits better than anyone.",
+          "blessingFocus": "Relief from burnout and self-criticism",
+          "visualCue": "Soft ripples quieting across calm waters"
+        },
+        {
+          "step": 3,
+          "title": "Ask Gently Before Sleep",
+          "prompt": "End on 'Pardon us, forgive us, have mercy on us' — let gentle mercy tuck you into rest.",
+          "meaning": "Al-'Afuw erases mistakes cleanly.",
+          "blessingFocus": "Nightly protection that suffices you",
+          "visualCue": "Serene shoreline aglow beneath twilight"
+        }
+      ]
+    },
+    {
+      "id": "reflect-alhamdulillah-ahyana",
+      "dhikrId": "alhamdulillah-ahyana",
+      "title": "Gratitude Upon Waking Up",
+      "themeMood": "warm-dawn",
+      "motifHint": "open-horizon",
+      "recommendedTarget": 1,
+      "meaningSummary": "Greeting consciousness with thanks — honoring each morning wake-up as a fresh mini-resurrection and opportunity.",
+      "keyWords": [
+        {
+          "arabic": "أَحْيَانَا",
+          "transliteration": "Ahyana",
+          "meaning": "Gave us life / woke us anew"
+        },
+        {
+          "arabic": "النُّشُورُ",
+          "transliteration": "An-Nushur",
+          "meaning": "Returning upright / final rising"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Celebrate Returning Life",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Aim the Day Toward Return",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Aim the Day Toward Return",
+          "visualMood": "warm-dawn"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Celebrate Returning Life",
+          "prompt": "Notice your first clear breath, open eyes, and quiet morning light.",
+          "meaning": "Today was gifted anew.",
+          "blessingFocus": "Fresh energy and second chances",
+          "visualCue": "Warm amber glow lifting above the dawn horizon"
+        },
+        {
+          "step": 2,
+          "title": "Aim the Day Toward Return",
+          "prompt": "Recall 'to Him is the resurrection' — spend today gently doing what pleases Him.",
+          "meaning": "Purpose turns ordinary routines into worship.",
+          "blessingFocus": "Focused and grateful morning",
+          "visualCue": "Clear morning sky opening ahead"
+        }
+      ]
+    },
+    {
+      "id": "reflect-entering-home",
+      "dhikrId": "entering-home",
+      "title": "Beginning & Leaving Every Threshold in Trust",
+      "themeMood": "soft-gold",
+      "motifHint": "lantern",
+      "recommendedTarget": 1,
+      "meaningSummary": "Welcoming barakah over your doorway — entering and stepping out consciously in Allah's Name rather than on autopilot.",
+      "keyWords": [
+        {
+          "arabic": "وَلَجْنَا",
+          "transliteration": "Walajna",
+          "meaning": "We enter inside"
+        },
+        {
+          "arabic": "خَرَجْنَا",
+          "transliteration": "Kharajna",
+          "meaning": "We go out into the world"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Pause at the Doorway",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Step Out With Reliance",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Step Out With Reliance",
+          "visualMood": "soft-gold"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Pause at the Doorway",
+          "prompt": "Treat your threshold as a moment of calm intention before family or errands take over.",
+          "meaning": "Remembrance brings warmth into a household.",
+          "blessingFocus": "Harmony and barakah at home",
+          "visualCue": "Courtyard lantern brightening at the threshold"
+        },
+        {
+          "step": 2,
+          "title": "Step Out With Reliance",
+          "prompt": "Anchor your comings and goings in Allah rather than stress over traffic or plans.",
+          "meaning": "Our Lord walks with those who rely on Him.",
+          "blessingFocus": "Safe comings and peaceful returns",
+          "visualCue": "Warm archway framing an open calm path"
+        }
+      ]
+    },
+    {
+      "id": "reflect-travel-subhanallazi",
+      "dhikrId": "travel-subhanallazi",
+      "title": "Humble Gratitude in Motion & Travel",
+      "themeMood": "gentle-green",
+      "motifHint": "open-horizon",
+      "recommendedTarget": 1,
+      "meaningSummary": "Remembering that every vehicle, road, and safe mile works only because Allah subdued creation for our benefit.",
+      "keyWords": [
+        {
+          "arabic": "سَخَّرَ لَنَا",
+          "transliteration": "Sakhkhara lana",
+          "meaning": "Made compliant and manageable for us"
+        },
+        {
+          "arabic": "لَمُنقَلِبُونَ",
+          "transliteration": "Lamunqalibun",
+          "meaning": "Surely returning home to our Lord"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Appreciate Hidden Ease",
+          "visualMood": "gentle-green"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Gratitude & Blessing",
+          "focus": "Travel With Eternal Perspective",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 1,
+          "endCount": 1,
+          "title": "Peace & Continuation",
+          "focus": "Travel With Eternal Perspective",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Appreciate Hidden Ease",
+          "prompt": "Reflect on distance covered in minutes that once took days of hardship.",
+          "meaning": "Comfort on the road is direct favor.",
+          "blessingFocus": "Safety in vehicles and smooth routes",
+          "visualCue": "Wide open sky stretching across calm river stones"
+        },
+        {
+          "step": 2,
+          "title": "Travel With Eternal Perspective",
+          "prompt": "Remember every earthly trip mirrors our greater journey home to Allah.",
+          "meaning": "Drive kindly and patiently in His remembrance.",
+          "blessingFocus": "Patience and protection on every trip",
+          "visualCue": "Steady horizon leading safely toward shore"
+        }
+      ]
+    },
+    {
+      "id": "reflect-la-ilaha-illallah-azeem-haleem",
+      "dhikrId": "la-ilaha-illallah-azeem-haleem",
+      "title": "Courage & Steadiness in Hardship",
+      "themeMood": "calm-twilight",
+      "motifHint": "steadfast-mountain",
+      "recommendedTarget": 7,
+      "meaningSummary": "Calling upon Allah's pairing of Might (Al-'Azim) and Forbearing Gentleness (Al-Halim) when sorrow or anxiety feels heavy.",
+      "keyWords": [
+        {
+          "arabic": "الْعَظِيمُ",
+          "transliteration": "Al-'Azim",
+          "meaning": "Magnificent, greater than the crisis"
+        },
+        {
+          "arabic": "الْحَلِيمُ",
+          "transliteration": "Al-Halim",
+          "meaning": "Gentle, patient, never hasty or harsh"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 2,
+          "title": "Presence & Meaning",
+          "focus": "Pair Majesty With Tenderness",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 2,
+          "endCount": 4,
+          "title": "Gratitude & Blessing",
+          "focus": "Widen the Frame",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 4,
+          "endCount": 7,
+          "title": "Peace & Continuation",
+          "focus": "Exhale Steadily",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Pair Majesty With Tenderness",
+          "prompt": "Repeat across early counts that the One holding skies and earth is also tender and forbearing.",
+          "meaning": "Great power meets gentle care.",
+          "blessingFocus": "Emotional grounding during stress",
+          "visualCue": "Unmoving stone mountain beneath starry heavens"
+        },
+        {
+          "step": 2,
+          "title": "Widen the Frame",
+          "prompt": "Notice skies, earth, and Noble Throne — your present hardship fits inside a much kinder universe.",
+          "meaning": "Pain is temporary; His Throne endures.",
+          "blessingFocus": "Relief from suffocating worry",
+          "visualCue": "Deep indigo expanse opening beyond mountain ridges"
+        },
+        {
+          "step": 3,
+          "title": "Exhale Steadily",
+          "prompt": "Reach count 7 trusting that Al-Karim (Lord of the Noble Throne) answers honorably.",
+          "meaning": "Relief arrives from unexpected directions.",
+          "blessingFocus": "Settled chest and patient trust",
+          "visualCue": "Calm starlight crowning the peaks"
+        }
+      ]
+    },
+    {
+      "id": "reflect-dua-of-yunus",
+      "dhikrId": "dua-of-yunus",
+      "title": "Light From Deep Darkness (Dua of Yunus)",
+      "themeMood": "calm-twilight",
+      "motifHint": "calm-waters",
+      "recommendedTarget": 7,
+      "meaningSummary": "Calling out from felt confinement with pure Oneness, awe, and honest humility — turning regret straight into rescue.",
+      "keyWords": [
+        {
+          "arabic": "سُبْحَانَكَ",
+          "transliteration": "Subhanaka",
+          "meaning": "You are completely fair and free of fault"
+        },
+        {
+          "arabic": "الظَّالِمِينَ",
+          "transliteration": "Az-Zalimin",
+          "meaning": "I accept where I fell short myself"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 2,
+          "title": "Presence & Meaning",
+          "focus": "Clear Blame, Keep Hope",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 2,
+          "endCount": 4,
+          "title": "Gratitude & Blessing",
+          "focus": "Trust the Prophet's Promise",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 4,
+          "endCount": 7,
+          "title": "Peace & Continuation",
+          "focus": "Trust the Prophet's Promise",
+          "visualMood": "calm-twilight"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Clear Blame, Keep Hope",
+          "prompt": "Stop fighting circumstances silently; affirm Allah's justice first without bitterness.",
+          "meaning": "Honesty before Allah opens trapped hearts.",
+          "blessingFocus": "Emotional honesty without despair",
+          "visualCue": "Dark deep waters touched by a quiet ray above"
+        },
+        {
+          "step": 2,
+          "title": "Trust the Prophet's Promise",
+          "prompt": "Count steadily knowing no distance, darkness, or sea blocks sincere dua.",
+          "meaning": "Allah answered inside the belly of the whale.",
+          "blessingFocus": "Breakthrough in tight seasons",
+          "visualCue": "Ripples rising toward open surface light"
+        }
+      ]
+    },
+    {
+      "id": "reflect-istighfar-100",
+      "dhikrId": "istighfar-100",
+      "title": "Deep Cleansing Through Repentance",
+      "themeMood": "gentle-green",
+      "motifHint": "gentle-rain",
+      "recommendedTarget": 100,
+      "meaningSummary": "Turning back to Al-Hayyul-Qayyum gently across 100 counts, letting steady istighfar wash dust from the heart like soft rain.",
+      "keyWords": [
+        {
+          "arabic": "أَسْتَغْفِرُ اللَّهَ",
+          "transliteration": "Astaghfirullah",
+          "meaning": "I ask Allah for sheltering pardon"
+        },
+        {
+          "arabic": "أَتُوبُ إِلَيْهِ",
+          "transliteration": "Atubu ilayh",
+          "meaning": "I return my steps back to Him"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 34,
+          "title": "Presence & Meaning",
+          "focus": "Soften Self-Judgment",
+          "visualMood": "gentle-green"
+        },
+        {
+          "wave": 2,
+          "startCount": 34,
+          "endCount": 67,
+          "title": "Gratitude & Blessing",
+          "focus": "Release Old Habits",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 67,
+          "endCount": 100,
+          "title": "Peace & Continuation",
+          "focus": "Receive Peace",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Soften Self-Judgment",
+          "prompt": "Wave 1–25: Return without shame; At-Tawwab welcomes returning servants fondly.",
+          "meaning": "Returning itself is beloved to Allah.",
+          "blessingFocus": "Relief from guilt and inner noise",
+          "visualCue": "Soft initial rain droplets landing calmly"
+        },
+        {
+          "step": 2,
+          "title": "Release Old Habits",
+          "prompt": "Wave 26–66: Notice one pattern you want to outgrow and ask Al-Qayyum for gentle help.",
+          "meaning": "Repentance renews inner strength.",
+          "blessingFocus": "Clearer priorities and calm focus",
+          "visualCue": "Fresh rain nourishing green shoots"
+        },
+        {
+          "step": 3,
+          "title": "Receive Peace",
+          "prompt": "Wave 67–100: Feel lightness settling in as counts finish cleanly.",
+          "meaning": "Consistent istighfar opens unexpected ease.",
+          "blessingFocus": "Renewal and fresh spiritual energy",
+          "visualCue": "Clean mist clearing into tranquil light"
+        }
+      ]
+    },
+    {
+      "id": "reflect-dua-of-adam-and-hawwa",
+      "dhikrId": "dua-of-adam-and-hawwa",
+      "title": "Humble Return After Slipping",
+      "themeMood": "soft-gold",
+      "motifHint": "balanced-scales",
+      "recommendedTarget": 3,
+      "meaningSummary": "Following humanity's earliest lesson: unlike arrogance that argues, loving humility admits error immediately and seeks mercy.",
+      "keyWords": [
+        {
+          "arabic": "ظَلَمْنَا أَنفُسَنَا",
+          "transliteration": "Zalamna anfusana",
+          "meaning": "We harmed only ourselves, not You"
+        },
+        {
+          "arabic": "وَتَرْحَمْنَا",
+          "transliteration": "Wa tarhamna",
+          "meaning": "And surround us with active mercy"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 1,
+          "title": "Presence & Meaning",
+          "focus": "Drop Excuses Gently",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 2,
+          "startCount": 1,
+          "endCount": 2,
+          "title": "Gratitude & Blessing",
+          "focus": "Rise Restored",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 2,
+          "endCount": 3,
+          "title": "Peace & Continuation",
+          "focus": "Rise Restored",
+          "visualMood": "soft-gold"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Drop Excuses Gently",
+          "prompt": "Replace defensiveness with simple truth: 'My Lord, I needed Your mercy today.'",
+          "meaning": "Honesty restores closeness faster than perfection.",
+          "blessingFocus": "Peaceful conscience and humility",
+          "visualCue": "Balanced golden lines aligning softly"
+        },
+        {
+          "step": 2,
+          "title": "Rise Restored",
+          "prompt": "Recall how Allah honored Adam after his sincere return.",
+          "meaning": "Falling does not end your story; refusing to return does.",
+          "blessingFocus": "Dignity and mercy after mistakes",
+          "visualCue": "Harmonious warm glow across both scales"
+        }
+      ]
+    },
+    {
+      "id": "reflect-hawqala",
+      "dhikrId": "hawqala",
+      "title": "Borrowing Strength When Energy Runs Low",
+      "themeMood": "warm-dawn",
+      "motifHint": "calm-waters",
+      "recommendedTarget": 100,
+      "meaningSummary": "Admitting no personal ability to avoid harm or sustain good exists except through Allah's direct enabling.",
+      "keyWords": [
+        {
+          "arabic": "لَا حَوْلَ",
+          "transliteration": "La hawla",
+          "meaning": "No shifting from difficulty or state"
+        },
+        {
+          "arabic": "وَلَا قُوَّةَ",
+          "transliteration": "Wa la quwwata",
+          "meaning": "And no strength to act or endure"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 34,
+          "title": "Presence & Meaning",
+          "focus": "Drop Solo Heroics",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 2,
+          "startCount": 34,
+          "endCount": 67,
+          "title": "Gratitude & Blessing",
+          "focus": "Walk With Supplied Strength",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 67,
+          "endCount": 100,
+          "title": "Peace & Continuation",
+          "focus": "Store Paradise Treasure",
+          "visualMood": "warm-dawn"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Drop Solo Heroics",
+          "prompt": "Waves 1–33: When tired or stuck, cease leaning purely on willpower alone.",
+          "meaning": "True energy is supplied moment by moment.",
+          "blessingFocus": "Endurance during fatigue",
+          "visualCue": "Stepping stone emerging softly from still current"
+        },
+        {
+          "step": 2,
+          "title": "Walk With Supplied Strength",
+          "prompt": "Waves 34–66: Notice ordinary strength — standing, thinking, caring — as daily empowerment.",
+          "meaning": "Every righteous action is a gift from Him.",
+          "blessingFocus": "Steady perseverance and calm pace",
+          "visualCue": "Ripples carrying gentle progress forward"
+        },
+        {
+          "step": 3,
+          "title": "Store Paradise Treasure",
+          "prompt": "Waves 67–100: Let each final count remind you of lasting spiritual treasure.",
+          "meaning": "Weakness surrendered becomes enduring strength.",
+          "blessingFocus": "Tranquil resilience",
+          "visualCue": "Peaceful shore glowing warmly ahead"
+        }
+      ]
+    },
+    {
+      "id": "reflect-subhanallahi-wa-bihamdihi",
+      "dhikrId": "subhanallahi-wa-bihamdihi",
+      "title": "Joining Wonder With Loving Praise",
+      "themeMood": "gentle-green",
+      "motifHint": "garden",
+      "recommendedTarget": 100,
+      "meaningSummary": "Holding awe (Subhanallah) and affectionate gratitude (Bihamdihi) together in one effortless breath across 100 counts.",
+      "keyWords": [
+        {
+          "arabic": "وَبِحَمْدِهِ",
+          "transliteration": "Wa bihamdihi",
+          "meaning": "Joined seamlessly with His praise"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 0,
+          "endCount": 34,
+          "title": "Presence & Meaning",
+          "focus": "Unite Mind & Heart",
+          "visualMood": "gentle-green"
+        },
+        {
+          "wave": 2,
+          "startCount": 34,
+          "endCount": 67,
+          "title": "Gratitude & Blessing",
+          "focus": "Light Words, Heavy Scale",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 67,
+          "endCount": 100,
+          "title": "Peace & Continuation",
+          "focus": "Washed Like Sea Foam",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Unite Mind & Heart",
+          "prompt": "Counts 1–33: Let mind admire His greatness while heart loves His generosity.",
+          "meaning": "Awe and love belong together.",
+          "blessingFocus": "Balanced spiritual warmth",
+          "visualCue": "Sprouts lifting smoothly in balanced pairs"
+        },
+        {
+          "step": 2,
+          "title": "Light Words, Heavy Scale",
+          "prompt": "Counts 34–66: Savor how effortless it is on the tongue yet deep in spiritual weight.",
+          "meaning": "Mercy meets consistency, not complexity.",
+          "blessingFocus": "Daily ease in remembrance",
+          "visualCue": "Blossoms opening steadily in rhythm"
+        },
+        {
+          "step": 3,
+          "title": "Washed Like Sea Foam",
+          "prompt": "Counts 67–100: Picture small daily stumbles washing away gently like foam along shore.",
+          "meaning": "Abundant mercy awaits steady 100-count practice.",
+          "blessingFocus": "Light heart and clean slate",
+          "visualCue": "Full tranquil garden sunlit at 100"
+        }
+      ]
+    }
+  ]
+}

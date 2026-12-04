@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dhikr and Asma al-Husna icon">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#1A423A" />
+      <stop offset="100%" stop-color="#0B1E1A" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D88C" />
+      <stop offset="55%" stop-color="#D4A653" />
+      <stop offset="100%" stop-color="#9A6D2A" />
+    </linearGradient>
+    <radialGradient id="bead" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2CC" />
+      <stop offset="45%" stop-color="#D9A84E" />
+      <stop offset="100%" stop-color="#78521A" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="186" fill="none" stroke="url(#gold)" stroke-width="4" stroke-opacity="0.35" stroke-dasharray="10 10" />
+  <g transform="translate(256 256)">
+    <rect x="-106" y="-106" width="212" height="212" rx="14" fill="none" stroke="url(#gold)" stroke-width="10" />
+    <rect x="-106" y="-106" width="212" height="212" rx="14" transform="rotate(45)" fill="none" stroke="url(#gold)" stroke-width="10" />
+    <circle cx="0" cy="0" r="64" fill="#12302A" stroke="url(#gold)" stroke-width="5" />
+    <path d="M 10 -34 A 34 34 0 1 0 34 18 A 26 26 0 1 1 10 -34 Z" fill="url(#gold)" />
+  </g>
+  <circle cx="256" cy="70" r="15" fill="url(#bead)" />
+  <circle cx="442" cy="256" r="11" fill="url(#bead)" />
+  <circle cx="256" cy="442" r="11" fill="url(#bead)" />
+  <circle cx="70" cy="256" r="11" fill="url(#bead)" />
+</svg>

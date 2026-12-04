@@ -1,0 +1,664 @@
+{
+  "categories": [
+    {
+      "id": "morning-evening",
+      "label": "Morning & Evening"
+    },
+    {
+      "id": "after-salah",
+      "label": "After Obligatory Prayer"
+    },
+    {
+      "id": "before-sleep",
+      "label": "Before Sleep"
+    },
+    {
+      "id": "waking-up",
+      "label": "Upon Waking Up"
+    },
+    {
+      "id": "home-travel",
+      "label": "Home, Entering/Leaving & Travel"
+    },
+    {
+      "id": "distress-forgiveness",
+      "label": "Distress, Anxiety & Seeking Forgiveness"
+    },
+    {
+      "id": "general-anytime",
+      "label": "Anytime Remembrance"
+    }
+  ],
+  "dhikr": [
+    {
+      "id": "sayyid-al-istighfar",
+      "categoryIds": [
+        "morning-evening"
+      ],
+      "tags": [
+        "forgiveness",
+        "reflection",
+        "morning"
+      ],
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "transliteration": "Allahumma anta rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya, wa abu'u bidhanbi faghfir li fa innahu la yaghfirudh-dhunuba illa anta",
+      "translation": "O Allah, You are my Lord; there is no god but You. You created me and I am Your servant. I keep Your covenant as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.",
+      "briefNote": "Called the master of seeking forgiveness. The Prophet ﷺ said whoever says it with certainty in the morning or evening and dies that day or night enters Paradise.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "Morning and evening",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6306",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-sayyid-al-istighfar"
+      }
+    },
+    {
+      "id": "audhu-bikalimatillah",
+      "categoryIds": [
+        "morning-evening"
+      ],
+      "tags": [
+        "protection",
+        "refuge"
+      ],
+      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "transliteration": "A'udhu bikalimatillahit-tammati min sharri ma khalaq",
+      "translation": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+      "briefNote": "A protective supplication said three times in the evening. It asks for shelter from harm the whole night.",
+      "defaultTarget": 3,
+      "allowedTargets": [
+        3,
+        7
+      ],
+      "timingWindow": "Evening, after Maghrib or Asr",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "2708",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "lantern",
+        "reflectionTrackId": "reflect-audhu-bikalimatillah"
+      }
+    },
+    {
+      "id": "bismillah-protection",
+      "categoryIds": [
+        "morning-evening"
+      ],
+      "tags": [
+        "protection",
+        "trust"
+      ],
+      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "transliteration": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-sami'ul-'alim",
+      "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, All-Knowing.",
+      "briefNote": "Said three times in the morning and evening. The Prophet ﷺ said no harm would strike the one who recites it.",
+      "defaultTarget": 3,
+      "allowedTargets": [
+        3
+      ],
+      "timingWindow": "Morning and evening",
+      "source": {
+        "type": "hadith",
+        "collection": "Sunan Abi Dawud",
+        "reference": "5088",
+        "grading": "Hasan",
+        "needsVerification": true,
+        "verificationNote": "Verify exact Sunan Abi Dawud numbering in printed reference edition (commonly cited around 5088)."
+      },
+      "visuals": {
+        "recommendedGameTheme": "lantern",
+        "reflectionTrackId": "reflect-bismillah-protection"
+      }
+    },
+    {
+      "id": "hasbiyallah",
+      "categoryIds": [
+        "morning-evening",
+        "distress-forgiveness"
+      ],
+      "tags": [
+        "trust",
+        "tawakkul",
+        "calm"
+      ],
+      "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+      "transliteration": "Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu, wa huwa rabbul-'arshil-'azim",
+      "translation": "Allah is sufficient for me. There is no god but Him. I put my trust in Him, and He is the Lord of the Mighty Throne.",
+      "briefNote": "Taken from Surah At-Tawbah. The Prophet ﷺ advised reciting it seven times in the morning and evening.",
+      "defaultTarget": 7,
+      "allowedTargets": [
+        7
+      ],
+      "timingWindow": "Morning and evening",
+      "source": {
+        "type": "quran",
+        "collection": "Quran",
+        "reference": "9:129",
+        "grading": "Quran",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "mandala",
+        "reflectionTrackId": "reflect-hasbiyallah"
+      }
+    },
+    {
+      "id": "ayat-al-kursi",
+      "categoryIds": [
+        "after-salah",
+        "before-sleep"
+      ],
+      "tags": [
+        "protection",
+        "peace"
+      ],
+      "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+      "transliteration": "Allahu la ilaha illa huwal-Hayyul-Qayyum, la ta'khudhuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard, man dhal-ladhi yashfa'u 'indahu illa bi-idhnih, ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bishay'in min 'ilmihi illa bima sha', wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifzuhuma, wa huwal-'Aliyyul-'Azim",
+      "translation": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+      "briefNote": "The greatest verse of the Quran according to the Prophet ﷺ. Reciting it after each obligatory prayer is a known practice.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "Immediately after fard salah, and before sleep",
+      "source": {
+        "type": "quran",
+        "collection": "Quran",
+        "reference": "2:255",
+        "grading": "Quran",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "galaxy",
+        "reflectionTrackId": "reflect-ayat-al-kursi"
+      }
+    },
+    {
+      "id": "tasbih-subhanallah",
+      "categoryIds": [
+        "after-salah",
+        "general-anytime"
+      ],
+      "tags": [
+        "glorification",
+        "calm"
+      ],
+      "arabic": "سُبْحَانَ اللَّهِ",
+      "transliteration": "Subhanallah",
+      "translation": "Glory be to Allah.",
+      "briefNote": "The first of the three-thirty-three remembrances recited after prayer.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Immediately after fard salah",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "597",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "mandala",
+        "reflectionTrackId": "reflect-tasbih-subhanallah"
+      }
+    },
+    {
+      "id": "tasbih-alhamdulillah",
+      "categoryIds": [
+        "after-salah",
+        "general-anytime"
+      ],
+      "tags": [
+        "gratitude",
+        "calm"
+      ],
+      "arabic": "الْحَمْدُ لِلَّهِ",
+      "transliteration": "Alhamdulillah",
+      "translation": "All praise is due to Allah.",
+      "briefNote": "The second of the three-thirty-three remembrances. It expresses gratitude for blessings.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Immediately after fard salah",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "597",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-tasbih-alhamdulillah"
+      }
+    },
+    {
+      "id": "tasbih-allahu-akbar",
+      "categoryIds": [
+        "after-salah",
+        "general-anytime"
+      ],
+      "tags": [
+        "greatness",
+        "humility"
+      ],
+      "arabic": "اللَّهُ أَكْبَرُ",
+      "transliteration": "Allahu Akbar",
+      "translation": "Allah is the Greatest.",
+      "briefNote": "The third of the three-thirty-three remembrances, closing the set before the completion phrase.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Immediately after fard salah",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "597",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "galaxy",
+        "reflectionTrackId": "reflect-tasbih-allahu-akbar"
+      }
+    },
+    {
+      "id": "tahlil-completion",
+      "categoryIds": [
+        "after-salah"
+      ],
+      "tags": [
+        "tawhid",
+        "completion"
+      ],
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir",
+      "translation": "There is no god but Allah alone, with no partner. To Him belongs the dominion and all praise, and He has power over all things.",
+      "briefNote": "Said once to complete the set of 100 after prayer, as taught in the hadith of the poor emigrants.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "Immediately after fard salah, closing the set",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "597",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "mandala",
+        "reflectionTrackId": "reflect-tahlil-completion"
+      }
+    },
+    {
+      "id": "bismika-amutu-wa-ahya",
+      "categoryIds": [
+        "before-sleep"
+      ],
+      "tags": [
+        "surrender",
+        "trust",
+        "calm"
+      ],
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "transliteration": "Bismika Allahumma amutu wa ahya",
+      "translation": "In Your name, O Allah, I die and I live.",
+      "briefNote": "Said when lying down to sleep. It places one's rest and waking in Allah's hands.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "When lying down to sleep",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6324",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "lantern",
+        "reflectionTrackId": "reflect-bismika-amutu-wa-ahya"
+      }
+    },
+    {
+      "id": "baqarah-last-verses",
+      "categoryIds": [
+        "before-sleep"
+      ],
+      "tags": [
+        "protection",
+        "peace"
+      ],
+      "arabic": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ * لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+      "transliteration": "Amanar-rasulu bima unzila ilayhi min rabbihi wal-mu'minun, kullun amana billahi wa mala'ikatihi wa kutubihi wa rusulih, la nufarriqu bayna ahadin min rusulih, wa qalu sami'na wa ata'na, ghufranaka rabbana wa ilaykal-masir. La yukallifullahu nafsan illa wus'aha, laha ma kasabat wa 'alayha maktasabat, rabbana la tu'akhidhna in nasina aw akhta'na, rabbana wa la tahmil 'alayna isran kama hamaltahu 'alal-ladhina min qablina, rabbana wa la tuhammilna ma la taqata lana bih, wa'fu 'anna waghfir lana warhamna, anta mawlana fansurna 'alal-qawmil-kafirin",
+      "translation": "The Messenger has believed in what was revealed to him from his Lord, and so have the believers. All of them have believed in Allah, His angels, His books, and His messengers, saying, 'We make no distinction between any of His messengers.' And they say, 'We hear and we obey. Your forgiveness, our Lord, and to You is the final destination.' Allah does not charge a soul except within its capacity. It will have what it has gained, and it will bear what it has earned. 'Our Lord, do not impose blame upon us if we forget or err. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us, and forgive us, and have mercy upon us. You are our Protector, so give us victory over the disbelieving people.'",
+      "briefNote": "The Prophet ﷺ said whoever recites the last two verses of Surah Al-Baqarah at night, they will suffice the reciter.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "At night, before sleep",
+      "source": {
+        "type": "quran",
+        "collection": "Quran",
+        "reference": "2:285-286",
+        "grading": "Quran",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-baqarah-last-verses"
+      }
+    },
+    {
+      "id": "alhamdulillah-ahyana",
+      "categoryIds": [
+        "waking-up"
+      ],
+      "tags": [
+        "gratitude",
+        "morning"
+      ],
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "transliteration": "Alhamdulillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur",
+      "translation": "All praise is for Allah, who gave us life after He caused us to die, and to Him is the resurrection.",
+      "briefNote": "Said upon waking. It turns the start of each day into thanks.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "Upon waking up",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6312",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-alhamdulillah-ahyana"
+      }
+    },
+    {
+      "id": "entering-home",
+      "categoryIds": [
+        "home-travel"
+      ],
+      "tags": [
+        "trust",
+        "blessing"
+      ],
+      "arabic": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",
+      "transliteration": "Bismillahi walajna, wa bismillahi kharajna, wa 'ala rabbina tawakkalna",
+      "translation": "In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.",
+      "briefNote": "Said when entering or leaving the home, to begin and end each movement in remembrance.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "Upon entering or leaving home",
+      "source": {
+        "type": "hadith",
+        "collection": "Sunan Abi Dawud",
+        "reference": "5096",
+        "grading": "Hasan",
+        "needsVerification": true,
+        "verificationNote": "Verify exact Sunan Abi Dawud numbering in printed reference edition (commonly cited around 5096)."
+      },
+      "visuals": {
+        "recommendedGameTheme": "lantern",
+        "reflectionTrackId": "reflect-entering-home"
+      }
+    },
+    {
+      "id": "travel-subhanallazi",
+      "categoryIds": [
+        "home-travel"
+      ],
+      "tags": [
+        "travel",
+        "gratitude",
+        "safety"
+      ],
+      "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
+      "transliteration": "Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun",
+      "translation": "Glory be to the One who made this subservient to us, for we could not have done it ourselves, and to our Lord we will surely return.",
+      "briefNote": "Said when mounting a vehicle or setting out on a journey.",
+      "defaultTarget": 1,
+      "allowedTargets": [
+        1
+      ],
+      "timingWindow": "When boarding a vehicle or starting a journey",
+      "source": {
+        "type": "quran",
+        "collection": "Quran",
+        "reference": "43:13-14",
+        "grading": "Quran",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-travel-subhanallazi"
+      }
+    },
+    {
+      "id": "la-ilaha-illallah-azeem-haleem",
+      "categoryIds": [
+        "distress-forgiveness"
+      ],
+      "tags": [
+        "distress",
+        "calm",
+        "tawhid"
+      ],
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+      "transliteration": "La ilaha illallahul-'Azimul-Halim. La ilaha illallahu Rabbul-'Arshil-'Azim. La ilaha illallahu Rabbus-samawati wa Rabbul-ardi wa Rabbul-'Arshil-Karim",
+      "translation": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the Mighty Throne. There is no god but Allah, Lord of the heavens and the earth and Lord of the Noble Throne.",
+      "briefNote": "Recited in times of distress or grief. It is said to be a dhikr that calms the heart.",
+      "defaultTarget": 7,
+      "allowedTargets": [
+        3,
+        7,
+        33
+      ],
+      "timingWindow": "Anytime, especially in distress",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6345",
+        "grading": "Sahih",
+        "needsVerification": true,
+        "verificationNote": "Verify exact Sahih al-Bukhari numbering in printed reference edition (commonly cited around 6345/6346)."
+      },
+      "visuals": {
+        "recommendedGameTheme": "galaxy",
+        "reflectionTrackId": "reflect-la-ilaha-illallah-azeem-haleem"
+      }
+    },
+    {
+      "id": "dua-of-yunus",
+      "categoryIds": [
+        "distress-forgiveness"
+      ],
+      "tags": [
+        "distress",
+        "repentance",
+        "hope"
+      ],
+      "arabic": "لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+      "transliteration": "La ilaha illa anta, subhanaka inni kuntu minaz-zalimin",
+      "translation": "There is no god but You. Glory be to You. Indeed, I have been among the wrongdoers.",
+      "briefNote": "The supplication of Prophet Yunus from the belly of the whale. The Prophet ﷺ said Allah answers whoever calls upon Him with it.",
+      "defaultTarget": 7,
+      "allowedTargets": [
+        3,
+        7,
+        33
+      ],
+      "timingWindow": "Anytime, especially in distress",
+      "source": {
+        "type": "quran",
+        "collection": "Quran",
+        "reference": "21:87",
+        "grading": "Quran",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-dua-of-yunus"
+      }
+    },
+    {
+      "id": "istighfar-100",
+      "categoryIds": [
+        "distress-forgiveness",
+        "general-anytime"
+      ],
+      "tags": [
+        "forgiveness",
+        "repentance"
+      ],
+      "arabic": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+      "transliteration": "Astaghfirullahal-'Azimal-ladhi la ilaha illa huwal-Hayyul-Qayyumu wa atubu ilayh",
+      "translation": "I seek forgiveness from Allah the Mighty, besides whom there is no god, the Ever-Living, the Sustainer, and I turn to Him in repentance.",
+      "briefNote": "A comprehensive form of seeking forgiveness, said as often as one wishes, with the aim of 100 counts.",
+      "defaultTarget": 100,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Anytime",
+      "source": {
+        "type": "hadith",
+        "collection": "Jami' at-Tirmidhi",
+        "reference": "3577",
+        "grading": "Hasan",
+        "needsVerification": true,
+        "verificationNote": "Verify exact Jami' at-Tirmidhi / Abu Dawud reference numbering and grading details."
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-istighfar-100"
+      }
+    },
+    {
+      "id": "dua-of-adam-and-hawwa",
+      "categoryIds": [
+        "distress-forgiveness"
+      ],
+      "tags": [
+        "forgiveness",
+        "humility"
+      ],
+      "arabic": "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+      "transliteration": "Rabbana zalamna anfusana wa in lam taghfir lana wa tarhamna lanakunanna minal-khasirin",
+      "translation": "Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy on us, we will surely be among the losers.",
+      "briefNote": "The supplication of Adam and Hawwa after their mistake, a model of humble return to Allah.",
+      "defaultTarget": 3,
+      "allowedTargets": [
+        3,
+        7,
+        33
+      ],
+      "timingWindow": "Anytime",
+      "source": {
+        "type": "quran",
+        "collection": "Quran",
+        "reference": "7:23",
+        "grading": "Quran",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-dua-of-adam-and-hawwa"
+      }
+    },
+    {
+      "id": "hawqala",
+      "categoryIds": [
+        "general-anytime"
+      ],
+      "tags": [
+        "reliance",
+        "treasure"
+      ],
+      "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "transliteration": "La hawla wa la quwwata illa billah",
+      "translation": "There is no power and no strength except with Allah.",
+      "briefNote": "Described by the Prophet ﷺ as a treasure from the treasures of Paradise.",
+      "defaultTarget": 100,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Anytime",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "4205",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-hawqala"
+      }
+    },
+    {
+      "id": "subhanallahi-wa-bihamdihi",
+      "categoryIds": [
+        "general-anytime"
+      ],
+      "tags": [
+        "glorification",
+        "gratitude",
+        "forgiveness"
+      ],
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "transliteration": "Subhanallahi wa bihamdihi",
+      "translation": "Glory be to Allah and praise is to Him.",
+      "briefNote": "The Prophet ﷺ said whoever says it one hundred times a day has their sins forgiven, even if they are like the foam of the sea.",
+      "defaultTarget": 100,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Anytime",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6405",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-subhanallahi-wa-bihamdihi"
+      }
+    }
+  ]
+}

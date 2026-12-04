@@ -1,0 +1,152 @@
+{
+  "beadStyles": [
+    {
+      "id": "olive-wood",
+      "name": "Olive Wood",
+      "description": "Warm, natural grain with soft edges. Feels grounded and familiar.",
+      "beadShape": "olive",
+      "colors": {
+        "base": "#8A6A3B",
+        "highlight": "#C9A46A",
+        "shadow": "#5A4424",
+        "imamBead": "#3E2E18"
+      },
+      "dividerEvery": 33
+    },
+    {
+      "id": "pearl-white",
+      "name": "Pearl White",
+      "description": "Smooth, luminous, and light. A clean and calm look.",
+      "beadShape": "round",
+      "colors": {
+        "base": "#F3F0EA",
+        "highlight": "#FFFFFF",
+        "shadow": "#CFC8BA",
+        "imamBead": "#D9B86A"
+      },
+      "dividerEvery": 33
+    },
+    {
+      "id": "midnight-onyx",
+      "name": "Midnight Onyx",
+      "description": "Deep black stone with a subtle sheen. Quiet and focused.",
+      "beadShape": "faceted",
+      "colors": {
+        "base": "#1B1D24",
+        "highlight": "#4A4F5E",
+        "shadow": "#07080B",
+        "imamBead": "#B8BFCF"
+      },
+      "dividerEvery": 33
+    },
+    {
+      "id": "rose-quartz",
+      "name": "Rose Quartz",
+      "description": "Soft pink translucent stone. Gentle and comforting.",
+      "beadShape": "faceted",
+      "colors": {
+        "base": "#E8A9B5",
+        "highlight": "#F7D6DD",
+        "shadow": "#B77887",
+        "imamBead": "#8E5A66"
+      },
+      "dividerEvery": 33
+    },
+    {
+      "id": "amber-resin",
+      "name": "Amber Resin",
+      "description": "Golden, glowing resin with a warm inner light.",
+      "beadShape": "round",
+      "colors": {
+        "base": "#D98E2B",
+        "highlight": "#F6C86A",
+        "shadow": "#9A5A14",
+        "imamBead": "#5E3510"
+      },
+      "dividerEvery": 33
+    },
+    {
+      "id": "celestial-glass",
+      "name": "Celestial Glass",
+      "description": "Deep blue glass with soft star-like sparkle.",
+      "beadShape": "faceted",
+      "colors": {
+        "base": "#2C4A7A",
+        "highlight": "#8FB3E8",
+        "shadow": "#16294A",
+        "imamBead": "#F2D27A"
+      },
+      "dividerEvery": 33
+    }
+  ],
+  "hapticPatterns": [
+    {
+      "id": "gentle-tap",
+      "label": "Gentle Tap",
+      "patternMs": [
+        12
+      ],
+      "description": "A single, very light tap on each count."
+    },
+    {
+      "id": "milestone-33",
+      "label": "Milestone 33 Pulse",
+      "patternMs": [
+        15,
+        60,
+        15
+      ],
+      "description": "Two soft taps when a set of 33 is reached."
+    },
+    {
+      "id": "completion-100",
+      "label": "Completion Cadence",
+      "patternMs": [
+        20,
+        80,
+        20,
+        80,
+        40
+      ],
+      "description": "A short, gentle rhythm to mark completion of 100."
+    },
+    {
+      "id": "none",
+      "label": "Off (No Vibration)",
+      "patternMs": [],
+      "description": "No vibration."
+    }
+  ],
+  "soundPresets": [
+    {
+      "id": "soft-wood-click",
+      "label": "Soft Wood Click",
+      "frequencyHint": "700-900 Hz, short wood-like transient",
+      "durationMs": 60,
+      "volumeDefault": 0.25
+    },
+    {
+      "id": "chime-bell",
+      "label": "Soft Chime Bell",
+      "frequencyHint": "880 Hz with soft harmonic decay",
+      "durationMs": 900,
+      "volumeDefault": 0.2
+    },
+    {
+      "id": "water-drop",
+      "label": "Water Drop",
+      "frequencyHint": "400-1200 Hz downward glide",
+      "durationMs": 350,
+      "volumeDefault": 0.22
+    },
+    {
+      "id": "silent",
+      "label": "Silent",
+      "frequencyHint": "none",
+      "durationMs": 0,
+      "volumeDefault": 0
+    }
+  ],
+  "defaultBeadId": "olive-wood",
+  "showBeadLabelOnCounter": false
+}
