@@ -164,8 +164,29 @@ const mockState = {
 const dhikrHtml = renderDhikrView(mockData, mockState);
 assert.ok(dhikrHtml.includes("tasbih-stage"));
 assert.ok(!dhikrHtml.includes("Olive Wood"), "Counter must not show bead material label");
+assert.ok(dhikrHtml.includes("dhikrPrevBtn") && dhikrHtml.includes("dhikrNextBtn"), "Counter needs prev/next arrows");
+assert.ok(dhikrHtml.includes("dhikrDetailsToggle") && !dhikrHtml.includes("dhikrDetailsPanel"), "Translation/transliteration should start collapsed");
 
-assert.ok(renderGameModeView(mockData, mockState).includes("scene-shell"));
+const expandedDhikrHtml = renderDhikrView(mockData, { ...mockState, dhikrDetailsExpanded: true, targetsByDhikr: { "tasbih-subhanallah": 77 } });
+assert.ok(expandedDhikrHtml.includes("dhikrDetailsPanel"), "Translation/transliteration must expand when toggled");
+assert.ok(expandedDhikrHtml.includes("is-custom-active") && expandedDhikrHtml.includes("Custom (77)"), "Custom target chip must highlight active custom count");
+
+// Verify dhikr.json shortest-first ordering
+for (let i = 1; i < dhikrList.length; i++) {
+  assert.ok(
+    dhikrList[i - 1].arabic.trim().length <= dhikrList[i].arabic.trim().length,
+    `dhikr.json not sorted shortest first at index ${i}: ${dhikrList[i - 1].id} vs ${dhikrList[i].id}`
+  );
+}
+
+// Verify minimal header (no profile or motion controls in header)
+const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
+const headerBlock = indexHtml.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
+assert.ok(!headerBlock.includes("profileNavBtn") && !headerBlock.includes("motionToggleBtn"), "Header must only show app name and logo");
+
+const gameHtml = renderGameModeView(mockData, mockState);
+assert.ok(gameHtml.includes("scene-shell"));
+assert.ok(gameHtml.includes("scene-dhikr-box") && gameHtml.includes(dhikrList.find((d) => d.id === mockState.activeDhikrId).arabic), "Game Mode must display active dhikr");
 
 // Verify every single dhikr renders a valid Reflection tab + side-mounted counter + visual SVG
 for (const d of dhikrList) {

@@ -65,7 +65,7 @@ export function renderBeadRailSVG(beadStyle, count, target) {
   }
 
   return `
-    <svg class="bead-rail-svg" viewBox="0 0 360 96" role="img" aria-label="Tasbih bead strand at count ${count}">
+    <svg class="bead-rail-svg" viewBox="0 10 360 76" role="img" aria-label="Tasbih bead strand at count ${count}">
       <defs>
         <radialGradient id="beadGrad" cx="35%" cy="30%" r="72%">
           <stop offset="0%" stop-color="${c.highlight}" />

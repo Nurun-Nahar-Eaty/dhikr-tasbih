@@ -4,11 +4,12 @@ const DB_VERSION = 1;
 
 export const DEFAULT_STATE = {
   activeTab: "dhikr",
-  activeDhikrId: "tasbih-subhanallah",
+  activeDhikrId: "tasbih-allahu-akbar",
   activeGameModeId: "garden",
   activeBeadId: "olive-wood",
   activeCategoryFilter: "all",
   activeTagFilter: "all",
+  dhikrDetailsExpanded: false,
   countsByDhikr: {},
   targetsByDhikr: {},
   gameCounts: {},

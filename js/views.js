@@ -10,24 +10,37 @@ export function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+export function getOrderedDhikr(data) {
+  const list = Array.isArray(data?.dhikrData?.dhikr) ? [...data.dhikrData.dhikr] : [];
+  return list.sort(
+    (a, b) =>
+      (a.arabic || "").trim().length - (b.arabic || "").trim().length ||
+      (a.transliteration || "").length - (b.transliteration || "").length
+  );
+}
+
 function getActiveDhikr(data, state) {
-  return data.dhikrData.dhikr.find((d) => d.id === state.activeDhikrId) || data.dhikrData.dhikr[0];
+  const ordered = getOrderedDhikr(data);
+  return ordered.find((d) => d.id === state.activeDhikrId) || ordered[0];
 }
 
 export function renderDhikrView(data, state) {
+  const allDhikr = getOrderedDhikr(data);
   const active = getActiveDhikr(data, state);
+  const activeIdx = Math.max(0, allDhikr.findIndex((d) => d.id === active.id));
   const count = state.countsByDhikr[active.id] || 0;
   const target = state.targetsByDhikr[active.id] ?? active.defaultTarget ?? 33;
   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
   const beadStyle =
     data.beadsData.beadStyles.find((b) => b.id === state.activeBeadId) || data.beadsData.beadStyles[0];
   const isAtMilestone = count > 0 && (count % 33 === 0 || count === 100 || count === target);
+  const detailsExpanded = Boolean(state.dhikrDetailsExpanded);
 
   const presetTargets = Array.from(
     new Set([...(active.allowedTargets || []), 33, 100].filter((n) => Number.isFinite(n) && n > 0))
   ).sort((a, b) => a - b);
+  const isCustomTargetActive = !presetTargets.includes(target);
 
-  const allDhikr = data.dhikrData.dhikr;
   const allTags = Array.from(new Set(allDhikr.flatMap((d) => d.tags || []))).sort();
   const filteredDhikr = allDhikr.filter((d) => {
     const catOk =
@@ -37,33 +50,62 @@ export function renderDhikrView(data, state) {
   });
 
   const sourceVerifyBadge = active.source?.needsVerification
-    ? `<span class="verify-badge" title="${escapeHtml(active.source.verificationNote || "Reference flagged for manual verification")}">Ref Check Pending</span>`
+    ? `<span class="verify-badge" title="${escapeHtml(active.source.verificationNote || "Reference flagged for manual verification")}">Ref Check</span>`
     : "";
 
   const sourceSummary = `${active.source?.collection || ""} ${active.source?.reference || ""}`.trim();
+  const toggleLabel = detailsExpanded ? "Hide Translation & Transliteration" : "Translation & Transliteration";
 
   return `
     <section class="tasbih-stage" aria-label="Tasbih counter">
       <article class="card dhikr-focus-card">
-        <div class="section-row">
-          <span class="dhikr-meta-badge">${escapeHtml(active.timingWindow || "Anytime")}</span>
-          <div class="chip-row">
+        <div class="dhikr-nav-header">
+          <button type="button" class="icon-btn icon-btn-sm" id="dhikrPrevBtn" data-action="prev-dhikr" aria-label="Previous dhikr" title="Previous dhikr">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div class="dhikr-nav-meta">
+            <span class="dhikr-index-pill">${activeIdx + 1}/${allDhikr.length}</span>
+            <span class="dhikr-meta-badge">${escapeHtml(active.timingWindow || "Anytime")}</span>
             ${sourceVerifyBadge}
-            <button type="button" class="btn btn-soft" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}" style="min-height:36px;padding:6px 12px;font-size:0.78rem;">
-              Visual Mode
-            </button>
           </div>
+
+          <button type="button" class="icon-btn icon-btn-sm" id="dhikrNextBtn" data-action="next-dhikr" aria-label="Next dhikr" title="Next dhikr">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
         </div>
 
-        <p class="arabic-text" dir="rtl" lang="ar">${escapeHtml(active.arabic)}</p>
-        ${state.settings.showTransliteration ? `<p class="translit-text">${escapeHtml(active.transliteration)}</p>` : ""}
-        ${state.settings.showTranslation ? `<p class="translation-text">${escapeHtml(active.translation)}</p>` : ""}
+        <p class="arabic-text dhikr-arabic-stage" dir="rtl" lang="ar">${escapeHtml(active.arabic)}</p>
 
-        <details style="margin-top:6px;">
-          <summary class="source-caption" style="cursor:pointer;font-weight:600;color:var(--primary);">Context &amp; Source (${escapeHtml(sourceSummary)})</summary>
-          <p class="source-caption" style="margin:6px 0 0;">${escapeHtml(active.briefNote)}</p>
-          ${active.source?.needsVerification ? `<p class="source-caption" style="margin:4px 0 0;color:var(--accent);">${escapeHtml(active.source.verificationNote || "Source numbering queued for verification.")}</p>` : ""}
-        </details>
+        <div class="dhikr-collapse-bar">
+          <button type="button" class="dhikr-collapse-toggle ${detailsExpanded ? "is-open" : ""}" id="dhikrDetailsToggle" data-action="toggle-dhikr-details" aria-expanded="${detailsExpanded}">
+            <span>${toggleLabel}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="${detailsExpanded ? "18 15 12 9 6 15" : "6 9 12 15 18 9"}" />
+            </svg>
+          </button>
+          <button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
+            Visual
+          </button>
+        </div>
+
+        ${
+          detailsExpanded
+            ? `<div class="dhikr-collapsible-panel" id="dhikrDetailsPanel">
+                ${state.settings.showTransliteration ? `<p class="translit-text">${escapeHtml(active.transliteration)}</p>` : ""}
+                ${state.settings.showTranslation ? `<p class="translation-text">${escapeHtml(active.translation)}</p>` : ""}
+                <details class="dhikr-source-details">
+                  <summary class="source-caption">Context &amp; Source (${escapeHtml(sourceSummary)})</summary>
+                  <p class="source-caption" style="margin:4px 0 0;">${escapeHtml(active.briefNote)}</p>
+                  ${active.source?.needsVerification ? `<p class="source-caption" style="margin:4px 0 0;color:var(--accent);">${escapeHtml(active.source.verificationNote || "Source numbering queued for verification.")}</p>` : ""}
+                </details>
+              </div>`
+            : ""
+        }
       </article>
 
       <div class="thumb-zone-stack">
@@ -76,10 +118,10 @@ export function renderDhikrView(data, state) {
             ${presetTargets
               .map(
                 (t) =>
-                  `<button type="button" class="chip ${target === t ? "is-active" : ""}" data-action="set-target" data-dhikr-id="${escapeHtml(active.id)}" data-target="${t}">${t}</button>`
+                  `<button type="button" class="chip chip-compact ${target === t ? "is-active" : ""}" data-action="set-target" data-dhikr-id="${escapeHtml(active.id)}" data-target="${t}">${t}</button>`
               )
               .join("")}
-            <button type="button" class="chip" data-action="open-custom-target" data-dhikr-id="${escapeHtml(active.id)}">Custom</button>
+            <button type="button" id="customTargetBtn" class="chip chip-compact ${isCustomTargetActive ? "is-active is-custom-active" : ""}" data-action="open-custom-target" data-dhikr-id="${escapeHtml(active.id)}">${isCustomTargetActive ? `Custom (${target})` : "Custom"}</button>
           </div>
           <span class="section-label" id="dhikrPercentLabel">${pct}%</span>
         </div>
@@ -91,11 +133,11 @@ export function renderDhikrView(data, state) {
         <button type="button" class="thumb-pad" id="dhikrTapPad" data-action="increment-dhikr" data-dhikr-id="${escapeHtml(active.id)}" aria-label="Tap to count ${escapeHtml(active.transliteration)}. Current count ${count} of ${target}.">
           <span class="thumb-pad-count" id="dhikrCountNum">${count}</span>
           <span class="thumb-pad-target" id="dhikrCountTarget">of ${target}</span>
-          <span class="thumb-pad-hint">Tap anywhere to slide next bead</span>
+          <span class="thumb-pad-hint">Tap to slide next bead</span>
         </button>
 
         <div class="counter-controls">
-          <button type="button" class="btn" data-action="pair-reflection" data-dhikr-id="${escapeHtml(active.id)}">Reflect on Words</button>
+          <button type="button" class="btn" data-action="pair-reflection" data-dhikr-id="${escapeHtml(active.id)}">Reflect</button>
           <button type="button" class="icon-btn" data-action="switch-tab" data-tab="settings" title="Choose bead style in Settings" aria-label="Bead and audio settings">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
@@ -160,14 +202,20 @@ export function renderDhikrView(data, state) {
 export function renderGameModeView(data, state) {
   const mode =
     data.gameModesData.gameModes.find((m) => m.id === state.activeGameModeId) || data.gameModesData.gameModes[0];
+  const allDhikr = getOrderedDhikr(data);
+  const activeDhikr = getActiveDhikr(data, state);
+  const activeIdx = Math.max(0, allDhikr.findIndex((d) => d.id === activeDhikr.id));
+  const dhikrCount = state.countsByDhikr[activeDhikr.id] || 0;
+  const dhikrTarget = state.targetsByDhikr[activeDhikr.id] ?? activeDhikr.defaultTarget ?? 33;
+
   const count = state.gameCounts[mode.id] || 0;
   const target = state.targetsByDhikr[`game-${mode.id}`] ?? mode.defaultTarget ?? 33;
   const activeMilestone = [...mode.milestones].reverse().find((m) => count >= m.atCount);
   const nextMilestone = mode.milestones.find((m) => count < m.atCount);
 
   return `
-    <section class="card" aria-label="Select calm visual mode">
-      <div class="section-row" style="margin-bottom:8px;">
+    <section class="card scene-mode-picker" aria-label="Select calm visual mode">
+      <div class="section-row" style="margin-bottom:6px;">
         <span class="section-label">Calm Visual Mode</span>
         <span class="section-label">No timers &middot; No streaks</span>
       </div>
@@ -175,7 +223,7 @@ export function renderGameModeView(data, state) {
         ${data.gameModesData.gameModes
           .map(
             (m) =>
-              `<button type="button" class="chip ${m.id === mode.id ? "is-active" : ""}" data-action="select-game-mode" data-mode-id="${escapeHtml(m.id)}">${escapeHtml(m.name)}</button>`
+              `<button type="button" class="chip chip-compact ${m.id === mode.id ? "is-active" : ""}" data-action="select-game-mode" data-mode-id="${escapeHtml(m.id)}">${escapeHtml(m.name)}</button>`
           )
           .join("")}
       </div>
@@ -184,12 +232,33 @@ export function renderGameModeView(data, state) {
     <section class="scene-shell" data-theme="${escapeHtml(mode.id)}" aria-label="${escapeHtml(mode.name)} scene">
       <div class="section-row">
         <div>
-          <h2 style="margin:0;font-size:1.1rem;">${escapeHtml(mode.name)}</h2>
-          <p style="margin:2px 0 0;font-size:0.82rem;opacity:0.88;">${escapeHtml(mode.tagline)}</p>
+          <h2 style="margin:0;font-size:1.05rem;">${escapeHtml(mode.name)}</h2>
+          <p style="margin:2px 0 0;font-size:0.78rem;opacity:0.88;">${escapeHtml(mode.tagline)}</p>
         </div>
         <span class="dhikr-meta-badge">
           ${activeMilestone ? escapeHtml(activeMilestone.title) : "Beginning"}
         </span>
+      </div>
+
+      <div class="scene-dhikr-box" aria-label="Active remembrance in game mode">
+        <div class="scene-dhikr-bar">
+          <button type="button" class="icon-btn icon-btn-sm" data-action="prev-dhikr" aria-label="Previous dhikr">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="scene-dhikr-info">
+            <span class="scene-dhikr-label">${activeIdx + 1}/${allDhikr.length} &middot; ${escapeHtml(activeDhikr.transliteration)}</span>
+            <span class="dhikr-meta-badge" id="gameActiveDhikrCountBadge">Dhikr ${dhikrCount}/${dhikrTarget}</span>
+          </div>
+          <button type="button" class="icon-btn icon-btn-sm" data-action="next-dhikr" aria-label="Next dhikr">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+        <p class="arabic-text scene-dhikr-arabic" dir="rtl" lang="ar">${escapeHtml(activeDhikr.arabic)}</p>
+        ${state.settings.showTranslation ? `<p class="scene-dhikr-translation">${escapeHtml(activeDhikr.translation)}</p>` : ""}
       </div>
 
       <div class="scene-svg-frame" id="gameSceneFrame">
@@ -201,21 +270,21 @@ export function renderGameModeView(data, state) {
           ${mode.supportedTargets
             .map(
               (t) =>
-                `<button type="button" class="chip ${target === t ? "is-active" : ""}" data-action="set-game-target" data-mode-id="${escapeHtml(mode.id)}" data-target="${t}">${t}</button>`
+                `<button type="button" class="chip chip-compact ${target === t ? "is-active" : ""}" data-action="set-game-target" data-mode-id="${escapeHtml(mode.id)}" data-target="${t}">${t}</button>`
             )
             .join("")}
         </div>
-        <span style="font-size:0.8rem;font-weight:700;">${nextMilestone ? `Next: ${nextMilestone.atCount}` : "Complete"}</span>
+        <span style="font-size:0.78rem;font-weight:700;">${nextMilestone ? `Next: ${nextMilestone.atCount}` : "Complete"}</span>
       </div>
 
-      <button type="button" class="thumb-pad" data-action="increment-game" data-mode-id="${escapeHtml(mode.id)}" aria-label="Tap to grow ${escapeHtml(mode.name)}. Count ${count} of ${target}.">
+      <button type="button" class="thumb-pad" data-action="increment-game" data-mode-id="${escapeHtml(mode.id)}" aria-label="Tap to recite ${escapeHtml(activeDhikr.transliteration)} and grow ${escapeHtml(mode.name)}. Scene count ${count} of ${target}.">
         <span class="thumb-pad-count" id="gameCountNum">${count}</span>
-        <span class="thumb-pad-target">of ${target} &middot; ${activeMilestone ? escapeHtml(activeMilestone.message) : escapeHtml(mode.description)}</span>
-        <span class="thumb-pad-hint">Tap calmly to nurture scene</span>
+        <span class="thumb-pad-target">of ${target} scene &middot; Dhikr ${dhikrCount}/${dhikrTarget}</span>
+        <span class="thumb-pad-hint">${activeMilestone ? escapeHtml(activeMilestone.message) : escapeHtml(mode.description)}</span>
       </button>
 
-      <div class="counter-controls" style="margin-top:10px;grid-template-columns:1fr auto auto;">
-        <span style="font-size:0.78rem;opacity:0.88;">${escapeHtml(data.visualThemesData.modeVisuals?.[mode.id]?.ambientMotion || "")}</span>
+      <div class="counter-controls" style="margin-top:8px;grid-template-columns:1fr auto auto;">
+        <span style="font-size:0.76rem;opacity:0.88;">${escapeHtml(data.visualThemesData.modeVisuals?.[mode.id]?.ambientMotion || "")}</span>
         <button type="button" class="btn" data-action="undo-game" data-mode-id="${escapeHtml(mode.id)}" ${count <= 0 ? "disabled" : ""}>Undo</button>
         <button type="button" class="btn btn-danger-soft" data-action="confirm-reset-game" data-mode-id="${escapeHtml(mode.id)}" ${count <= 0 ? "disabled" : ""}>Reset</button>
       </div>
@@ -244,7 +313,7 @@ export function renderGameModeView(data, state) {
 }
 
 export function renderReflectionView(data, state) {
-  const allDhikr = data.dhikrData.dhikr || [];
+  const allDhikr = getOrderedDhikr(data);
   const tracks = data.reflectionData?.tracks || [];
   const selectedDhikr =
     allDhikr.find((d) => d.id === state.activeReflectionDhikrId) ||
@@ -494,6 +563,16 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
   const activeTheme = state.settings.theme || "dark";
 
   return `
+    <section class="card settings-group" aria-label="Profile and saved progress">
+      <div class="section-row">
+        <div>
+          <h2 style="margin:0;font-size:0.98rem;">Profile &amp; Saved Progress</h2>
+          <p style="margin:2px 0 0;font-size:0.78rem;color:var(--text-muted);">View favorite names, progress totals, and reflection notes</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="switch-tab" data-tab="profile">Open Profile</button>
+      </div>
+    </section>
+
     <section class="card settings-group" aria-label="Appearance theme">
       <div class="section-row">
         <h2 style="margin:0;font-size:0.98rem;">Theme &amp; Contrast</h2>
@@ -625,7 +704,7 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
       </div>
 
       <div class="chip-row">
-        <button type="button" class="btn btn-soft" data-action="switch-tab" data-tab="profile">Open Profile &amp; Saved</button>
+        <button type="button" class="btn btn-soft hidden" id="installAppBtn" data-action="install-app">Install App (PWA)</button>
         <button type="button" class="btn btn-soft" data-action="export-progress">Export Backup JSON</button>
         <button type="button" class="btn btn-danger-soft" data-action="confirm-clear-all">Clear Local Progress</button>
       </div>

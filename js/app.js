@@ -12,6 +12,7 @@ import { animateBeadStep, renderBeadRailSVG } from "./tasbih-beads.js";
 import { renderReflectionVisualSVG } from "./svg-scenes.js";
 import {
   escapeHtml,
+  getOrderedDhikr,
   renderDhikrView,
   renderGameModeView,
   renderNameDetailModal,
@@ -32,11 +33,6 @@ const app = {
 
 const els = {
   viewContainer: document.getElementById("viewContainer"),
-  headerSubtitle: document.getElementById("headerSubtitle"),
-  profileNavBtn: document.getElementById("profileNavBtn"),
-  motionToggleBtn: document.getElementById("motionToggleBtn"),
-  motionToggleLabel: document.getElementById("motionToggleLabel"),
-  installAppBtn: document.getElementById("installAppBtn"),
   offlineBadge: document.getElementById("offlineBadge"),
   modalOverlay: document.getElementById("modalOverlay"),
   modalTitle: document.getElementById("modalTitle"),
@@ -65,9 +61,6 @@ function applyPreferencesToDOM() {
   if (themeMeta) {
     themeMeta.setAttribute("content", theme === "light" ? "#f6f3ec" : "#0e1430");
   }
-
-  els.motionToggleBtn.setAttribute("aria-pressed", String(reduced));
-  els.motionToggleLabel.textContent = reduced ? "Motion Off" : "Motion On";
 
   if (app.data?.appConfig?.typography) {
     const typography = app.data.appConfig.typography;
@@ -130,23 +123,6 @@ function persistAndRender(skipRouteScroll = true) {
 }
 
 function updateNavUI() {
-  const subtitles = {
-    dhikr: "Digital Tasbih & Adhkar",
-    "game-mode": "Calm Visual Progression",
-    reflection: "Meaning & Guided Reflection",
-    "99-names": "Asma al-Husna",
-    settings: "Theme, Beads & Fonts",
-    profile: "Saved Names, Notes & Progress"
-  };
-  els.headerSubtitle.textContent = subtitles[app.state.activeTab] || "Calm Remembrance";
-
-  const isProfile = app.state.activeTab === "profile";
-  if (els.profileNavBtn) {
-    els.profileNavBtn.classList.toggle("is-active", isProfile);
-    if (isProfile) els.profileNavBtn.setAttribute("aria-current", "page");
-    else els.profileNavBtn.removeAttribute("aria-current");
-  }
-
   els.navItems.forEach((btn) => {
     const active = btn.dataset.tab === app.state.activeTab;
     btn.classList.toggle("is-active", active);
@@ -189,6 +165,11 @@ function renderCurrentTab(preserveFocus = false) {
       : null;
 
   els.viewContainer.innerHTML = html;
+
+  const installBtn = document.getElementById("installAppBtn");
+  if (installBtn) {
+    installBtn.classList.toggle("hidden", !app.deferredInstallPrompt);
+  }
 
   if (prevFocusId) {
     const target = document.getElementById(prevFocusId);
@@ -379,6 +360,34 @@ async function handleAction(el) {
       break;
     }
 
+    case "prev-dhikr":
+    case "next-dhikr": {
+      const ordered = getOrderedDhikr(app.data);
+      if (ordered.length === 0) break;
+      const idx = ordered.findIndex((d) => d.id === app.state.activeDhikrId);
+      const currIdx = idx >= 0 ? idx : 0;
+      const step = action === "next-dhikr" ? 1 : -1;
+      const nextIdx = (currIdx + step + ordered.length) % ordered.length;
+      app.state.activeDhikrId = ordered[nextIdx].id;
+      persistAndRender(true);
+      break;
+    }
+
+    case "toggle-dhikr-details": {
+      app.state.dhikrDetailsExpanded = !app.state.dhikrDetailsExpanded;
+      persistAndRender(true);
+      break;
+    }
+
+    case "install-app": {
+      if (!app.deferredInstallPrompt) break;
+      app.deferredInstallPrompt.prompt();
+      await app.deferredInstallPrompt.userChoice;
+      app.deferredInstallPrompt = null;
+      document.getElementById("installAppBtn")?.classList.add("hidden");
+      break;
+    }
+
     case "select-dhikr": {
       app.state.activeDhikrId = el.dataset.dhikrId;
       persistAndRender(false);
@@ -423,6 +432,11 @@ async function handleAction(el) {
       const mode = app.data.gameModesData.gameModes.find((m) => m.id === modeId);
       const next = (app.state.gameCounts[modeId] || 0) + 1;
       const target = app.state.targetsByDhikr[`game-${modeId}`] ?? mode?.defaultTarget ?? 33;
+      const ordered = getOrderedDhikr(app.data);
+      const activeDhikr = ordered.find((d) => d.id === app.state.activeDhikrId) || ordered[0];
+      if (activeDhikr) {
+        app.state.countsByDhikr[activeDhikr.id] = (app.state.countsByDhikr[activeDhikr.id] || 0) + 1;
+      }
       app.state.gameCounts[modeId] = next;
       app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
       const milestone = mode?.milestones?.find((ms) => ms.atCount === next);
@@ -437,6 +451,11 @@ async function handleAction(el) {
       const curr = app.state.gameCounts[modeId] || 0;
       if (curr > 0) {
         app.state.gameCounts[modeId] = curr - 1;
+        const ordered = getOrderedDhikr(app.data);
+        const activeDhikr = ordered.find((d) => d.id === app.state.activeDhikrId) || ordered[0];
+        if (activeDhikr && (app.state.countsByDhikr[activeDhikr.id] || 0) > 0) {
+          app.state.countsByDhikr[activeDhikr.id] -= 1;
+        }
         persistAndRender(true);
       }
       break;
@@ -786,11 +805,6 @@ function bindEvents() {
     }
   });
 
-  els.motionToggleBtn.addEventListener("click", () => {
-    app.state.settings.reduceMotion = !isEffectiveReduceMotion();
-    persistAndRender(false);
-  });
-
   els.modalCloseBtn.addEventListener("click", closeModal);
   els.modalOverlay.addEventListener("click", (evt) => {
     if (evt.target === els.modalOverlay) closeModal();
@@ -812,15 +826,7 @@ function bindEvents() {
   window.addEventListener("beforeinstallprompt", (evt) => {
     evt.preventDefault();
     app.deferredInstallPrompt = evt;
-    els.installAppBtn.classList.remove("hidden");
-  });
-
-  els.installAppBtn.addEventListener("click", async () => {
-    if (!app.deferredInstallPrompt) return;
-    app.deferredInstallPrompt.prompt();
-    await app.deferredInstallPrompt.userChoice;
-    app.deferredInstallPrompt = null;
-    els.installAppBtn.classList.add("hidden");
+    document.getElementById("installAppBtn")?.classList.remove("hidden");
   });
 }
 
