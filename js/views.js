@@ -461,13 +461,32 @@ export function renderReflectionView(data, state) {
   const isCustomTarget = !presetTargets.includes(target);
 
   const steps = track?.steps || [];
-  const autoStepIdx = steps.length > 0 ? Math.min(steps.length - 1, Math.floor(count / 11)) : 0;
-  const storedStepIdx = state.reflectionStepByDhikr?.[selectedDhikr.id];
-  const activeStepIdx =
-    steps.length > 0
-      ? Math.max(0, Math.min(steps.length - 1, Number.isInteger(storedStepIdx) ? storedStepIdx : autoStepIdx))
+  const showStageIndicator = isUnlimited || target >= 3;
+  const rawSession = state.reflectionSessionByDhikr?.[selectedDhikr.id];
+  const validSession = Array.isArray(rawSession)
+    ? rawSession.filter((idx) => Number.isInteger(idx) && idx >= 0 && idx < steps.length)
+    : [];
+  const fallbackCount = showStageIndicator ? Math.min(3, steps.length) : Math.min(1, steps.length);
+  const sessionIndices =
+    validSession.length > 0 ? validSession : steps.slice(0, fallbackCount).map((_, i) => i);
+  const sessionSteps = sessionIndices.map((idx) => steps[idx]).filter(Boolean);
+  const sessionLen = sessionSteps.length;
+
+  const autoStageIdx =
+    sessionLen > 1
+      ? isUnlimited
+        ? Math.min(sessionLen - 1, Math.floor((count % 33) / 11))
+        : target >= 3
+          ? Math.min(sessionLen - 1, Math.min(2, Math.floor((count * 3) / target)))
+          : 0
       : 0;
-  const activeStep = steps[activeStepIdx] || {
+  const storedStepIdx = state.reflectionStepByDhikr?.[selectedDhikr.id];
+  const activeStageIdx =
+    sessionLen > 0
+      ? Math.max(0, Math.min(sessionLen - 1, Number.isInteger(storedStepIdx) ? storedStepIdx : autoStageIdx))
+      : 0;
+  const activePoolIdx = sessionIndices[activeStageIdx] ?? 0;
+  const activeStep = sessionSteps[activeStageIdx] || {
     title: "Guided Reflection",
     prompt: track?.meaningSummary || selectedDhikr.briefNote,
     meaning: selectedDhikr.translation,
@@ -475,7 +494,7 @@ export function renderReflectionView(data, state) {
     visualCue: "Quiet light expanding step by step"
   };
 
-  const noteKey = `reflection-${selectedDhikr.id}-step-${activeStepIdx + 1}`;
+  const noteKey = `reflection-${selectedDhikr.id}-step-${activePoolIdx + 1}`;
   const savedNote = state.reflectionNotes?.[noteKey] || "";
   const litBeads = isUnlimited ? Math.min(6, count % 7) : Math.min(6, Math.max(0, Math.round((pct / 100) * 6)));
   const isLeftDock = state.reflectionDockSide === "left";
@@ -485,12 +504,21 @@ export function renderReflectionView(data, state) {
   const quranConnection = activeStep.quranConnection || track?.quranConnection || "";
   const dailyApplication = activeStep.dailyApplication || track?.dailyApplication || "";
 
+  const stageDotsHtml = showStageIndicator
+    ? `<span class="reflection-stage-indicator" aria-label="Reflection stage ${activeStageIdx + 1} of ${Math.max(1, sessionLen)}">
+         <span class="reflection-stage-dots" aria-hidden="true">
+           ${Array.from({ length: Math.max(1, sessionLen) }, (_, idx) => `<span class="reflection-stage-dot ${idx === activeStageIdx ? "is-active" : ""}"></span>`).join("")}
+         </span>
+         <span class="reflection-stage-count">${activeStageIdx + 1} / ${Math.max(1, sessionLen)}</span>
+       </span>`
+    : "";
+
   return `
     <div class="reflection-workspace">
       <section class="card reflection-picker-bar" aria-label="Choose dhikr for reflection">
         <div class="section-row" style="margin-bottom:6px;">
           <h2 style="margin:0;font-size:0.95rem;">Guided Reflection</h2>
-          <span class="section-label">${isUnlimited ? `${count} &infin;` : `${pct}%`} &middot; Step ${activeStepIdx + 1}/${Math.max(1, steps.length)}</span>
+          <span class="section-label">${isUnlimited ? `${count} &infin;` : `${pct}%`}${showStageIndicator ? ` &middot; Stage ${activeStageIdx + 1}/${Math.max(1, sessionLen)}` : ""}</span>
         </div>
         <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
           ${allDhikr
@@ -506,11 +534,15 @@ export function renderReflectionView(data, state) {
         <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
           <div class="section-row" style="flex-wrap:wrap;gap:6px;">
             <span class="dhikr-meta-badge">${escapeHtml(activeStep.title)}</span>
-            <div class="reflection-step-nav" aria-label="Reflection step controls">
-              <button type="button" class="icon-btn icon-btn-sm" data-action="prev-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Previous reflection step" ${activeStepIdx <= 0 ? "disabled" : ""}>&#8249;</button>
-              <span class="section-label">${activeStepIdx + 1}/${Math.max(1, steps.length)}</span>
-              <button type="button" class="icon-btn icon-btn-sm" data-action="next-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Next reflection step" ${activeStepIdx >= steps.length - 1 ? "disabled" : ""}>&#8250;</button>
-            </div>
+            ${
+              showStageIndicator
+                ? `<div class="reflection-step-nav" aria-label="Reflection stage controls">
+                     <button type="button" class="icon-btn icon-btn-sm" data-action="prev-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Previous reflection stage" ${activeStageIdx <= 0 ? "disabled" : ""}>&#8249;</button>
+                     <span class="section-label">${activeStageIdx + 1}/${Math.max(1, sessionLen)}</span>
+                     <button type="button" class="icon-btn icon-btn-sm" data-action="next-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Next reflection stage" ${activeStageIdx >= sessionLen - 1 ? "disabled" : ""}>&#8250;</button>
+                   </div>`
+                : ""
+            }
           </div>
 
           <div class="card reflection-arabic-box">
@@ -529,9 +561,12 @@ export function renderReflectionView(data, state) {
           <details class="reflection-tafsir-card" open>
             <summary class="reflection-tafsir-summary">
               <span>Tafsir &amp; Heart Reflection</span>
-              <span class="source-caption">${escapeHtml(activeStep.blessingFocus)}</span>
+              <span class="reflection-tafsir-summary-right">
+                <span class="source-caption">${escapeHtml(activeStep.blessingFocus)}</span>
+                ${stageDotsHtml}
+              </span>
             </summary>
-            <div class="reflection-tafsir-body">
+            <div class="reflection-tafsir-body" id="reflectionTafsirBody" data-stage-key="${escapeHtml(selectedDhikr.id)}-${activeStageIdx}-${activePoolIdx}">
               <p class="reflection-tafsir-prompt">${escapeHtml(activeStep.prompt)}</p>
               ${tafsirInsight ? `<p class="reflection-tafsir-meta"><strong>Tafsir Insight:</strong> ${escapeHtml(tafsirInsight)}</p>` : ""}
               ${rootDepth ? `<p class="reflection-tafsir-meta"><strong>Arabic Root:</strong> ${escapeHtml(rootDepth)}</p>` : ""}
@@ -599,7 +634,7 @@ export function renderReflectionView(data, state) {
 
       <section class="card" aria-label="Offline reflection note">
         <div class="section-row">
-          <span class="section-label">Reflection Note (Step ${activeStepIdx + 1})</span>
+          <span class="section-label">Reflection Note (Step ${activePoolIdx + 1})</span>
           <span class="source-caption">Visible in Profile</span>
         </div>
         <textarea class="reflection-note-input" id="reflectionNoteInput" data-stage-key="${escapeHtml(noteKey)}" placeholder="Write a quiet blessing reflection or dua note for this step (saved locally offline)…">${escapeHtml(savedNote)}</textarea>
@@ -613,7 +648,7 @@ export function renderReflectionView(data, state) {
         <div class="reflection-steps">
           ${steps
             .map((st, idx) => {
-              const current = idx === activeStepIdx;
+              const current = idx === activePoolIdx;
               return `
                 <div class="reflection-step-card ${current ? "is-current" : ""}">
                   <div class="section-row">

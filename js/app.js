@@ -144,6 +144,69 @@ function updateNavUI() {
   });
 }
 
+function getReflectionTarget(dhikrId) {
+  const track = app.data?.reflectionData?.tracks?.find((t) => t.dhikrId === dhikrId);
+  const rawTarget = app.state.reflectionTargetsByDhikr?.[dhikrId];
+  return rawTarget === 0 ? 0 : (rawTarget ?? track?.recommendedTarget ?? 33);
+}
+
+function getReflectionStageIndex(count, target, sessionLen) {
+  if (sessionLen <= 1) return 0;
+  if (target === 0) {
+    return Math.min(sessionLen - 1, Math.floor((count % 33) / 11));
+  }
+  if (target >= 3) {
+    return Math.min(sessionLen - 1, Math.min(2, Math.floor((count * 3) / target)));
+  }
+  return 0;
+}
+
+function shuffleIndices(length) {
+  const arr = Array.from({ length }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startReflectionSession(dhikrId) {
+  if (!dhikrId || !app.data?.reflectionData?.tracks) return;
+  const track = app.data.reflectionData.tracks.find((t) => t.dhikrId === dhikrId);
+  const poolLen = track?.steps?.length || 0;
+  if (poolLen === 0) return;
+
+  const target = getReflectionTarget(dhikrId);
+  const needed = target === 0 || target >= 3 ? Math.min(3, poolLen) : 1;
+
+  app.state.reflectionShuffleQueues = app.state.reflectionShuffleQueues || {};
+  let queue = Array.isArray(app.state.reflectionShuffleQueues[dhikrId])
+    ? app.state.reflectionShuffleQueues[dhikrId].filter(
+        (idx) => Number.isInteger(idx) && idx >= 0 && idx < poolLen
+      )
+    : [];
+
+  const picked = [];
+  while (picked.length < needed) {
+    if (queue.length === 0) {
+      queue = shuffleIndices(poolLen).filter((idx) => !picked.includes(idx));
+      if (queue.length === 0) queue = shuffleIndices(poolLen);
+    }
+    const nextIdx = queue.shift();
+    if (!picked.includes(nextIdx)) {
+      picked.push(nextIdx);
+    }
+  }
+
+  app.state.reflectionShuffleQueues[dhikrId] = queue;
+  app.state.reflectionSessionByDhikr = app.state.reflectionSessionByDhikr || {};
+  app.state.reflectionSessionByDhikr[dhikrId] = picked;
+
+  const count = app.state.reflectionCountsByDhikr?.[dhikrId] || 0;
+  app.state.reflectionStepByDhikr = app.state.reflectionStepByDhikr || {};
+  app.state.reflectionStepByDhikr[dhikrId] = getReflectionStageIndex(count, target, picked.length);
+}
+
 function renderCurrentTab(preserveFocus = false) {
   if (!app.data) return;
   if (app.state.activeTab === "game-mode" && !isGameModeEnabled()) {
@@ -183,7 +246,19 @@ function renderCurrentTab(preserveFocus = false) {
       ? document.activeElement.selectionStart
       : null;
 
+  const prevReflectionStageKey =
+    app.state.activeTab === "reflection"
+      ? document.getElementById("reflectionTafsirBody")?.dataset.stageKey || null
+      : null;
+
   els.viewContainer.innerHTML = html;
+
+  if (app.state.activeTab === "reflection" && prevReflectionStageKey && !isEffectiveReduceMotion()) {
+    const bodyEl = document.getElementById("reflectionTafsirBody");
+    if (bodyEl && bodyEl.dataset.stageKey && bodyEl.dataset.stageKey !== prevReflectionStageKey) {
+      bodyEl.classList.add("is-stage-fading");
+    }
+  }
 
   const installBtn = document.getElementById("installAppBtn");
   if (installBtn) {
@@ -278,6 +353,10 @@ async function handleAction(el) {
     case "switch-tab": {
       const targetTab = el.dataset.tab || "home";
       app.state.activeTab = targetTab === "game-mode" && !isGameModeEnabled() ? "home" : targetTab;
+      if (app.state.activeTab === "reflection") {
+        const activeDhikr = app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
+        startReflectionSession(activeDhikr);
+      }
       persistAndRender(false);
       window.scrollTo({ top: 0, behavior: "instant" });
       break;
@@ -453,6 +532,7 @@ async function handleAction(el) {
     case "pair-reflection": {
       app.state.activeReflectionDhikrId = el.dataset.dhikrId || app.state.activeDhikrId;
       app.state.activeTab = "reflection";
+      startReflectionSession(app.state.activeReflectionDhikrId);
       persistAndRender(false);
       window.scrollTo({ top: 0, behavior: "instant" });
       break;
@@ -540,6 +620,7 @@ async function handleAction(el) {
 
     case "select-reflection-dhikr": {
       app.state.activeReflectionDhikrId = el.dataset.dhikrId;
+      startReflectionSession(app.state.activeReflectionDhikrId);
       persistAndRender(false);
       break;
     }
@@ -550,13 +631,18 @@ async function handleAction(el) {
       const next = (app.state.reflectionCountsByDhikr[dhikrId] || 0) + 1;
       app.state.reflectionCountsByDhikr[dhikrId] = next;
       app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
-      const track = app.data.reflectionData?.tracks?.find((t) => t.dhikrId === dhikrId);
-      const rawTarget = app.state.reflectionTargetsByDhikr?.[dhikrId];
-      const target = rawTarget === 0 ? 0 : (rawTarget ?? track?.recommendedTarget ?? 33);
-      const stepsLen = track?.steps?.length || 0;
-      if (stepsLen > 1 && next % 11 === 0) {
+      const target = getReflectionTarget(dhikrId);
+      if (!Array.isArray(app.state.reflectionSessionByDhikr?.[dhikrId])) {
+        startReflectionSession(dhikrId);
+      }
+      if (target === 0 && next % 33 === 0) {
+        startReflectionSession(dhikrId);
+      } else if (target > 0 && next % target === 0) {
+        startReflectionSession(dhikrId);
+      } else {
+        const sessionLen = app.state.reflectionSessionByDhikr?.[dhikrId]?.length || 1;
         app.state.reflectionStepByDhikr = app.state.reflectionStepByDhikr || {};
-        app.state.reflectionStepByDhikr[dhikrId] = Math.min(stepsLen - 1, Math.floor(next / 11));
+        app.state.reflectionStepByDhikr[dhikrId] = getReflectionStageIndex(next, target, sessionLen);
       }
       handleCountFeedback(next, target || 33);
       persistAndRender(true);
@@ -569,6 +655,7 @@ async function handleAction(el) {
       if (dhikrId && Number.isFinite(targetVal) && targetVal >= 0) {
         app.state.reflectionTargetsByDhikr = app.state.reflectionTargetsByDhikr || {};
         app.state.reflectionTargetsByDhikr[dhikrId] = targetVal;
+        startReflectionSession(dhikrId);
         persistAndRender(false);
       }
       break;
@@ -595,6 +682,7 @@ async function handleAction(el) {
         if (Number.isFinite(val) && val >= 1 && val <= 10000) {
           app.state.reflectionTargetsByDhikr = app.state.reflectionTargetsByDhikr || {};
           app.state.reflectionTargetsByDhikr[dhikrId] = Math.round(val);
+          startReflectionSession(dhikrId);
           closeModal();
           persistAndRender(false);
         }
@@ -612,15 +700,19 @@ async function handleAction(el) {
     case "next-reflection-step": {
       const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
       const track = app.data.reflectionData?.tracks?.find((t) => t.dhikrId === dhikrId);
-      const stepsLen = track?.steps?.length || 1;
+      const sessionIndices = app.state.reflectionSessionByDhikr?.[dhikrId];
+      const sessionLen = Array.isArray(sessionIndices) && sessionIndices.length
+        ? sessionIndices.length
+        : (track?.steps?.length || 1);
       const count = app.state.reflectionCountsByDhikr?.[dhikrId] || 0;
-      const autoIdx = Math.min(stepsLen - 1, Math.floor(count / 11));
+      const target = getReflectionTarget(dhikrId);
+      const autoIdx = getReflectionStageIndex(count, target, sessionLen);
       const currIdx = Number.isInteger(app.state.reflectionStepByDhikr?.[dhikrId])
         ? app.state.reflectionStepByDhikr[dhikrId]
         : autoIdx;
       const delta = el.dataset.action === "next-reflection-step" ? 1 : -1;
       app.state.reflectionStepByDhikr = app.state.reflectionStepByDhikr || {};
-      app.state.reflectionStepByDhikr[dhikrId] = Math.max(0, Math.min(stepsLen - 1, currIdx + delta));
+      app.state.reflectionStepByDhikr[dhikrId] = Math.max(0, Math.min(sessionLen - 1, currIdx + delta));
       persistAndRender(true);
       break;
     }
@@ -629,7 +721,12 @@ async function handleAction(el) {
       const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
       const curr = app.state.reflectionCountsByDhikr?.[dhikrId] || 0;
       if (curr > 0) {
-        app.state.reflectionCountsByDhikr[dhikrId] = curr - 1;
+        const next = curr - 1;
+        app.state.reflectionCountsByDhikr[dhikrId] = next;
+        const target = getReflectionTarget(dhikrId);
+        const sessionLen = app.state.reflectionSessionByDhikr?.[dhikrId]?.length || 1;
+        app.state.reflectionStepByDhikr = app.state.reflectionStepByDhikr || {};
+        app.state.reflectionStepByDhikr[dhikrId] = getReflectionStageIndex(next, target, sessionLen);
         persistAndRender(true);
       }
       break;
@@ -652,6 +749,7 @@ async function handleAction(el) {
       const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
       app.state.reflectionCountsByDhikr = app.state.reflectionCountsByDhikr || {};
       app.state.reflectionCountsByDhikr[dhikrId] = 0;
+      startReflectionSession(dhikrId);
       closeModal();
       persistAndRender(false);
       break;
@@ -749,6 +847,7 @@ async function handleAction(el) {
     case "open-reflection-from-profile": {
       app.state.activeReflectionDhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
       app.state.activeTab = "reflection";
+      startReflectionSession(app.state.activeReflectionDhikrId);
       persistAndRender(false);
       window.scrollTo({ top: 0, behavior: "instant" });
       break;
@@ -1049,6 +1148,9 @@ async function init() {
       reflectionData
     };
     applyPreferencesToDOM();
+    if (app.state.activeTab === "reflection") {
+      startReflectionSession(app.state.activeReflectionDhikrId || "tasbih-alhamdulillah");
+    }
     renderCurrentTab(false);
   } catch (err) {
     els.viewContainer.innerHTML = `

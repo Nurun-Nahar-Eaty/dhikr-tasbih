@@ -2,7 +2,7 @@
   "meta": {
     "version": "3.0.0",
     "coversAllDhikr": true,
-    "totalTracks": 26,
+    "totalTracks": 22,
     "defaultMood": "calm-twilight"
   },
   "tracks": [
@@ -162,87 +162,6 @@
       "tafsirInsight": "Seeking refuge not in human luck or anxiety, but in Allah's flawless decree and unshakeable speech as evening arrives.",
       "rootDepth": "Kalimatillah (كَلِمَاتِ اللَّهِ): Words & decrees of Allah · At-Tammat (التَّامَّاتِ): Complete, without flaw or deficit",
       "dailyApplication": "Quietly release worries you cannot control as night settles in."
-    },
-    {
-      "id": "reflect-bismillah-protection",
-      "dhikrId": "bismillah-protection",
-      "title": "Untouched Under Allah's Name",
-      "themeMood": "soft-gold",
-      "motifHint": "radiant-light",
-      "recommendedTarget": 3,
-      "meaningSummary": "Beginning morning and evening wrapped in the Name of the All-Hearing, All-Knowing — knowing nothing moves on earth or sky outside His leave.",
-      "keyWords": [
-        {
-          "arabic": "لَا يَضُرُّ",
-          "transliteration": "La yadurru",
-          "meaning": "Cannot bring harm"
-        },
-        {
-          "arabic": "السَّمِيعُ",
-          "transliteration": "As-Sami'",
-          "meaning": "The All-Hearing who hears every whisper"
-        },
-        {
-          "arabic": "الْعَلِيمُ",
-          "transliteration": "Al-'Alim",
-          "meaning": "The All-Knowing who sees every unseen risk"
-        }
-      ],
-      "waves": [
-        {
-          "wave": 1,
-          "startCount": 0,
-          "endCount": 1,
-          "title": "Presence & Meaning",
-          "focus": "Carry His Name Outward",
-          "visualMood": "soft-gold"
-        },
-        {
-          "wave": 2,
-          "startCount": 1,
-          "endCount": 2,
-          "title": "Gratitude & Blessing",
-          "focus": "Trust the Unseen",
-          "visualMood": "soft-gold"
-        },
-        {
-          "wave": 3,
-          "startCount": 2,
-          "endCount": 3,
-          "title": "Peace & Continuation",
-          "focus": "Step Forward Steadily",
-          "visualMood": "soft-gold"
-        }
-      ],
-      "steps": [
-        {
-          "step": 1,
-          "title": "Carry His Name Outward",
-          "prompt": "Recall one task or worry awaiting you today and place Allah's Name ahead of it.",
-          "meaning": "With His Name comes tranquil strength.",
-          "blessingFocus": "Safety across travel and daily work",
-          "visualCue": "Golden ray breaking softly from the center"
-        },
-        {
-          "step": 2,
-          "title": "Trust the Unseen",
-          "prompt": "Feel reassurance that He already hears and knows what you have not voiced.",
-          "meaning": "As-Sami' and Al-'Alim are never caught off guard.",
-          "blessingFocus": "Hidden harms turned aside silently",
-          "visualCue": "Concentric light shields expanding calmly"
-        },
-        {
-          "step": 3,
-          "title": "Step Forward Steadily",
-          "prompt": "Finish the third recitation without rush, moving from fear to quiet readiness.",
-          "meaning": "Courage born from certainty in Allah.",
-          "blessingFocus": "Steady heart throughout the day or night",
-          "visualCue": "Radiant center settling into serene balance"
-        }
-      ],
-      "tafsirInsight": "Beginning morning and evening wrapped in the Name of the All-Hearing, All-Knowing — knowing nothing moves on earth or sky outside His leave.",
-      "rootDepth": "La yadurru (لَا يَضُرُّ): Cannot bring harm · As-Sami' (السَّمِيعُ): The All-Hearing who hears every whisper · Al-'Alim (الْعَلِيمُ): The All-Knowing who sees every unseen risk",
-      "dailyApplication": "Recall one task or worry awaiting you today and place Allah's Name ahead of it."
     },
     {
       "id": "reflect-hasbiyallah",
@@ -908,74 +827,6 @@
       "dailyApplication": "Notice your first clear breath, open eyes, and quiet morning light."
     },
     {
-      "id": "reflect-entering-home",
-      "dhikrId": "entering-home",
-      "title": "Beginning & Leaving Every Threshold in Trust",
-      "themeMood": "soft-gold",
-      "motifHint": "lantern",
-      "recommendedTarget": 1,
-      "meaningSummary": "Welcoming barakah over your doorway — entering and stepping out consciously in Allah's Name rather than on autopilot.",
-      "keyWords": [
-        {
-          "arabic": "وَلَجْنَا",
-          "transliteration": "Walajna",
-          "meaning": "We enter inside"
-        },
-        {
-          "arabic": "خَرَجْنَا",
-          "transliteration": "Kharajna",
-          "meaning": "We go out into the world"
-        }
-      ],
-      "waves": [
-        {
-          "wave": 1,
-          "startCount": 0,
-          "endCount": 1,
-          "title": "Presence & Meaning",
-          "focus": "Pause at the Doorway",
-          "visualMood": "soft-gold"
-        },
-        {
-          "wave": 2,
-          "startCount": 1,
-          "endCount": 1,
-          "title": "Gratitude & Blessing",
-          "focus": "Step Out With Reliance",
-          "visualMood": "soft-gold"
-        },
-        {
-          "wave": 3,
-          "startCount": 1,
-          "endCount": 1,
-          "title": "Peace & Continuation",
-          "focus": "Step Out With Reliance",
-          "visualMood": "soft-gold"
-        }
-      ],
-      "steps": [
-        {
-          "step": 1,
-          "title": "Pause at the Doorway",
-          "prompt": "Treat your threshold as a moment of calm intention before family or errands take over.",
-          "meaning": "Remembrance brings warmth into a household.",
-          "blessingFocus": "Harmony and barakah at home",
-          "visualCue": "Courtyard lantern brightening at the threshold"
-        },
-        {
-          "step": 2,
-          "title": "Step Out With Reliance",
-          "prompt": "Anchor your comings and goings in Allah rather than stress over traffic or plans.",
-          "meaning": "Our Lord walks with those who rely on Him.",
-          "blessingFocus": "Safe comings and peaceful returns",
-          "visualCue": "Warm archway framing an open calm path"
-        }
-      ],
-      "tafsirInsight": "Welcoming barakah over your doorway — entering and stepping out consciously in Allah's Name rather than on autopilot.",
-      "rootDepth": "Walajna (وَلَجْنَا): We enter inside · Kharajna (خَرَجْنَا): We go out into the world",
-      "dailyApplication": "Treat your threshold as a moment of calm intention before family or errands take over."
-    },
-    {
       "id": "reflect-travel-subhanallazi",
       "dhikrId": "travel-subhanallazi",
       "title": "Humble Gratitude in Motion & Travel",
@@ -1044,82 +895,6 @@
       "dailyApplication": "Reflect on distance covered in minutes that once took days of hardship."
     },
     {
-      "id": "reflect-la-ilaha-illallah-azeem-haleem",
-      "dhikrId": "la-ilaha-illallah-azeem-haleem",
-      "title": "Courage & Steadiness in Hardship",
-      "themeMood": "calm-twilight",
-      "motifHint": "steadfast-mountain",
-      "recommendedTarget": 7,
-      "meaningSummary": "Calling upon Allah's pairing of Might (Al-'Azim) and Forbearing Gentleness (Al-Halim) when sorrow or anxiety feels heavy.",
-      "keyWords": [
-        {
-          "arabic": "الْعَظِيمُ",
-          "transliteration": "Al-'Azim",
-          "meaning": "Magnificent, greater than the crisis"
-        },
-        {
-          "arabic": "الْحَلِيمُ",
-          "transliteration": "Al-Halim",
-          "meaning": "Gentle, patient, never hasty or harsh"
-        }
-      ],
-      "waves": [
-        {
-          "wave": 1,
-          "startCount": 0,
-          "endCount": 2,
-          "title": "Presence & Meaning",
-          "focus": "Pair Majesty With Tenderness",
-          "visualMood": "calm-twilight"
-        },
-        {
-          "wave": 2,
-          "startCount": 2,
-          "endCount": 4,
-          "title": "Gratitude & Blessing",
-          "focus": "Widen the Frame",
-          "visualMood": "soft-gold"
-        },
-        {
-          "wave": 3,
-          "startCount": 4,
-          "endCount": 7,
-          "title": "Peace & Continuation",
-          "focus": "Exhale Steadily",
-          "visualMood": "calm-twilight"
-        }
-      ],
-      "steps": [
-        {
-          "step": 1,
-          "title": "Pair Majesty With Tenderness",
-          "prompt": "Repeat across early counts that the One holding skies and earth is also tender and forbearing.",
-          "meaning": "Great power meets gentle care.",
-          "blessingFocus": "Emotional grounding during stress",
-          "visualCue": "Unmoving stone mountain beneath starry heavens"
-        },
-        {
-          "step": 2,
-          "title": "Widen the Frame",
-          "prompt": "Notice skies, earth, and Noble Throne — your present hardship fits inside a much kinder universe.",
-          "meaning": "Pain is temporary; His Throne endures.",
-          "blessingFocus": "Relief from suffocating worry",
-          "visualCue": "Deep indigo expanse opening beyond mountain ridges"
-        },
-        {
-          "step": 3,
-          "title": "Exhale Steadily",
-          "prompt": "Reach count 7 trusting that Al-Karim (Lord of the Noble Throne) answers honorably.",
-          "meaning": "Relief arrives from unexpected directions.",
-          "blessingFocus": "Settled chest and patient trust",
-          "visualCue": "Calm starlight crowning the peaks"
-        }
-      ],
-      "tafsirInsight": "Calling upon Allah's pairing of Might (Al-'Azim) and Forbearing Gentleness (Al-Halim) when sorrow or anxiety feels heavy.",
-      "rootDepth": "Al-'Azim (الْعَظِيمُ): Magnificent, greater than the crisis · Al-Halim (الْحَلِيمُ): Gentle, patient, never hasty or harsh",
-      "dailyApplication": "Repeat across early counts that the One holding skies and earth is also tender and forbearing."
-    },
-    {
       "id": "reflect-dua-of-yunus",
       "dhikrId": "dua-of-yunus",
       "title": "Light From Deep Darkness (Dua of Yunus)",
@@ -1186,82 +961,6 @@
       "tafsirInsight": "Calling out from felt confinement with pure Oneness, awe, and honest humility — turning regret straight into rescue.",
       "rootDepth": "Subhanaka (سُبْحَانَكَ): You are completely fair and free of fault · Az-Zalimin (الظَّالِمِينَ): I accept where I fell short myself",
       "dailyApplication": "Stop fighting circumstances silently; affirm Allah's justice first without bitterness."
-    },
-    {
-      "id": "reflect-istighfar-100",
-      "dhikrId": "istighfar-100",
-      "title": "Deep Cleansing Through Repentance",
-      "themeMood": "gentle-green",
-      "motifHint": "gentle-rain",
-      "recommendedTarget": 100,
-      "meaningSummary": "Turning back to Al-Hayyul-Qayyum gently across 100 counts, letting steady istighfar wash dust from the heart like soft rain.",
-      "keyWords": [
-        {
-          "arabic": "أَسْتَغْفِرُ اللَّهَ",
-          "transliteration": "Astaghfirullah",
-          "meaning": "I ask Allah for sheltering pardon"
-        },
-        {
-          "arabic": "أَتُوبُ إِلَيْهِ",
-          "transliteration": "Atubu ilayh",
-          "meaning": "I return my steps back to Him"
-        }
-      ],
-      "waves": [
-        {
-          "wave": 1,
-          "startCount": 0,
-          "endCount": 34,
-          "title": "Presence & Meaning",
-          "focus": "Soften Self-Judgment",
-          "visualMood": "gentle-green"
-        },
-        {
-          "wave": 2,
-          "startCount": 34,
-          "endCount": 67,
-          "title": "Gratitude & Blessing",
-          "focus": "Release Old Habits",
-          "visualMood": "soft-gold"
-        },
-        {
-          "wave": 3,
-          "startCount": 67,
-          "endCount": 100,
-          "title": "Peace & Continuation",
-          "focus": "Receive Peace",
-          "visualMood": "gentle-green"
-        }
-      ],
-      "steps": [
-        {
-          "step": 1,
-          "title": "Soften Self-Judgment",
-          "prompt": "Wave 1–25: Return without shame; At-Tawwab welcomes returning servants fondly.",
-          "meaning": "Returning itself is beloved to Allah.",
-          "blessingFocus": "Relief from guilt and inner noise",
-          "visualCue": "Soft initial rain droplets landing calmly"
-        },
-        {
-          "step": 2,
-          "title": "Release Old Habits",
-          "prompt": "Wave 26–66: Notice one pattern you want to outgrow and ask Al-Qayyum for gentle help.",
-          "meaning": "Repentance renews inner strength.",
-          "blessingFocus": "Clearer priorities and calm focus",
-          "visualCue": "Fresh rain nourishing green shoots"
-        },
-        {
-          "step": 3,
-          "title": "Receive Peace",
-          "prompt": "Wave 67–100: Feel lightness settling in as counts finish cleanly.",
-          "meaning": "Consistent istighfar opens unexpected ease.",
-          "blessingFocus": "Renewal and fresh spiritual energy",
-          "visualCue": "Clean mist clearing into tranquil light"
-        }
-      ],
-      "tafsirInsight": "Turning back to Al-Hayyul-Qayyum gently across 100 counts, letting steady istighfar wash dust from the heart like soft rain.",
-      "rootDepth": "Astaghfirullah (أَسْتَغْفِرُ اللَّهَ): I ask Allah for sheltering pardon · Atubu ilayh (أَتُوبُ إِلَيْهِ): I return my steps back to Him",
-      "dailyApplication": "Wave 1–25: Return without shame; At-Tawwab welcomes returning servants fondly."
     },
     {
       "id": "reflect-dua-of-adam-and-hawwa",

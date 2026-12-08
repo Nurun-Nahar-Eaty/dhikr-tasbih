@@ -521,37 +521,6 @@
       }
     },
     {
-      "id": "entering-home",
-      "categoryIds": [
-        "home-travel"
-      ],
-      "tags": [
-        "trust",
-        "blessing"
-      ],
-      "arabic": "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",
-      "transliteration": "Bismillahi walajna, wa bismillahi kharajna, wa 'ala rabbina tawakkalna",
-      "translation": "In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.",
-      "briefNote": "Said when entering or leaving the home, to begin and end each movement in remembrance.",
-      "defaultTarget": 1,
-      "allowedTargets": [
-        1
-      ],
-      "timingWindow": "Upon entering or leaving home",
-      "source": {
-        "type": "hadith",
-        "collection": "Sunan Abi Dawud",
-        "reference": "5096",
-        "grading": "Hasan",
-        "needsVerification": true,
-        "verificationNote": "Verify exact Sunan Abi Dawud numbering in printed reference edition (commonly cited around 5096)."
-      },
-      "visuals": {
-        "recommendedGameTheme": "lantern",
-        "reflectionTrackId": "reflect-entering-home"
-      }
-    },
-    {
       "id": "hasbiyallah",
       "categoryIds": [
         "morning-evening",
@@ -616,39 +585,6 @@
       }
     },
     {
-      "id": "istighfar-100",
-      "categoryIds": [
-        "distress-forgiveness",
-        "general-anytime"
-      ],
-      "tags": [
-        "forgiveness",
-        "repentance"
-      ],
-      "arabic": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
-      "transliteration": "Astaghfirullahal-'Azimal-ladhi la ilaha illa huwal-Hayyul-Qayyumu wa atubu ilayh",
-      "translation": "I seek forgiveness from Allah the Mighty, besides whom there is no god, the Ever-Living, the Sustainer, and I turn to Him in repentance.",
-      "briefNote": "A comprehensive form of seeking forgiveness, said as often as one wishes, with the aim of 100 counts.",
-      "defaultTarget": 100,
-      "allowedTargets": [
-        33,
-        100
-      ],
-      "timingWindow": "Anytime",
-      "source": {
-        "type": "hadith",
-        "collection": "Jami' at-Tirmidhi",
-        "reference": "3577",
-        "grading": "Hasan",
-        "needsVerification": true,
-        "verificationNote": "Verify exact Jami' at-Tirmidhi / Abu Dawud reference numbering and grading details."
-      },
-      "visuals": {
-        "recommendedGameTheme": "garden",
-        "reflectionTrackId": "reflect-istighfar-100"
-      }
-    },
-    {
       "id": "travel-subhanallazi",
       "categoryIds": [
         "home-travel"
@@ -680,37 +616,6 @@
       }
     },
     {
-      "id": "bismillah-protection",
-      "categoryIds": [
-        "morning-evening"
-      ],
-      "tags": [
-        "protection",
-        "trust"
-      ],
-      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
-      "transliteration": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-sami'ul-'alim",
-      "translation": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, All-Knowing.",
-      "briefNote": "Said three times in the morning and evening. The Prophet ﷺ said no harm would strike the one who recites it.",
-      "defaultTarget": 3,
-      "allowedTargets": [
-        3
-      ],
-      "timingWindow": "Morning and evening",
-      "source": {
-        "type": "hadith",
-        "collection": "Sunan Abi Dawud",
-        "reference": "5088",
-        "grading": "Hasan",
-        "needsVerification": true,
-        "verificationNote": "Verify exact Sunan Abi Dawud numbering in printed reference edition (commonly cited around 5088)."
-      },
-      "visuals": {
-        "recommendedGameTheme": "lantern",
-        "reflectionTrackId": "reflect-bismillah-protection"
-      }
-    },
-    {
       "id": "tahlil-completion",
       "categoryIds": [
         "after-salah"
@@ -738,40 +643,6 @@
       "visuals": {
         "recommendedGameTheme": "mandala",
         "reflectionTrackId": "reflect-tahlil-completion"
-      }
-    },
-    {
-      "id": "la-ilaha-illallah-azeem-haleem",
-      "categoryIds": [
-        "distress-forgiveness"
-      ],
-      "tags": [
-        "distress",
-        "calm",
-        "tawhid"
-      ],
-      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
-      "transliteration": "La ilaha illallahul-'Azimul-Halim. La ilaha illallahu Rabbul-'Arshil-'Azim. La ilaha illallahu Rabbus-samawati wa Rabbul-ardi wa Rabbul-'Arshil-Karim",
-      "translation": "There is no god but Allah, the Mighty, the Forbearing. There is no god but Allah, Lord of the Mighty Throne. There is no god but Allah, Lord of the heavens and the earth and Lord of the Noble Throne.",
-      "briefNote": "Recited in times of distress or grief. It is said to be a dhikr that calms the heart.",
-      "defaultTarget": 7,
-      "allowedTargets": [
-        3,
-        7,
-        33
-      ],
-      "timingWindow": "Anytime, especially in distress",
-      "source": {
-        "type": "hadith",
-        "collection": "Sahih al-Bukhari",
-        "reference": "6345",
-        "grading": "Sahih",
-        "needsVerification": true,
-        "verificationNote": "Verify exact Sahih al-Bukhari numbering in printed reference edition (commonly cited around 6345/6346)."
-      },
-      "visuals": {
-        "recommendedGameTheme": "galaxy",
-        "reflectionTrackId": "reflect-la-ilaha-illallah-azeem-haleem"
       }
     },
     {

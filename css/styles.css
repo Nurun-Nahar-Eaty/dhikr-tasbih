@@ -1200,11 +1200,81 @@ select:focus-visible,
   color: var(--primary);
 }
 
+.reflection-tafsir-summary-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.reflection-stage-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-card, rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(102, 194, 163, 0.25);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.reflection-stage-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reflection-stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.35;
+  transition: opacity 200ms ease, transform 200ms ease, background-color 200ms ease;
+}
+
+.reflection-stage-dot.is-active {
+  background: var(--primary);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.reflection-stage-count {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes reflectionStageFade {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .reflection-tafsir-body {
   margin-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  transition: opacity 200ms ease;
+}
+
+.reflection-tafsir-body.is-stage-fading {
+  animation: reflectionStageFade 200ms ease-out;
+}
+
+[data-reduce-motion="true"] .reflection-tafsir-body.is-stage-fading {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reflection-tafsir-body.is-stage-fading {
+    animation: none;
+  }
 }
 
 .reflection-tafsir-prompt {

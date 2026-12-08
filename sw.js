@@ -1,4 +1,4 @@
-const CACHE_VERSION = "tasbih-pwa-v1.4-20261208-043930";
+const CACHE_VERSION = "tasbih-pwa-v1.4-20261208-051922";
 const OFFLINE_URL = "./offline.html";
 
 const PRECACHE_ASSETS = [

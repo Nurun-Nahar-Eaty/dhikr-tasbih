@@ -18,6 +18,8 @@ export const DEFAULT_STATE = {
   reflectionCountsByDhikr: {},
   reflectionTargetsByDhikr: {},
   reflectionStepByDhikr: {},
+  reflectionShuffleQueues: {},
+  reflectionSessionByDhikr: {},
   reflectionDockSide: "right",
   reflectionNotes: {},
   activeNameId: 1,
