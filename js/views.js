@@ -513,45 +513,59 @@ export function renderReflectionView(data, state) {
        </span>`
     : "";
 
+  const combinedDhikrLen =
+    (selectedDhikr.arabic?.length || 0) +
+    (state.settings.showTranslation ? selectedDhikr.translation?.length || 0 : 0);
+  const isLongDhikr = combinedDhikrLen > 140;
+  const isDhikrExpanded = Boolean(state.reflectionDhikrExpanded);
+
   return `
     <div class="reflection-workspace">
       <section class="card reflection-picker-bar" aria-label="Choose dhikr for reflection">
-        <div class="section-row" style="margin-bottom:6px;">
-          <h2 style="margin:0;font-size:0.95rem;">Guided Reflection</h2>
+        <div class="section-row" style="margin-bottom:4px;">
+          <h2 style="margin:0;font-size:0.9rem;">Guided Reflection</h2>
           <span class="section-label">${isUnlimited ? `${count} &infin;` : `${pct}%`}${showStageIndicator ? ` &middot; Stage ${activeStageIdx + 1}/${Math.max(1, sessionLen)}` : ""}</span>
         </div>
         <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
           ${allDhikr
             .map(
               (d) =>
-                `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:36px;padding:5px 11px;font-size:0.76rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(d.transliteration)}</button>`
+                `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(d.transliteration)}</button>`
             )
             .join("")}
         </div>
       </section>
 
+      <section class="card reflection-arabic-box ${isLongDhikr ? "is-long-dhikr" : ""} ${isDhikrExpanded ? "is-expanded" : ""}" id="reflectionArabicBox" aria-label="Selected dhikr text">
+        <div class="reflection-arabic-scroll" id="reflectionArabicScroll">
+          <p class="arabic-text" dir="rtl" lang="ar">${escapeHtml(selectedDhikr.arabic)}</p>
+          ${state.settings.showTransliteration ? `<p class="translit-text">${escapeHtml(selectedDhikr.transliteration)}</p>` : ""}
+          ${state.settings.showTranslation ? `<p class="translation-text">${escapeHtml(selectedDhikr.translation)}</p>` : ""}
+        </div>
+        <div class="reflection-arabic-footer">
+          <button type="button" class="reflection-expand-btn" id="reflectionExpandBtn" data-action="toggle-dhikr-expand" aria-expanded="${isDhikrExpanded ? "true" : "false"}" aria-controls="reflectionArabicScroll">
+            ${isDhikrExpanded ? "Collapse &#9652;" : "Expand &#9662;"}
+          </button>
+        </div>
+      </section>
+
       <div class="reflection-split ${isLeftDock ? "is-left-dock" : ""}">
-        <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
-          <div class="section-row" style="flex-wrap:wrap;gap:6px;">
-            <span class="dhikr-meta-badge">${escapeHtml(activeStep.title)}</span>
-            ${
-              showStageIndicator
-                ? `<div class="reflection-step-nav" aria-label="Reflection stage controls">
-                     <button type="button" class="icon-btn icon-btn-sm" data-action="prev-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Previous reflection stage" ${activeStageIdx <= 0 ? "disabled" : ""}>&#8249;</button>
-                     <span class="section-label">${activeStageIdx + 1}/${Math.max(1, sessionLen)}</span>
-                     <button type="button" class="icon-btn icon-btn-sm" data-action="next-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Next reflection stage" ${activeStageIdx >= sessionLen - 1 ? "disabled" : ""}>&#8250;</button>
-                   </div>`
-                : ""
-            }
-          </div>
+        <div class="reflection-left-col">
+          <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
+            <div class="section-row" style="flex-wrap:wrap;gap:6px;">
+              <span class="dhikr-meta-badge">${escapeHtml(activeStep.title)}</span>
+              ${
+                showStageIndicator
+                  ? `<div class="reflection-step-nav" aria-label="Reflection stage controls">
+                       <button type="button" class="icon-btn icon-btn-sm" data-action="prev-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Previous reflection stage" ${activeStageIdx <= 0 ? "disabled" : ""}>&#8249;</button>
+                       <span class="section-label">${activeStageIdx + 1}/${Math.max(1, sessionLen)}</span>
+                       <button type="button" class="icon-btn icon-btn-sm" data-action="next-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Next reflection stage" ${activeStageIdx >= sessionLen - 1 ? "disabled" : ""}>&#8250;</button>
+                     </div>`
+                  : ""
+              }
+            </div>
 
-          <div class="card reflection-arabic-box">
-            <p class="arabic-text" dir="rtl" lang="ar" style="margin:0 0 6px;">${escapeHtml(selectedDhikr.arabic)}</p>
-            ${state.settings.showTransliteration ? `<p class="translit-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.transliteration)}</p>` : ""}
-            ${state.settings.showTranslation ? `<p class="translation-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.translation)}</p>` : ""}
-          </div>
-
-          <div class="reflection-visual-frame" id="reflectionVisualFrame">
+            <div class="reflection-visual-frame" id="reflectionVisualFrame">
             ${renderReflectionVisualSVG(track, count, isUnlimited ? 33 : target)}
           </div>
           <div style="font-size:0.74rem;color:var(--accent);font-weight:600;text-align:center;">
@@ -594,6 +608,38 @@ export function renderReflectionView(data, state) {
           }
         </section>
 
+          <section class="card" aria-label="Offline reflection note">
+            <div class="section-row">
+              <span class="section-label">Reflection Note (Step ${activePoolIdx + 1})</span>
+              <span class="source-caption">Visible in Profile</span>
+            </div>
+            <textarea class="reflection-note-input" id="reflectionNoteInput" data-stage-key="${escapeHtml(noteKey)}" placeholder="Write a quiet blessing reflection or dua note for this step (saved locally offline)…">${escapeHtml(savedNote)}</textarea>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+              <button type="button" class="btn btn-soft" data-action="save-reflection-note" data-stage-key="${escapeHtml(noteKey)}" data-dhikr-id="${escapeHtml(selectedDhikr.id)}">Save Checkpoint</button>
+            </div>
+          </section>
+
+          <details class="card" aria-label="All reflection steps for this dhikr">
+            <summary class="section-label" style="cursor:pointer;">All Reflection Steps (${steps.length})</summary>
+            <div class="reflection-steps">
+              ${steps
+                .map((st, idx) => {
+                  const current = idx === activePoolIdx;
+                  return `
+                    <div class="reflection-step-card ${current ? "is-current" : ""}">
+                      <div class="section-row">
+                        <strong style="font-size:0.86rem;">${st.step}. ${escapeHtml(st.title)}</strong>
+                        <span class="dhikr-meta-badge">${escapeHtml(st.blessingFocus)}</span>
+                      </div>
+                      <p style="margin:5px 0 0;font-size:0.82rem;color:var(--text-muted);line-height:var(--body-lh);">${escapeHtml(st.prompt)}</p>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </details>
+        </div>
+
         <aside class="reflection-counter-sidebar" aria-label="Side-mounted reflection tasbih counter">
           <div class="reflection-side-head">
             <button type="button" class="reflection-dock-swap" data-action="toggle-reflection-dock" title="Swap counter dock side" aria-label="Move counter dock to ${isLeftDock ? "right" : "left"} side">&#8644;</button>
@@ -631,37 +677,6 @@ export function renderReflectionView(data, state) {
           </div>
         </aside>
       </div>
-
-      <section class="card" aria-label="Offline reflection note">
-        <div class="section-row">
-          <span class="section-label">Reflection Note (Step ${activePoolIdx + 1})</span>
-          <span class="source-caption">Visible in Profile</span>
-        </div>
-        <textarea class="reflection-note-input" id="reflectionNoteInput" data-stage-key="${escapeHtml(noteKey)}" placeholder="Write a quiet blessing reflection or dua note for this step (saved locally offline)…">${escapeHtml(savedNote)}</textarea>
-        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-          <button type="button" class="btn btn-soft" data-action="save-reflection-note" data-stage-key="${escapeHtml(noteKey)}" data-dhikr-id="${escapeHtml(selectedDhikr.id)}">Save Checkpoint</button>
-        </div>
-      </section>
-
-      <details class="card" aria-label="All reflection steps for this dhikr">
-        <summary class="section-label" style="cursor:pointer;">All Reflection Steps (${steps.length})</summary>
-        <div class="reflection-steps">
-          ${steps
-            .map((st, idx) => {
-              const current = idx === activePoolIdx;
-              return `
-                <div class="reflection-step-card ${current ? "is-current" : ""}">
-                  <div class="section-row">
-                    <strong style="font-size:0.86rem;">${st.step}. ${escapeHtml(st.title)}</strong>
-                    <span class="dhikr-meta-badge">${escapeHtml(st.blessingFocus)}</span>
-                  </div>
-                  <p style="margin:5px 0 0;font-size:0.82rem;color:var(--text-muted);line-height:var(--body-lh);">${escapeHtml(st.prompt)}</p>
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      </details>
     </div>
   `;
 }

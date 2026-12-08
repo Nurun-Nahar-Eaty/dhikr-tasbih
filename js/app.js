@@ -207,6 +207,30 @@ function startReflectionSession(dhikrId) {
   app.state.reflectionStepByDhikr[dhikrId] = getReflectionStageIndex(count, target, picked.length);
 }
 
+function updateReflectionDhikrOverflow() {
+  const boxEl = document.getElementById("reflectionArabicBox");
+  const scrollEl = document.getElementById("reflectionArabicScroll");
+  if (!boxEl || !scrollEl) return;
+
+  const hasOverflow = scrollEl.scrollHeight > scrollEl.clientHeight + 2;
+  boxEl.classList.toggle("has-overflow", hasOverflow);
+
+  const atEnd = !hasOverflow || scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4;
+  boxEl.classList.toggle("is-scrolled-end", atEnd);
+
+  if (!scrollEl.dataset.overflowBound) {
+    scrollEl.dataset.overflowBound = "1";
+    scrollEl.addEventListener(
+      "scroll",
+      () => {
+        const end = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4;
+        boxEl.classList.toggle("is-scrolled-end", end);
+      },
+      { passive: true }
+    );
+  }
+}
+
 function renderCurrentTab(preserveFocus = false) {
   if (!app.data) return;
   if (app.state.activeTab === "game-mode" && !isGameModeEnabled()) {
@@ -252,6 +276,15 @@ function renderCurrentTab(preserveFocus = false) {
       : null;
 
   els.viewContainer.innerHTML = html;
+
+  const appShellEl = document.querySelector(".app-shell");
+  if (appShellEl) {
+    appShellEl.classList.toggle("is-reflection-view", app.state.activeTab === "reflection");
+  }
+
+  if (app.state.activeTab === "reflection") {
+    requestAnimationFrame(updateReflectionDhikrOverflow);
+  }
 
   if (app.state.activeTab === "reflection" && prevReflectionStageKey && !isEffectiveReduceMotion()) {
     const bodyEl = document.getElementById("reflectionTafsirBody");
@@ -620,12 +653,20 @@ async function handleAction(el) {
 
     case "select-reflection-dhikr": {
       app.state.activeReflectionDhikrId = el.dataset.dhikrId;
+      app.state.reflectionDhikrExpanded = false;
       startReflectionSession(app.state.activeReflectionDhikrId);
       persistAndRender(false);
       break;
     }
 
+    case "toggle-dhikr-expand": {
+      app.state.reflectionDhikrExpanded = !app.state.reflectionDhikrExpanded;
+      renderCurrentTab(false);
+      break;
+    }
+
     case "increment-reflection": {
+      app.state.reflectionDhikrExpanded = false;
       const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId || "tasbih-alhamdulillah";
       app.state.reflectionCountsByDhikr = app.state.reflectionCountsByDhikr || {};
       const next = (app.state.reflectionCountsByDhikr[dhikrId] || 0) + 1;
@@ -1148,6 +1189,7 @@ async function init() {
       reflectionData
     };
     applyPreferencesToDOM();
+    window.addEventListener("resize", updateReflectionDhikrOverflow, { passive: true });
     if (app.state.activeTab === "reflection") {
       startReflectionSession(app.state.activeReflectionDhikrId || "tasbih-alhamdulillah");
     }
