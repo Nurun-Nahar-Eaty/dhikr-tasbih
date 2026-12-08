@@ -1002,6 +1002,13 @@ select:focus-visible,
   width: 100%;
 }
 
+.reflection-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
 .reflection-card {
   border-radius: var(--radius-lg);
   padding: 12px;
@@ -1075,20 +1082,25 @@ select:focus-visible,
   color: var(--accent);
 }
 
+.reflection-target-bar {
+  padding: 9px 10px;
+}
+
 .reflection-target-rail {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
 .reflection-target-chip {
+  flex: 1 1 auto;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text-muted);
-  border-radius: 8px;
-  min-height: 24px;
-  padding: 2px 3px;
-  font-size: 0.66rem;
+  border-radius: 10px;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1097,54 +1109,6 @@ select:focus-visible,
   background: var(--primary-soft);
   border-color: var(--primary);
   color: var(--primary);
-}
-
-.reflection-side-meter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 2px 0;
-}
-
-.reflection-vertical-track {
-  width: 6px;
-  height: 34px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.reflection-vertical-fill {
-  width: 100%;
-  background: linear-gradient(180deg, var(--accent), var(--primary));
-  border-radius: 999px;
-  transition: height 0.2s ease;
-}
-
-.reflection-side-beads {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-}
-
-.reflection-side-bead {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  transition: transform 0.16s ease, background-color 0.2s ease;
-}
-
-.reflection-side-bead.is-lit {
-  background: var(--primary);
-  border-color: var(--primary);
-  transform: scale(1.15);
 }
 
 .reflection-side-pad {
@@ -1303,9 +1267,7 @@ select:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reflection-card,
-  .reflection-vertical-fill,
-  .reflection-side-bead {
+  .reflection-card {
     transition: none;
   }
 }
@@ -1328,6 +1290,7 @@ select:focus-visible,
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: nowrap;
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 700;
@@ -1337,9 +1300,16 @@ select:focus-visible,
 .reflection-tafsir-summary-right {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.reflection-focus-kicker {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .reflection-stage-indicator {

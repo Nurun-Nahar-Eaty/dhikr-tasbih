@@ -481,54 +481,135 @@ export function renderNameMotifSVG(nameItem, size = 64, idSuffix = "") {
 export function renderReflectionVisualSVG(track, count, target) {
   const p = clamp(count / Math.max(1, target || 33), 0, 1);
   const mood = track?.themeMood || "calm-twilight";
+  const idSafe = String(track?.id || "x").replace(/[^a-zA-Z0-9_-]/g, "");
   const moodPalette = {
-    "warm-dawn": { bg1: "#1D1631", bg2: "#2B213A", primary: "#F0C66E", accent: "#E99B7A" },
-    "soft-gold": { bg1: "#1A1828", bg2: "#2C241E", primary: "#F2D27A", accent: "#88C9B0" },
-    "gentle-green": { bg1: "#112224", bg2: "#16302B", primary: "#66C2A3", accent: "#C9E4C5" },
-    "calm-twilight": { bg1: "#0F1634", bg2: "#1A2450", primary: "#8FA8F0", accent: "#F0C66E" }
-  }[mood] || { bg1: "#0F1634", bg2: "#1A2450", primary: "#8FA8F0", accent: "#F0C66E" };
+    "warm-dawn": {
+      skyTop: "#141024",
+      skyMid: "#2A1F3D",
+      horizon: "#5A3B52",
+      waterTop: "#1C1730",
+      waterBot: "#0D0B18",
+      primary: "#F0C66E",
+      accent: "#F3B08A",
+      hill1: "#1D162E",
+      hill2: "#151024"
+    },
+    "soft-gold": {
+      skyTop: "#121526",
+      skyMid: "#1F2235",
+      horizon: "#46382A",
+      waterTop: "#171A29",
+      waterBot: "#0C0E18",
+      primary: "#F2D27A",
+      accent: "#9ED6BE",
+      hill1: "#1B1B27",
+      hill2: "#13141E"
+    },
+    "gentle-green": {
+      skyTop: "#0C1A1D",
+      skyMid: "#132B29",
+      horizon: "#234942",
+      waterTop: "#0F2423",
+      waterBot: "#081415",
+      primary: "#78D1B2",
+      accent: "#D4ECD0",
+      hill1: "#112926",
+      hill2: "#0B1D1B"
+    },
+    "calm-twilight": {
+      skyTop: "#0B1128",
+      skyMid: "#152046",
+      horizon: "#2B3A6B",
+      waterTop: "#0F1838",
+      waterBot: "#080D20",
+      primary: "#9CB4F5",
+      accent: "#F2CF7E",
+      hill1: "#111A3A",
+      hill2: "#0B122A"
+    }
+  }[mood] || {
+    skyTop: "#0B1128",
+    skyMid: "#152046",
+    horizon: "#2B3A6B",
+    waterTop: "#0F1838",
+    waterBot: "#080D20",
+    primary: "#9CB4F5",
+    accent: "#F2CF7E",
+    hill1: "#111A3A",
+    hill2: "#0B122A"
+  };
 
-  const waveCount = 3;
-  const wavePaths = Array.from({ length: waveCount }, (_, i) => {
-    const baseY = 148 + i * 24;
-    const amp = 10 + (1 - p) * 6 + i * 2;
-    const op = (0.28 + p * 0.55 - i * 0.08).toFixed(2);
-    return `<path d="M 0 ${baseY} Q 200 ${baseY - amp} 400 ${baseY} T 800 ${baseY} L 800 260 L 0 260 Z" fill="${moodPalette.primary}" fill-opacity="${op}" />`;
-  }).join("");
+  const haloScale = (1 + p * 0.28).toFixed(2);
+  const glowOp = (0.16 + p * 0.28).toFixed(2);
+  const shimmerOp = (0.18 + p * 0.42).toFixed(2);
 
-  const stepTotal = Math.max(1, track?.steps?.length || 3);
-  const currentIdx = Math.min(stepTotal - 1, Math.floor(p * stepTotal));
-  const orbs = Array.from({ length: stepTotal }, (_, idx) => {
-    const x = 230 + (idx * 340) / Math.max(1, stepTotal - 1);
-    const active = idx <= currentIdx;
-    const isNow = idx === currentIdx;
-    return `
-      <g>
-        ${isNow ? `<circle cx="${x.toFixed(0)}" cy="92" r="24" fill="${moodPalette.accent}" opacity="0.22" class="anim-pulse" />` : ""}
-        <circle cx="${x.toFixed(0)}" cy="92" r="${isNow ? 12 : 9}" fill="${active ? moodPalette.accent : "rgba(255,255,255,0.16)"}" stroke="${moodPalette.primary}" stroke-width="2" />
-      </g>`;
-  }).join("");
+  const stars = [
+    [95, 34, 1.4], [162, 58, 1.1], [218, 26, 1.6], [284, 48, 1.0],
+    [338, 22, 1.3], [468, 28, 1.5], [526, 52, 1.1], [592, 24, 1.4],
+    [648, 46, 1.2], [712, 32, 1.6], [132, 92, 1.0], [676, 86, 1.1],
+    [252, 78, 1.2], [556, 82, 1.0]
+  ]
+    .map(
+      ([sx, sy, r], i) =>
+        `<circle cx="${sx}" cy="${sy}" r="${r}" fill="${moodPalette.accent}" opacity="${(0.28 + p * 0.55).toFixed(2)}" class="anim-twinkle" style="animation-delay:${(i * 0.35).toFixed(2)}s" />`
+    )
+    .join("");
 
-  const stars = Array.from({ length: 12 }, (_, i) => {
-    const sx = 55 + ((i * 63) % 690);
-    const sy = 22 + ((i * 29) % 85);
-    return `<circle cx="${sx}" cy="${sy}" r="${i % 2 === 0 ? 2 : 1.3}" fill="${moodPalette.accent}" opacity="${(0.25 + p * 0.7).toFixed(2)}" class="anim-twinkle" style="animation-delay:${(i * 0.25).toFixed(2)}s" />`;
-  }).join("");
+  const waterRipples = [0, 1, 2]
+    .map((i) => {
+      const y = 178 + i * 18;
+      const w = 52 + i * 38 + p * 26;
+      const op = (0.28 - i * 0.06 + p * 0.16).toFixed(2);
+      return `<ellipse cx="400" cy="${y}" rx="${w.toFixed(0)}" ry="${(2.5 + i * 1.2).toFixed(1)}" fill="none" stroke="${moodPalette.accent}" stroke-width="1.2" stroke-opacity="${op}" class="anim-ripple" style="animation-delay:${(i * 0.8).toFixed(2)}s" />`;
+    })
+    .join("");
 
   return `
-    <svg viewBox="0 0 800 240" role="img" aria-label="Reflection journey visual progress ${(p * 100).toFixed(0)} percent">
+    <svg viewBox="0 0 800 240" role="img" aria-label="Serene reflection scene, ${(p * 100).toFixed(0)} percent complete">
       <defs>
-        <linearGradient id="reflBg-${track?.id || "x"}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${moodPalette.bg1}" />
-          <stop offset="100%" stop-color="${moodPalette.bg2}" />
+        <linearGradient id="reflSky-${idSafe}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${moodPalette.skyTop}" />
+          <stop offset="68%" stop-color="${moodPalette.skyMid}" />
+          <stop offset="100%" stop-color="${moodPalette.horizon}" />
         </linearGradient>
+        <linearGradient id="reflWater-${idSafe}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${moodPalette.waterTop}" />
+          <stop offset="100%" stop-color="${moodPalette.waterBot}" />
+        </linearGradient>
+        <radialGradient id="reflHalo-${idSafe}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="${moodPalette.accent}" stop-opacity="${(0.45 + p * 0.35).toFixed(2)}" />
+          <stop offset="55%" stop-color="${moodPalette.primary}" stop-opacity="${glowOp}" />
+          <stop offset="100%" stop-color="${moodPalette.primary}" stop-opacity="0" />
+        </radialGradient>
+        <mask id="crescent-${idSafe}">
+          <rect width="800" height="240" fill="white" />
+          <circle cx="410" cy="76" r="18" fill="black" />
+        </mask>
       </defs>
-      <rect width="800" height="240" fill="url(#reflBg-${track?.id || "x"})" />
+
+      <!-- Night/Dawn Sky -->
+      <rect width="800" height="158" fill="url(#reflSky-${idSafe})" />
       ${stars}
-      <line x1="230" y1="92" x2="570" y2="92" stroke="${moodPalette.primary}" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="5 5" />
-      <line x1="230" y1="92" x2="${(230 + p * 340).toFixed(0)}" y2="92" stroke="${moodPalette.accent}" stroke-width="3" stroke-linecap="round" />
-      ${orbs}
-      ${wavePaths}
+
+      <!-- Soft Horizon Mist -->
+      <ellipse cx="400" cy="154" rx="340" ry="38" fill="${moodPalette.accent}" fill-opacity="${(0.08 + p * 0.14).toFixed(2)}" />
+
+      <!-- Serene Breathing Halo & Crescent -->
+      <g transform="translate(400 82) scale(${haloScale}) translate(-400 -82)">
+        <circle cx="400" cy="82" r="64" fill="url(#reflHalo-${idSafe})" class="anim-pulse" />
+        <circle cx="400" cy="82" r="34" fill="none" stroke="${moodPalette.accent}" stroke-opacity="${(0.18 + p * 0.24).toFixed(2)}" stroke-width="1" />
+      </g>
+      <circle cx="400" cy="82" r="20" fill="${moodPalette.accent}" opacity="0.92" mask="url(#crescent-${idSafe})" />
+
+      <!-- Distant Hills -->
+      <path d="M 0 158 Q 130 124 270 146 T 540 140 T 800 150 L 800 160 L 0 160 Z" fill="${moodPalette.hill1}" opacity="0.85" />
+      <path d="M 0 158 Q 190 136 370 150 T 680 144 T 800 154 L 800 160 L 0 160 Z" fill="${moodPalette.hill2}" />
+
+      <!-- Tranquil Water & Moon Reflection -->
+      <rect y="156" width="800" height="84" fill="url(#reflWater-${idSafe})" />
+      <line x1="0" y1="156" x2="800" y2="156" stroke="${moodPalette.primary}" stroke-opacity="0.22" stroke-width="1" />
+      <ellipse cx="400" cy="196" rx="${(24 + p * 16).toFixed(0)}" ry="34" fill="${moodPalette.accent}" fill-opacity="${shimmerOp}" />
+      ${waterRipples}
     </svg>
   `;
 }

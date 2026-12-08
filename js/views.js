@@ -46,11 +46,10 @@ export function renderHomeView(data, state) {
       <article class="home-hero-card">
         <div class="home-hero-top">
           <span class="home-eyebrow">${hasProgress ? "Resume Last Session" : "Quick Tasbih"}</span>
-          ${
-            totalRemembrances > 0
-              ? `<span class="home-stat-pill">${totalRemembrances} total &middot; ${sessionsCompleted} completed</span>`
-              : `<span class="home-stat-pill">Offline Sanctuary</span>`
-          }
+          ${totalRemembrances > 0
+      ? `<span class="home-stat-pill">${totalRemembrances} total &middot; ${sessionsCompleted} completed</span>`
+      : `<span class="home-stat-pill">Offline Sanctuary</span>`
+    }
         </div>
 
         <p class="arabic-text home-hero-arabic" dir="rtl" lang="ar">${escapeHtml(active.arabic)}</p>
@@ -122,9 +121,8 @@ export function renderHomeView(data, state) {
           <span class="home-feature-meta">99 Names &amp; meanings &rarr;</span>
         </button>
 
-        ${
-          gameEnabled
-            ? `<button type="button" class="home-feature-card home-tone-game" data-action="switch-tab" data-tab="game-mode">
+        ${gameEnabled
+      ? `<button type="button" class="home-feature-card home-tone-game" data-action="switch-tab" data-tab="game-mode">
                 <div class="home-feature-head">
                   <span class="home-feature-icon" aria-hidden="true">&#10047;</span>
                   <span class="home-feature-badge">Visual Mode</span>
@@ -133,8 +131,8 @@ export function renderHomeView(data, state) {
                 <p class="home-feature-desc">Interactive nature-inspired scenes that bloom as you count.</p>
                 <span class="home-feature-meta">Open scenes &rarr;</span>
               </button>`
-            : ""
-        }
+      : ""
+    }
       </div>
     </section>
   `;
@@ -197,9 +195,8 @@ export function renderDhikrView(data, state) {
         <p class="arabic-text dhikr-arabic-stage" dir="rtl" lang="ar">${escapeHtml(active.arabic)}</p>
 
         <div class="dhikr-toggles-stack">
-          ${
-            state.settings.showTransliteration
-              ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslitDetails" ${translitOpen ? "open" : ""}>
+          ${state.settings.showTransliteration
+      ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslitDetails" ${translitOpen ? "open" : ""}>
                   <summary class="dhikr-details-summary dhikr-icon-summary" aria-label="Toggle transliteration" title="Toggle transliteration">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M5 8h8" />
@@ -211,11 +208,10 @@ export function renderDhikrView(data, state) {
                   </summary>
                   <p class="translit-text dhikr-toggle-body">${escapeHtml(active.transliteration)}</p>
                 </details>`
-              : ""
-          }
-          ${
-            state.settings.showTranslation
-              ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslationDetails" ${translationOpen ? "open" : ""}>
+      : ""
+    }
+          ${state.settings.showTranslation
+      ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslationDetails" ${translationOpen ? "open" : ""}>
                   <summary class="dhikr-details-summary dhikr-icon-summary" aria-label="Toggle translation" title="Toggle translation">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" />
@@ -227,21 +223,20 @@ export function renderDhikrView(data, state) {
                   </summary>
                   <p class="translation-text dhikr-toggle-body">${escapeHtml(active.translation)}</p>
                 </details>`
-              : ""
-          }
+      : ""
+    }
           <div class="dhikr-source-row">
             <details class="dhikr-sub-details dhikr-source-details" id="dhikrSourceDetails">
               <summary class="dhikr-details-summary source-caption">Context &amp; Source (${escapeHtml(sourceSummary)})</summary>
               <p class="source-caption" style="margin:4px 0 0;">${escapeHtml(active.briefNote)}</p>
               ${active.source?.needsVerification ? `<p class="source-caption" style="margin:4px 0 0;color:var(--accent);">${escapeHtml(active.source.verificationNote || "Source numbering queued for verification.")}</p>` : ""}
             </details>
-            ${
-              isGameModeEnabled(data)
-                ? `<button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
+            ${isGameModeEnabled(data)
+      ? `<button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
                     Visual
                   </button>`
-                : ""
-            }
+      : ""
+    }
           </div>
         </div>
       </article>
@@ -262,11 +257,11 @@ export function renderDhikrView(data, state) {
         <div class="thumb-progress-row">
           <div class="chip-row" aria-label="Target presets">
             ${presetTargets
-              .map(
-                (t) =>
-                  `<button type="button" class="chip chip-compact ${target === t ? "is-active" : ""}" data-action="set-target" data-dhikr-id="${escapeHtml(active.id)}" data-target="${t}">${t}</button>`
-              )
-              .join("")}
+      .map(
+        (t) =>
+          `<button type="button" class="chip chip-compact ${target === t ? "is-active" : ""}" data-action="set-target" data-dhikr-id="${escapeHtml(active.id)}" data-target="${t}">${t}</button>`
+      )
+      .join("")}
             <button type="button" id="customTargetBtn" class="chip chip-compact ${isCustomTargetActive ? "is-active is-custom-active" : ""}" data-action="open-custom-target" data-dhikr-id="${escapeHtml(active.id)}">${isCustomTargetActive ? `Custom (${target})` : "Custom"}</button>
           </div>
           <span class="section-label" id="dhikrPercentLabel">${pct}%</span>
@@ -300,29 +295,29 @@ export function renderDhikrView(data, state) {
       <div class="chip-scroll" role="tablist" aria-label="Dhikr categories">
         <button type="button" class="chip ${state.activeCategoryFilter === "all" ? "is-active" : ""}" data-action="filter-category" data-category="all">All</button>
         ${data.dhikrData.categories
-          .map(
-            (cat) =>
-              `<button type="button" class="chip ${state.activeCategoryFilter === cat.id ? "is-active" : ""}" data-action="filter-category" data-category="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`
-          )
-          .join("")}
+      .map(
+        (cat) =>
+          `<button type="button" class="chip ${state.activeCategoryFilter === cat.id ? "is-active" : ""}" data-action="filter-category" data-category="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`
+      )
+      .join("")}
       </div>
 
       <div class="chip-scroll" style="margin-top:6px;" aria-label="Filter by theme tag">
         <button type="button" class="chip ${state.activeTagFilter === "all" ? "is-active" : ""}" data-action="filter-dhikr-tag" data-tag="all">All tags</button>
         ${allTags
-          .map(
-            (tag) =>
-              `<button type="button" class="chip ${state.activeTagFilter === tag ? "is-active" : ""}" data-action="filter-dhikr-tag" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`
-          )
-          .join("")}
+      .map(
+        (tag) =>
+          `<button type="button" class="chip ${state.activeTagFilter === tag ? "is-active" : ""}" data-action="filter-dhikr-tag" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`
+      )
+      .join("")}
       </div>
 
       <div class="library-list" style="margin-top:10px;">
         ${filteredDhikr
-          .map((item) => {
-            const selected = item.id === active.id;
-            const sourceLabel = item.source?.grading || item.source?.collection || "Authentic";
-            return `
+      .map((item) => {
+        const selected = item.id === active.id;
+        const sourceLabel = item.source?.grading || item.source?.collection || "Authentic";
+        return `
               <button type="button" class="dhikr-item-card ${selected ? "is-selected" : ""}" data-action="select-dhikr" data-dhikr-id="${escapeHtml(item.id)}">
                 <div class="section-row" style="width:100%;">
                   <span style="font-weight:700;font-size:0.88rem;color:var(--primary);">${escapeHtml(item.transliteration)}</span>
@@ -335,8 +330,8 @@ export function renderDhikrView(data, state) {
                 <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.42;">${escapeHtml(item.translation)}</div>
               </button>
             `;
-          })
-          .join("")}
+      })
+      .join("")}
       </div>
     </section>
   `;
@@ -364,11 +359,11 @@ export function renderGameModeView(data, state) {
       </div>
       <div class="chip-scroll">
         ${data.gameModesData.gameModes
-          .map(
-            (m) =>
-              `<button type="button" class="chip chip-compact ${m.id === mode.id ? "is-active" : ""}" data-action="select-game-mode" data-mode-id="${escapeHtml(m.id)}">${escapeHtml(m.name)}</button>`
-          )
-          .join("")}
+      .map(
+        (m) =>
+          `<button type="button" class="chip chip-compact ${m.id === mode.id ? "is-active" : ""}" data-action="select-game-mode" data-mode-id="${escapeHtml(m.id)}">${escapeHtml(m.name)}</button>`
+      )
+      .join("")}
       </div>
     </section>
 
@@ -411,11 +406,11 @@ export function renderGameModeView(data, state) {
       <div class="section-row" style="margin-bottom:8px;">
         <div class="chip-row">
           ${mode.supportedTargets
-            .map(
-              (t) =>
-                `<button type="button" class="chip chip-compact ${target === t ? "is-active" : ""}" data-action="set-game-target" data-mode-id="${escapeHtml(mode.id)}" data-target="${t}">${t}</button>`
-            )
-            .join("")}
+      .map(
+        (t) =>
+          `<button type="button" class="chip chip-compact ${target === t ? "is-active" : ""}" data-action="set-game-target" data-mode-id="${escapeHtml(mode.id)}" data-target="${t}">${t}</button>`
+      )
+      .join("")}
         </div>
         <span style="font-size:0.78rem;font-weight:700;">${nextMilestone ? `Next: ${nextMilestone.atCount}` : "Complete"}</span>
       </div>
@@ -437,9 +432,9 @@ export function renderGameModeView(data, state) {
       <div class="section-label" style="margin-bottom:8px;">Layer Progression &amp; Milestones</div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         ${mode.milestones
-          .map((ms) => {
-            const reached = count >= ms.atCount;
-            return `
+      .map((ms) => {
+        const reached = count >= ms.atCount;
+        return `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:12px;background:${reached ? "var(--primary-soft)" : "var(--bg-subtle)"};border:1px solid ${reached ? "var(--primary)" : "var(--border)"};">
                 <div>
                   <strong style="font-size:0.86rem;">${escapeHtml(ms.title)}</strong>
@@ -448,8 +443,8 @@ export function renderGameModeView(data, state) {
                 <span class="dhikr-meta-badge">${ms.atCount}</span>
               </div>
             `;
-          })
-          .join("")}
+      })
+      .join("")}
       </div>
     </section>
   `;
@@ -512,7 +507,6 @@ export function renderReflectionView(data, state) {
 
   const noteKey = `reflection-${selectedDhikr.id}-step-${activePoolIdx + 1}`;
   const savedNote = state.reflectionNotes?.[noteKey] || "";
-  const litBeads = isUnlimited ? Math.min(6, count % 7) : Math.min(6, Math.max(0, Math.round((pct / 100) * 6)));
   const isLeftDock = state.reflectionDockSide === "left";
 
   const tafsirInsight = activeStep.tafsirInsight || track?.tafsirInsight || "";
@@ -560,11 +554,11 @@ export function renderReflectionView(data, state) {
         </div>
         <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
           ${allDhikr
-            .map(
-              (d) =>
-                `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(d.transliteration)}</button>`
-            )
-            .join("")}
+      .map(
+        (d) =>
+          `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(d.transliteration)}</button>`
+      )
+      .join("")}
         </div>
       </section>
 
@@ -582,11 +576,43 @@ export function renderReflectionView(data, state) {
       </section>
 
       <div class="reflection-split ${isLeftDock ? "is-left-dock" : ""}">
-        <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
-          <div class="reflection-visual-frame" id="reflectionVisualFrame">
-            ${renderReflectionVisualSVG(track, count, isUnlimited ? 33 : target)}
-          </div>
-        </section>
+        <div class="reflection-visual-col">
+          <section class="card reflection-target-bar" aria-label="Reflection target count">
+            <div class="section-row" style="margin-bottom:6px;">
+              <span class="section-label">Target Count</span>
+              <span class="source-caption">${isUnlimited ? "Unlimited" : `${target} counts`}</span>
+            </div>
+            <div class="reflection-target-rail" role="group" aria-label="Select reflection target count">
+              ${presetTargets
+      .map(
+        (t) =>
+          `<button type="button" class="reflection-target-chip ${target === t ? "is-active" : ""}" data-action="set-reflection-target" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" data-target="${t}">${t === 0 ? "&infin;" : t}</button>`
+      )
+      .join("")}
+              <button type="button" class="reflection-target-chip ${isCustomTarget ? "is-active" : ""}" data-action="open-custom-reflection-target" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" title="Set custom target">${isCustomTarget ? target : "Custom"}</button>
+            </div>
+          </section>
+
+          <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
+            <div class="reflection-visual-frame" id="reflectionVisualFrame">
+              ${renderReflectionVisualSVG(track, count, isUnlimited ? 33 : target)}
+            </div>
+          </section>
+
+          <details class="card reflection-tafsir-card" open>
+            <summary class="reflection-tafsir-summary">
+              <span>Reflection</span>
+              <span class="reflection-tafsir-summary-right">
+                <span class="dhikr-meta-badge" id="reflectionRangeLabel">${escapeHtml(stageRangeLabel)}</span>
+                ${stageDotsHtml}
+              </span>
+            </summary>
+            <div class="reflection-tafsir-body" id="reflectionTafsirBody" data-stage-key="${escapeHtml(selectedDhikr.id)}-${activeStageIdx}-${activePoolIdx}">
+              ${activeStep.blessingFocus ? `<p class="reflection-focus-kicker">${escapeHtml(activeStep.blessingFocus)}</p>` : ""}
+              <p class="reflection-tafsir-prompt">${escapeHtml(activeStep.prompt)}</p>
+            </div>
+          </details>
+        </div>
 
         <aside class="reflection-counter-sidebar" aria-label="Side-mounted reflection tasbih counter">
           <div class="reflection-side-head">
@@ -600,25 +626,6 @@ export function renderReflectionView(data, state) {
             <span class="reflection-side-hint">+1</span>
           </button>
 
-          <div class="reflection-side-meter">
-            <div class="reflection-vertical-track" aria-hidden="true">
-              <div class="reflection-vertical-fill" id="reflectionProgressFill" style="height:${isUnlimited ? Math.min(100, (count % 33) * 3) : pct}%"></div>
-            </div>
-            <div class="reflection-side-beads" aria-hidden="true">
-              ${Array.from({ length: 6 }, (_, i) => `<span class="reflection-side-bead ${i < litBeads ? "is-lit" : ""}"></span>`).join("")}
-            </div>
-          </div>
-
-          <div class="reflection-target-rail" role="group" aria-label="Reflection target count">
-            ${presetTargets
-              .map(
-                (t) =>
-                  `<button type="button" class="reflection-target-chip ${target === t ? "is-active" : ""}" data-action="set-reflection-target" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" data-target="${t}">${t === 0 ? "&infin;" : t}</button>`
-              )
-              .join("")}
-            <button type="button" class="reflection-target-chip ${isCustomTarget ? "is-active" : ""}" data-action="open-custom-reflection-target" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" title="Set custom target">${isCustomTarget ? target : "…"}</button>
-          </div>
-
           <div class="reflection-side-actions">
             <button type="button" class="btn reflection-side-btn" id="reflectionUndoBtn" data-action="undo-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""} aria-label="Undo count">&#8630;</button>
             <button type="button" class="btn btn-danger-soft reflection-side-btn" id="reflectionResetBtn" data-action="confirm-reset-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""} aria-label="Reset count">&#10005;</button>
@@ -626,43 +633,18 @@ export function renderReflectionView(data, state) {
         </aside>
       </div>
 
-      <section class="card reflection-full-section" aria-label="Reflective point">
-        <details class="reflection-tafsir-card" open>
-          <summary class="reflection-tafsir-summary">
-            <span>Tafsir &amp; Heart Reflection</span>
-            <span class="reflection-tafsir-summary-right">
-              <span class="dhikr-meta-badge" id="reflectionRangeLabel">${escapeHtml(stageRangeLabel)}</span>
-              <span class="source-caption">${escapeHtml(activeStep.blessingFocus)}</span>
-              ${stageDotsHtml}
-            </span>
-          </summary>
-          <div class="reflection-tafsir-body" id="reflectionTafsirBody" data-stage-key="${escapeHtml(selectedDhikr.id)}-${activeStageIdx}-${activePoolIdx}">
-            <p class="reflection-tafsir-prompt">${escapeHtml(activeStep.prompt)}</p>
-            ${tafsirInsight ? `<p class="reflection-tafsir-meta"><strong>Tafsir Insight:</strong> ${escapeHtml(tafsirInsight)}</p>` : ""}
-            ${rootDepth ? `<p class="reflection-tafsir-meta"><strong>Arabic Root:</strong> ${escapeHtml(rootDepth)}</p>` : ""}
-            ${quranConnection ? `<p class="reflection-tafsir-meta"><strong>Quranic Connection:</strong> ${escapeHtml(quranConnection)}</p>` : ""}
-            ${dailyApplication ? `<p class="reflection-tafsir-meta"><strong>Daily Practice:</strong> ${escapeHtml(dailyApplication)}</p>` : ""}
-          </div>
-        </details>
-
-        ${
-          track?.keyWords?.length
-            ? `<div class="reflection-keywords" style="margin-top:10px;" aria-label="Key words">
-                 ${track.keyWords
-                   .map(
-                     (kw) => `
-                       <div class="keyword-pill">
-                         <span class="keyword-arabic" dir="rtl" lang="ar">${escapeHtml(kw.arabic)}</span>
-                         <strong style="font-size:0.78rem;color:var(--primary);">${escapeHtml(kw.transliteration)}</strong>
-                         <span style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(kw.meaning)}</span>
-                       </div>
-                     `
-                   )
-                   .join("")}
-               </div>`
-            : ""
-        }
-      </section>
+      ${activeStep.meaning || tafsirInsight || rootDepth || quranConnection || dailyApplication
+        ? `<details class="card reflection-full-section reflection-tafsir-details" open aria-label="Dhikr meaning and tafsir insights">
+             <summary class="section-label" style="cursor:pointer;">Meaning &amp; Tafsir Context</summary>
+             <div class="reflection-tafsir-body" style="margin-top:8px;">
+               ${activeStep.meaning ? `<p class="reflection-tafsir-meta"><strong>Meaning:</strong> ${escapeHtml(activeStep.meaning)}</p>` : ""}
+               ${tafsirInsight ? `<p class="reflection-tafsir-meta"><strong>Tafsir Insight:</strong> ${escapeHtml(tafsirInsight)}</p>` : ""}
+               ${rootDepth ? `<p class="reflection-tafsir-meta"><strong>Arabic Root:</strong> ${escapeHtml(rootDepth)}</p>` : ""}
+               ${quranConnection ? `<p class="reflection-tafsir-meta"><strong>Quranic Connection:</strong> ${escapeHtml(quranConnection)}</p>` : ""}
+               ${dailyApplication ? `<p class="reflection-tafsir-meta"><strong>Daily Practice:</strong> ${escapeHtml(dailyApplication)}</p>` : ""}
+             </div>
+           </details>`
+        : ""}
 
       <section class="card reflection-full-section" aria-label="Offline reflection note">
         <div class="section-row">
@@ -679,9 +661,9 @@ export function renderReflectionView(data, state) {
         <summary class="section-label" style="cursor:pointer;">All Reflection Steps (${steps.length})</summary>
         <div class="reflection-steps">
           ${steps
-            .map((st, idx) => {
-              const current = idx === activePoolIdx;
-              return `
+      .map((st, idx) => {
+        const current = idx === activePoolIdx;
+        return `
                 <div class="reflection-step-card ${current ? "is-current" : ""}">
                   <div class="section-row">
                     <strong style="font-size:0.86rem;">${st.step}. ${escapeHtml(st.title)}</strong>
@@ -690,8 +672,8 @@ export function renderReflectionView(data, state) {
                   <p style="margin:5px 0 0;font-size:0.82rem;color:var(--text-muted);line-height:var(--body-lh);">${escapeHtml(st.prompt)}</p>
                 </div>
               `;
-            })
-            .join("")}
+      })
+      .join("")}
         </div>
       </details>
     </div>
@@ -708,8 +690,8 @@ export function renderNamesView(data, state) {
       state.namesTagFilter === "all"
         ? true
         : state.namesTagFilter === "favorites"
-        ? state.favoriteNameIds.includes(n.id)
-        : (n.tags || []).includes(state.namesTagFilter);
+          ? state.favoriteNameIds.includes(n.id)
+          : (n.tags || []).includes(state.namesTagFilter);
     if (!tagOk) return false;
     if (!q) return true;
     const haystack = [
@@ -745,23 +727,22 @@ export function renderNamesView(data, state) {
         <button type="button" class="chip ${state.namesTagFilter === "all" ? "is-active" : ""}" data-action="filter-names-tag" data-tag="all">All (99)</button>
         <button type="button" class="chip ${state.namesTagFilter === "favorites" ? "is-active" : ""}" data-action="filter-names-tag" data-tag="favorites">Saved (${state.favoriteNameIds.length})</button>
         ${topTags
-          .map(
-            (t) =>
-              `<button type="button" class="chip ${state.namesTagFilter === t ? "is-active" : ""}" data-action="filter-names-tag" data-tag="${t}">${t}</button>`
-          )
-          .join("")}
+      .map(
+        (t) =>
+          `<button type="button" class="chip ${state.namesTagFilter === t ? "is-active" : ""}" data-action="filter-names-tag" data-tag="${t}">${t}</button>`
+      )
+      .join("")}
       </div>
     </section>
 
     <section class="names-grid" aria-label="Asma al-Husna directory">
-      ${
-        filtered.length === 0
-          ? `<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);">No Names match that filter.</div>`
-          : filtered
-              .map((n) => {
-                const fav = state.favoriteNameIds.includes(n.id);
-                const hasNote = Boolean((state.nameNotes?.[n.id] || "").trim());
-                return `
+      ${filtered.length === 0
+      ? `<div class="card" style="grid-column:1 / -1;text-align:center;color:var(--text-muted);">No Names match that filter.</div>`
+      : filtered
+        .map((n) => {
+          const fav = state.favoriteNameIds.includes(n.id);
+          const hasNote = Boolean((state.nameNotes?.[n.id] || "").trim());
+          return `
                   <article class="name-card" tabindex="0" role="button" data-action="open-name-detail" data-name-id="${n.id}" aria-label="${escapeHtml(n.transliteration)}: ${escapeHtml(n.translation)}">
                     <div class="name-card-top">
                       <span>#${n.id}</span>
@@ -773,9 +754,9 @@ export function renderNamesView(data, state) {
                     <div class="name-meaning">${escapeHtml(n.translation)}</div>
                   </article>
                 `;
-              })
-              .join("")
-      }
+        })
+        .join("")
+    }
     </section>
   `;
 }
@@ -808,11 +789,11 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
       </div>
       <div class="chip-row">
         ${themeOptions
-          .map(
-            (th) =>
-              `<button type="button" class="chip ${activeTheme === th.id ? "is-active" : ""}" data-action="set-theme" data-theme="${escapeHtml(th.id)}">${escapeHtml(th.label)}</button>`
-          )
-          .join("")}
+      .map(
+        (th) =>
+          `<button type="button" class="chip ${activeTheme === th.id ? "is-active" : ""}" data-action="set-theme" data-theme="${escapeHtml(th.id)}">${escapeHtml(th.label)}</button>`
+      )
+      .join("")}
       </div>
     </section>
 
@@ -823,8 +804,8 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
       </div>
       <div class="bead-grid">
         ${beadStyles
-          .map(
-            (b) => `
+      .map(
+        (b) => `
               <button type="button" class="bead-option ${state.activeBeadId === b.id ? "is-active" : ""}" data-action="select-bead" data-bead-id="${escapeHtml(b.id)}">
                 ${renderBeadSwatchSVG(b)}
                 <div>
@@ -833,8 +814,8 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
                 </div>
               </button>
             `
-          )
-          .join("")}
+      )
+      .join("")}
       </div>
     </section>
 
@@ -846,11 +827,11 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
 
       <div class="chip-row">
         ${(Array.isArray(soundPresets) ? soundPresets : [])
-          .map(
-            (sp) =>
-              `<button type="button" class="chip ${state.settings.soundPreset === sp.id ? "is-active" : ""}" data-action="set-sound-preset" data-preset="${escapeHtml(sp.id)}">${escapeHtml(sp.label)}</button>`
-          )
-          .join("")}
+      .map(
+        (sp) =>
+          `<button type="button" class="chip ${state.settings.soundPreset === sp.id ? "is-active" : ""}" data-action="set-sound-preset" data-preset="${escapeHtml(sp.id)}">${escapeHtml(sp.label)}</button>`
+      )
+      .join("")}
       </div>
 
       <div class="section-row" style="padding-top:6px;border-top:1px solid var(--border);">
@@ -860,11 +841,11 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
 
       <div class="chip-row">
         ${(Array.isArray(hapticPatterns) ? hapticPatterns : [])
-          .map(
-            (hp) =>
-              `<button type="button" class="chip ${state.settings.hapticPreset === hp.id ? "is-active" : ""}" data-action="set-haptic-preset" data-preset="${escapeHtml(hp.id)}" title="${escapeHtml(hp.description)}">${escapeHtml(hp.label)}</button>`
-          )
-          .join("")}
+      .map(
+        (hp) =>
+          `<button type="button" class="chip ${state.settings.hapticPreset === hp.id ? "is-active" : ""}" data-action="set-haptic-preset" data-preset="${escapeHtml(hp.id)}" title="${escapeHtml(hp.description)}">${escapeHtml(hp.label)}</button>`
+      )
+      .join("")}
       </div>
     </section>
 
@@ -873,36 +854,36 @@ export function renderSettingsView(data, state, effectiveReduceMotion) {
       <div class="section-label">Arabic Script Size</div>
       <div class="chip-row">
         ${typography.arabicFontSizeScale
-          .map(
-            (s) =>
-              `<button type="button" class="chip ${state.settings.arabicFontSize === s.id ? "is-active" : ""}" data-action="set-arabic-size" data-size="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
-          )
-          .join("")}
+      .map(
+        (s) =>
+          `<button type="button" class="chip ${state.settings.arabicFontSize === s.id ? "is-active" : ""}" data-action="set-arabic-size" data-size="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
+      )
+      .join("")}
       </div>
 
       <div class="section-label">English &amp; App Content Size</div>
       <div class="chip-row">
         ${(typography.contentFontSizeScale || [
-          { id: "small", label: "Small" },
-          { id: "medium", label: "Medium" },
-          { id: "large", label: "Large" },
-          { id: "extra-large", label: "Extra Large" }
-        ])
-          .map(
-            (s) =>
-              `<button type="button" class="chip ${(state.settings.contentFontSize || "medium") === s.id ? "is-active" : ""}" data-action="set-content-size" data-size="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
-          )
-          .join("")}
+      { id: "small", label: "Small" },
+      { id: "medium", label: "Medium" },
+      { id: "large", label: "Large" },
+      { id: "extra-large", label: "Extra Large" }
+    ])
+      .map(
+        (s) =>
+          `<button type="button" class="chip ${(state.settings.contentFontSize || "medium") === s.id ? "is-active" : ""}" data-action="set-content-size" data-size="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
+      )
+      .join("")}
       </div>
 
       <div class="section-label">Line Spacing</div>
       <div class="chip-row">
         ${typography.lineHeightPresets
-          .map(
-            (lh) =>
-              `<button type="button" class="chip ${state.settings.lineHeight === lh.id ? "is-active" : ""}" data-action="set-line-height" data-lh="${escapeHtml(lh.id)}">${escapeHtml(lh.label)}</button>`
-          )
-          .join("")}
+      .map(
+        (lh) =>
+          `<button type="button" class="chip ${state.settings.lineHeight === lh.id ? "is-active" : ""}" data-action="set-line-height" data-lh="${escapeHtml(lh.id)}">${escapeHtml(lh.label)}</button>`
+      )
+      .join("")}
       </div>
 
       <div class="section-row">
@@ -1041,14 +1022,13 @@ export function renderProfileView(data, state) {
         <h3 style="margin:0;font-size:0.96rem;">Saved Names (${favoriteNames.length})</h3>
         <button type="button" class="btn" style="min-height:36px;padding:5px 12px;font-size:0.76rem;" data-action="switch-tab" data-tab="99-names">Browse Names</button>
       </div>
-      ${
-        favoriteNames.length === 0
-          ? `<p class="source-caption" style="margin:0;">No Names saved yet. Open any Name in Asma al-Husna and tap Save Name &#9734;.</p>`
-          : `<div class="profile-list">
+      ${favoriteNames.length === 0
+      ? `<p class="source-caption" style="margin:0;">No Names saved yet. Open any Name in Asma al-Husna and tap Save Name &#9734;.</p>`
+      : `<div class="profile-list">
                ${favoriteNames
-                 .map((n) => {
-                   const note = (state.nameNotes?.[n.id] || "").trim();
-                   return `
+        .map((n) => {
+          const note = (state.nameNotes?.[n.id] || "").trim();
+          return `
                      <div class="profile-item-card">
                        <div class="section-row">
                          <div>
@@ -1064,10 +1044,10 @@ export function renderProfileView(data, state) {
                        </div>
                      </div>
                    `;
-                 })
-                 .join("")}
+        })
+        .join("")}
              </div>`
-      }
+    }
     </section>
 
     <section class="card" aria-label="Saved notes and reflection checkpoints">
@@ -1075,13 +1055,12 @@ export function renderProfileView(data, state) {
         <h3 style="margin:0;font-size:0.96rem;">Saved Notes (${totalNotes})</h3>
         <span class="section-label">Reflection &amp; Names</span>
       </div>
-      ${
-        totalNotes === 0
-          ? `<p class="source-caption" style="margin:0;">No personal notes saved yet. Write a Reflection checkpoint note or save a contemplation note on any Name.</p>`
-          : `<div class="profile-list">
+      ${totalNotes === 0
+      ? `<p class="source-caption" style="margin:0;">No personal notes saved yet. Write a Reflection checkpoint note or save a contemplation note on any Name.</p>`
+      : `<div class="profile-list">
                ${reflectionNotesEntries
-                 .map(
-                   (entry) => `
+        .map(
+          (entry) => `
                      <div class="profile-item-card">
                        <div class="section-row">
                          <strong style="font-size:0.86rem;color:var(--primary);">${escapeHtml(entry.title)}${entry.stepNum ? ` &middot; Step ${entry.stepNum}` : ""}</strong>
@@ -1094,11 +1073,11 @@ export function renderProfileView(data, state) {
                        </div>
                      </div>
                    `
-                 )
-                 .join("")}
+        )
+        .join("")}
                ${nameNotesEntries
-                 .map(
-                   (entry) => `
+        .map(
+          (entry) => `
                      <div class="profile-item-card">
                        <div class="section-row">
                          <strong style="font-size:0.86rem;color:var(--primary);">${escapeHtml(entry.title)}</strong>
@@ -1111,10 +1090,10 @@ export function renderProfileView(data, state) {
                        </div>
                      </div>
                    `
-                 )
-                 .join("")}
+        )
+        .join("")}
              </div>`
-      }
+    }
     </section>
 
     <section class="card" aria-label="Saved dhikr and reflection progress">
@@ -1122,14 +1101,13 @@ export function renderProfileView(data, state) {
         <h3 style="margin:0;font-size:0.96rem;">Dhikr &amp; Visual Progress</h3>
         <span class="section-label">${dhikrProgress.length + reflectionProgress.length + gameProgress.length} active</span>
       </div>
-      ${
-        dhikrProgress.length + reflectionProgress.length + gameProgress.length === 0
-          ? `<p class="source-caption" style="margin:0;">Start counting in Dhikr, Game Mode, or Reflection to see your saved progress here.</p>`
-          : `<div class="profile-list">
+      ${dhikrProgress.length + reflectionProgress.length + gameProgress.length === 0
+      ? `<p class="source-caption" style="margin:0;">Start counting in Dhikr, Game Mode, or Reflection to see your saved progress here.</p>`
+      : `<div class="profile-list">
                ${dhikrProgress
-                 .map(({ item, count, target }) => {
-                   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
-                   return `
+        .map(({ item, count, target }) => {
+          const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+          return `
                      <div class="profile-item-card">
                        <div class="section-row">
                          <strong style="font-size:0.86rem;">${escapeHtml(item.transliteration)}</strong>
@@ -1141,12 +1119,12 @@ export function renderProfileView(data, state) {
                        </div>
                      </div>
                    `;
-                 })
-                 .join("")}
+        })
+        .join("")}
                ${reflectionProgress
-                 .map(({ item, count, target }) => {
-                   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
-                   return `
+        .map(({ item, count, target }) => {
+          const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+          return `
                      <div class="profile-item-card">
                        <div class="section-row">
                          <strong style="font-size:0.86rem;">${escapeHtml(item.transliteration)}</strong>
@@ -1158,12 +1136,12 @@ export function renderProfileView(data, state) {
                        </div>
                      </div>
                    `;
-                 })
-                 .join("")}
+        })
+        .join("")}
                ${gameProgress
-                 .map(({ mode, count, target }) => {
-                   const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
-                   return `
+        .map(({ mode, count, target }) => {
+          const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+          return `
                      <div class="profile-item-card">
                        <div class="section-row">
                          <strong style="font-size:0.86rem;">${escapeHtml(mode.name)}</strong>
@@ -1175,10 +1153,10 @@ export function renderProfileView(data, state) {
                        </div>
                      </div>
                    `;
-                 })
-                 .join("")}
+        })
+        .join("")}
              </div>`
-      }
+    }
     </section>
   `;
 }
