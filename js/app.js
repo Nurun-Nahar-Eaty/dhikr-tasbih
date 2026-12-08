@@ -106,16 +106,40 @@ function announceSR(text) {
   });
 }
 
-function openModal(title, html) {
+function openModal(title, html, focusId = null) {
   els.modalTitle.textContent = title;
   els.modalBody.innerHTML = html;
   els.modalOverlay.classList.remove("hidden");
-  els.modalCloseBtn.focus();
+  const focusTarget = focusId ? document.getElementById(focusId) : null;
+  (focusTarget || els.modalCloseBtn).focus();
 }
 
 function closeModal() {
+  app.activeModalNameId = null;
   els.modalOverlay.classList.add("hidden");
   els.modalBody.innerHTML = "";
+}
+
+function openNameDetailById(id, focusId = null) {
+  const names = app.data?.namesData?.names || [];
+  const idx = names.findIndex((n) => n.id === id);
+  if (idx < 0) return;
+  const item = names[idx];
+  const prevItem = names[(idx - 1 + names.length) % names.length];
+  const nextItem = names[(idx + 1) % names.length];
+  const fav = app.state.favoriteNameIds.includes(item.id);
+  const savedNote = app.state.nameNotes?.[item.id] || "";
+  app.activeModalNameId = item.id;
+  openModal(
+    `${item.transliteration} — ${item.translation}`,
+    renderNameDetailModal(item, fav, savedNote, {
+      prevId: prevItem.id,
+      nextId: nextItem.id,
+      total: names.length
+    }),
+    focusId
+  );
+  els.modalBody.scrollTop = 0;
 }
 
 function persistAndRender(skipRouteScroll = true) {
@@ -276,11 +300,6 @@ function renderCurrentTab(preserveFocus = false) {
       : null;
 
   els.viewContainer.innerHTML = html;
-
-  const appShellEl = document.querySelector(".app-shell");
-  if (appShellEl) {
-    appShellEl.classList.toggle("is-reflection-view", app.state.activeTab === "reflection");
-  }
 
   if (app.state.activeTab === "reflection") {
     requestAnimationFrame(updateReflectionDhikrOverflow);
@@ -821,13 +840,12 @@ async function handleAction(el) {
     }
 
     case "open-name-detail": {
-      const id = Number(el.dataset.nameId);
-      const item = app.data.namesData.names.find((n) => n.id === id);
-      if (item) {
-        const fav = app.state.favoriteNameIds.includes(id);
-        const savedNote = app.state.nameNotes?.[id] || "";
-        openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, fav, savedNote));
-      }
+      openNameDetailById(Number(el.dataset.nameId));
+      break;
+    }
+
+    case "nav-name-detail": {
+      openNameDetailById(Number(el.dataset.nameId), el.id || null);
       break;
     }
 
@@ -851,9 +869,7 @@ async function handleAction(el) {
         ? app.state.favoriteNameIds.filter((x) => x !== id)
         : [...app.state.favoriteNameIds, id];
       saveLocalState(app.state);
-      const item = app.data.namesData.names.find((n) => n.id === id);
-      const savedNote = app.state.nameNotes?.[id] || "";
-      if (item) openModal(`${item.transliteration} — ${item.translation}`, renderNameDetailModal(item, !exists, savedNote));
+      openNameDetailById(id);
       renderCurrentTab(false);
       break;
     }
@@ -1190,6 +1206,46 @@ async function init() {
     };
     applyPreferencesToDOM();
     window.addEventListener("resize", updateReflectionDhikrOverflow, { passive: true });
+
+    document.addEventListener("keydown", (evt) => {
+      if (!app.activeModalNameId || els.modalOverlay.classList.contains("hidden")) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (evt.key === "ArrowLeft") {
+        evt.preventDefault();
+        document.getElementById("namePrevBtn")?.click();
+      } else if (evt.key === "ArrowRight") {
+        evt.preventDefault();
+        document.getElementById("nameNextBtn")?.click();
+      }
+    });
+
+    let modalTouchStartX = null;
+    let modalTouchStartY = null;
+    els.modalBody.addEventListener(
+      "touchstart",
+      (evt) => {
+        if (!app.activeModalNameId || evt.touches.length !== 1) return;
+        modalTouchStartX = evt.touches[0].clientX;
+        modalTouchStartY = evt.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    els.modalBody.addEventListener(
+      "touchend",
+      (evt) => {
+        if (!app.activeModalNameId || modalTouchStartX === null || evt.changedTouches.length !== 1) return;
+        const dx = evt.changedTouches[0].clientX - modalTouchStartX;
+        const dy = evt.changedTouches[0].clientY - modalTouchStartY;
+        modalTouchStartX = null;
+        modalTouchStartY = null;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx > 0) document.getElementById("namePrevBtn")?.click();
+          else document.getElementById("nameNextBtn")?.click();
+        }
+      },
+      { passive: true }
+    );
     if (app.state.activeTab === "reflection") {
       startReflectionSession(app.state.activeReflectionDhikrId || "tasbih-alhamdulillah");
     }
