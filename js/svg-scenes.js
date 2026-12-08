@@ -299,85 +299,162 @@ export function renderGameSceneSVG(mode, count, target) {
   }
 }
 
-/* Refined, crisp layered geometric / nature-inspired non-figural SVGs for Asma al-Husna */
+/* Refined, serene nature- & cosmos-inspired non-anthropomorphic SVGs for Asma al-Husna */
 export function renderNameMotifSVG(nameItem, size = 64, idSuffix = "") {
   const motifId = nameItem?.visual?.motifId || "radiant-light";
+  const archetype = nameItem?.visual?.sceneArchetype || motifId;
   const accent = nameItem?.visual?.accentColor || "#66C2A3";
-  const uid = `nm-${nameItem?.id || "0"}-${motifId}${idSuffix}`;
+  const variant = nameItem?.visual?.variant || {};
+  const secondary = variant.secondaryColor || "#F0C66E";
+  const rayCount = variant.rays || 8;
+  const ringCount = variant.rings || 2;
+  const rot = variant.rotation ?? ((nameItem?.id || 1) * 15) % 360;
+  const uid = `nm-${nameItem?.id || "0"}-${archetype}${idSuffix}`;
 
   const geoFrame = `
-    <rect x="6" y="6" width="88" height="88" rx="18" fill="url(#bg-${uid})" stroke="${accent}" stroke-opacity="0.28" stroke-width="1.2" />
-    <g opacity="0.16" stroke="${accent}" fill="none" stroke-width="0.9">
-      <rect x="20" y="20" width="60" height="60" rx="4" />
-      <rect x="20" y="20" width="60" height="60" rx="4" transform="rotate(45 50 50)" />
+    <rect x="5" y="5" width="90" height="90" rx="22" fill="url(#bg-${uid})" stroke="${accent}" stroke-opacity="0.32" stroke-width="1.2" />
+    <g opacity="0.16" stroke="${secondary}" fill="none" stroke-width="0.8" transform="rotate(${rot} 50 50)">
+      <rect x="22" y="22" width="56" height="56" rx="8" />
+      <rect x="22" y="22" width="56" height="56" rx="8" transform="rotate(45 50 50)" />
     </g>
   `;
 
   let inner = "";
-  switch (motifId) {
+  switch (archetype) {
+    case "mercy-rain":
+    case "gentle-rain":
+      inner = `
+        <path d="M 24 28 Q 50 18 76 28" fill="none" stroke="${secondary}" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M 30 24 L 26 39 M 44 20 L 40 36 M 58 22 L 54 38 M 71 26 L 67 41" stroke="${accent}" stroke-width="2" stroke-linecap="round" opacity="0.86" />
+        <circle cx="35" cy="46" r="2" fill="${secondary}" opacity="0.9" />
+        <circle cx="51" cy="43" r="2.3" fill="${accent}" opacity="0.92" />
+        <circle cx="65" cy="48" r="1.8" fill="${secondary}" opacity="0.82" />
+        <ellipse cx="50" cy="67" rx="28" ry="8" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-opacity="0.72" stroke-width="1.5" />
+        <ellipse cx="50" cy="67" rx="17" ry="4.8" fill="none" stroke="${secondary}" stroke-opacity="0.8" stroke-width="1.4" />
+        <ellipse cx="50" cy="67" rx="7" ry="2.2" fill="none" stroke="${accent}" stroke-width="1.6" />
+      `;
+      break;
+    case "sanctuary-dome":
+    case "calm-waters":
+      inner = `
+        <path d="M 22 64 V 48 A 28 28 0 0 1 78 48 V 64" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="2" stroke-linejoin="round" />
+        <path d="M 32 64 V 50 A 18 18 0 0 1 68 50 V 64" fill="none" stroke="${secondary}" stroke-opacity="0.75" stroke-width="1.4" />
+        <circle cx="50" cy="36" r="5.5" fill="${secondary}" fill-opacity="0.85" />
+        <path d="M 16 70 Q 33 65 50 70 T 84 70" fill="none" stroke="${accent}" stroke-width="1.9" stroke-linecap="round" />
+        <path d="M 24 77 Q 50 73 76 77" fill="none" stroke="${secondary}" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+      `;
+      break;
+    case "sovereign-arch":
+      inner = `
+        <path d="M 20 76 V 44 Q 20 20 50 18 Q 80 20 80 44 V 76" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M 30 76 V 47 Q 30 28 50 26 Q 70 28 70 47 V 76" fill="none" stroke="${secondary}" stroke-opacity="0.75" stroke-width="1.5" />
+        <circle cx="50" cy="46" r="10" fill="url(#orb-${uid})" />
+        <polygon points="50,36 53,43 60,46 53,49 50,56 47,49 40,46 47,43" fill="${secondary}" opacity="0.92" />
+        <line x1="16" y1="76" x2="84" y2="76" stroke="${accent}" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+      `;
+      break;
+    case "pure-prism":
+      inner = `
+        <circle cx="50" cy="50" r="26" fill="url(#orb-${uid})" />
+        <polygon points="50,18 76,50 50,82 24,50" fill="${accent}" fill-opacity="0.18" stroke="${accent}" stroke-width="1.9" stroke-linejoin="round" />
+        <polygon points="50,28 66,50 50,72 34,50" fill="${secondary}" fill-opacity="0.18" stroke="${secondary}" stroke-width="1.4" stroke-linejoin="round" />
+        <circle cx="50" cy="50" r="5" fill="#FFF7DF" opacity="0.95" />
+      `;
+      break;
+    case "creative-spiral":
+      inner = `
+        <circle cx="50" cy="50" r="24" fill="url(#orb-${uid})" />
+        <path d="M 50 50 m 0 -4 a 4 4 0 1 1 -4 4 a 8 8 0 1 1 8 8 a 13 13 0 1 1 -13 -13 a 18 18 0 1 1 18 18" fill="none" stroke="${accent}" stroke-width="1.9" stroke-linecap="round" />
+        <circle cx="50" cy="50" r="3.5" fill="${secondary}" />
+        <circle cx="71" cy="30" r="2.2" fill="${secondary}" opacity="0.85" />
+        <circle cx="29" cy="70" r="2" fill="${accent}" opacity="0.85" />
+      `;
+      break;
+    case "abundant-river":
+      inner = `
+        <circle cx="68" cy="27" r="7" fill="${secondary}" fill-opacity="0.35" stroke="${secondary}" stroke-opacity="0.7" stroke-width="1.2" />
+        <path d="M 14 48 C 32 36, 46 60, 64 46 C 74 39, 80 42, 86 46" fill="none" stroke="${accent}" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 14 60 C 32 48, 46 72, 64 58 C 74 51, 80 54, 86 58" fill="none" stroke="${secondary}" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round" />
+        <path d="M 20 71 C 36 63, 52 77, 80 69" fill="none" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" />
+      `;
+      break;
+    case "opening-gate":
+    case "open-horizon":
+      inner = `
+        <circle cx="50" cy="42" r="20" fill="url(#orb-${uid})" />
+        <path d="M 26 74 V 46 A 24 24 0 0 1 74 46 V 74" fill="none" stroke="${accent}" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M 38 74 V 50 A 12 12 0 0 1 62 50 V 74" fill="${secondary}" fill-opacity="0.16" stroke="${secondary}" stroke-width="1.6" />
+        <path d="M 16 74 H 84" stroke="${accent}" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+        <circle cx="50" cy="40" r="4" fill="#FFF7DF" opacity="0.92" />
+      `;
+      break;
+    case "balanced-scale":
     case "balanced-scales":
       inner = `
-        <circle cx="50" cy="50" r="24" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3" />
+        <circle cx="50" cy="50" r="24" fill="none" stroke="${secondary}" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="3 3" />
         <line x1="50" y1="20" x2="50" y2="76" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" />
         <path d="M 24 38 Q 50 32 76 38" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" />
-        <circle cx="50" cy="34" r="3.6" fill="${accent}" />
+        <circle cx="50" cy="34" r="3.6" fill="${secondary}" />
         <path d="M 24 38 L 16 58 A 10 10 0 0 0 32 58 Z" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="1.6" stroke-linejoin="round" />
-        <path d="M 76 38 L 68 58 A 10 10 0 0 0 84 58 Z" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M 76 38 L 68 58 A 10 10 0 0 0 84 58 Z" fill="${secondary}" fill-opacity="0.22" stroke="${secondary}" stroke-width="1.6" stroke-linejoin="round" />
         <line x1="38" y1="76" x2="62" y2="76" stroke="${accent}" stroke-width="2.4" stroke-linecap="round" />
       `;
       break;
-    case "gentle-rain":
+    case "watchful-constellation": {
+      const pts = Array.from({ length: 6 }, (_, i) => {
+        const ang = ((i * 60 + rot) * Math.PI) / 180;
+        const r = i % 2 === 0 ? 25 : 15;
+        return { x: (50 + Math.cos(ang) * r).toFixed(1), y: (50 + Math.sin(ang) * r).toFixed(1) };
+      });
+      const poly = pts.map((p) => `${p.x},${p.y}`).join(" ");
+      const stars = pts.map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="${i % 2 === 0 ? "2.6" : "2"}" fill="${i % 2 === 0 ? secondary : accent}" />`).join("");
       inner = `
-        <path d="M 30 22 L 26 36 M 44 19 L 40 33 M 58 21 L 54 35 M 71 25 L 67 38" stroke="${accent}" stroke-width="2" stroke-linecap="round" opacity="0.82" />
-        <circle cx="34" cy="44" r="2" fill="${accent}" opacity="0.9" />
-        <circle cx="50" cy="40" r="2.2" fill="${accent}" opacity="0.9" />
-        <circle cx="65" cy="46" r="1.8" fill="${accent}" opacity="0.8" />
-        <ellipse cx="50" cy="64" rx="28" ry="8" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.6" />
-        <ellipse cx="50" cy="64" rx="18" ry="5" fill="none" stroke="${accent}" stroke-opacity="0.85" stroke-width="1.5" />
-        <ellipse cx="50" cy="64" rx="8" ry="2.5" fill="none" stroke="${accent}" stroke-width="1.6" />
+        <circle cx="50" cy="50" r="24" fill="url(#orb-${uid})" />
+        <polygon points="${poly}" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.3" />
+        ${stars}
+        <circle cx="50" cy="50" r="4" fill="#FFF7DF" opacity="0.92" />
       `;
       break;
-    case "open-horizon":
-      inner = `
-        <circle cx="50" cy="44" r="19" fill="url(#orb-${uid})" />
-        <circle cx="50" cy="44" r="12" fill="${accent}" fill-opacity="0.35" stroke="${accent}" stroke-width="1.8" />
-        <path d="M 14 55 Q 50 47 86 55" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M 20 65 Q 50 60 80 65" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.7" stroke-linecap="round" />
-        <path d="M 30 74 Q 50 71 70 74" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round" />
-      `;
-      break;
+    }
+    case "steadfast-peak":
     case "steadfast-mountain":
       inner = `
-        <circle cx="70" cy="28" r="7" fill="${accent}" fill-opacity="0.28" />
+        <circle cx="70" cy="27" r="7" fill="${secondary}" fill-opacity="0.32" />
         <polygon points="14,74 42,27 70,74" fill="${accent}" fill-opacity="0.2" stroke="${accent}" stroke-width="2" stroke-linejoin="round" />
-        <polygon points="42,27 56,51 42,74" fill="${accent}" fill-opacity="0.22" />
+        <polygon points="42,27 56,51 42,74" fill="${secondary}" fill-opacity="0.18" />
         <polygon points="40,74 62,36 86,74" fill="${accent}" fill-opacity="0.34" stroke="${accent}" stroke-width="2" stroke-linejoin="round" />
         <line x1="12" y1="74" x2="88" y2="74" stroke="${accent}" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" />
       `;
       break;
-    case "calm-waters":
+    case "sprouting-seed":
       inner = `
-        <circle cx="50" cy="30" r="8" fill="${accent}" fill-opacity="0.32" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.4" />
-        <path d="M 14 48 Q 32 41 50 48 T 86 48" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M 16 59 Q 33 53 50 59 T 84 59" fill="none" stroke="${accent}" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round" />
-        <path d="M 24 70 Q 50 65 76 70" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="50" cy="54" r="22" fill="url(#orb-${uid})" />
+        <path d="M 50 74 V 38" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M 50 56 C 34 56, 28 44, 34 34 C 44 36, 50 44, 50 56 Z" fill="${accent}" fill-opacity="0.28" stroke="${accent}" stroke-width="1.7" />
+        <path d="M 50 48 C 66 48, 72 36, 66 26 C 56 28, 50 36, 50 48 Z" fill="${secondary}" fill-opacity="0.28" stroke="${secondary}" stroke-width="1.7" />
+        <circle cx="50" cy="30" r="3.2" fill="#FFF7DF" opacity="0.9" />
       `;
       break;
+    case "everlasting-orbit":
     case "radiant-light":
     default: {
-      const rays = Array.from({ length: 8 }, (_, idx) => {
-        const ang = (idx * 45 * Math.PI) / 180;
-        const x1 = 50 + Math.cos(ang) * 16;
-        const y1 = 50 + Math.sin(ang) * 16;
+      const rays = Array.from({ length: rayCount }, (_, idx) => {
+        const ang = (((idx * 360) / rayCount + rot) * Math.PI) / 180;
+        const x1 = 50 + Math.cos(ang) * 15;
+        const y1 = 50 + Math.sin(ang) * 15;
         const x2 = 50 + Math.cos(ang) * 32;
         const y2 = 50 + Math.sin(ang) * 32;
-        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${accent}" stroke-width="${idx % 2 === 0 ? "2.1" : "1.4"}" stroke-linecap="round" opacity="${idx % 2 === 0 ? "0.95" : "0.65"}" />`;
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${idx % 2 === 0 ? accent : secondary}" stroke-width="${idx % 2 === 0 ? "2" : "1.3"}" stroke-linecap="round" opacity="${idx % 2 === 0 ? "0.92" : "0.65"}" />`;
+      }).join("");
+      const rings = Array.from({ length: ringCount }, (_, rIdx) => {
+        const rad = 11 + rIdx * 7;
+        return `<circle cx="50" cy="50" r="${rad}" fill="none" stroke="${rIdx % 2 === 0 ? accent : secondary}" stroke-opacity="0.45" stroke-width="1.3" />`;
       }).join("");
       inner = `
         <circle cx="50" cy="50" r="24" fill="url(#orb-${uid})" />
+        ${rings}
         ${rays}
-        <circle cx="50" cy="50" r="10.5" fill="${accent}" fill-opacity="0.36" stroke="${accent}" stroke-width="2" />
-        <circle cx="50" cy="50" r="4" fill="#FFF7DF" opacity="0.9" />
+        <circle cx="50" cy="50" r="4.5" fill="#FFF7DF" opacity="0.95" />
       `;
       break;
     }
@@ -387,11 +464,11 @@ export function renderNameMotifSVG(nameItem, size = 64, idSuffix = "") {
     <svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
       <defs>
         <radialGradient id="bg-${uid}" cx="50%" cy="35%" r="70%">
-          <stop offset="0%" stop-color="${accent}" stop-opacity="0.22" />
+          <stop offset="0%" stop-color="${accent}" stop-opacity="0.24" />
           <stop offset="100%" stop-color="${accent}" stop-opacity="0.04" />
         </radialGradient>
         <radialGradient id="orb-${uid}" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="${accent}" stop-opacity="0.42" />
+          <stop offset="0%" stop-color="${secondary}" stop-opacity="0.4" />
           <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
         </radialGradient>
       </defs>

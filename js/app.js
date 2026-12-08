@@ -15,6 +15,7 @@ import {
   getOrderedDhikr,
   renderDhikrView,
   renderGameModeView,
+  renderHomeView,
   renderNameDetailModal,
   renderNamesView,
   renderProfileView,
@@ -123,8 +124,19 @@ function persistAndRender(skipRouteScroll = true) {
   renderCurrentTab(skipRouteScroll);
 }
 
+function isGameModeEnabled() {
+  return app.data?.appConfig?.features?.enableGameMode === true;
+}
+
 function updateNavUI() {
+  const gameEnabled = isGameModeEnabled();
   els.navItems.forEach((btn) => {
+    if (btn.dataset.tab === "game-mode") {
+      btn.classList.toggle("hidden", !gameEnabled);
+      btn.setAttribute("aria-hidden", String(!gameEnabled));
+      if (!gameEnabled) btn.setAttribute("tabindex", "-1");
+      else btn.removeAttribute("tabindex");
+    }
     const active = btn.dataset.tab === app.state.activeTab;
     btn.classList.toggle("is-active", active);
     if (active) btn.setAttribute("aria-current", "page");
@@ -134,10 +146,16 @@ function updateNavUI() {
 
 function renderCurrentTab(preserveFocus = false) {
   if (!app.data) return;
+  if (app.state.activeTab === "game-mode" && !isGameModeEnabled()) {
+    app.state.activeTab = "home";
+  }
   updateNavUI();
 
   let html = "";
   switch (app.state.activeTab) {
+    case "home":
+      html = renderHomeView(app.data, app.state);
+      break;
     case "game-mode":
       html = renderGameModeView(app.data, app.state);
       break;
@@ -258,9 +276,28 @@ async function handleAction(el) {
 
   switch (action) {
     case "switch-tab": {
-      app.state.activeTab = el.dataset.tab || "dhikr";
+      const targetTab = el.dataset.tab || "home";
+      app.state.activeTab = targetTab === "game-mode" && !isGameModeEnabled() ? "home" : targetTab;
       persistAndRender(false);
       window.scrollTo({ top: 0, behavior: "instant" });
+      break;
+    }
+
+    case "resume-tasbih": {
+      app.state.activeTab = "dhikr";
+      persistAndRender(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.getElementById("dhikrTapPad")?.focus({ preventScroll: true });
+      break;
+    }
+
+    case "open-dhikr-library": {
+      app.state.activeTab = "dhikr";
+      persistAndRender(false);
+      document.getElementById("dhikrLibrarySection")?.scrollIntoView({
+        behavior: isEffectiveReduceMotion() ? "instant" : "smooth",
+        block: "start"
+      });
       break;
     }
 
@@ -422,6 +459,7 @@ async function handleAction(el) {
     }
 
     case "launch-game-with-dhikr": {
+      if (!isGameModeEnabled()) break;
       app.state.activeGameModeId = el.dataset.theme || "garden";
       app.state.activeTab = "game-mode";
       persistAndRender(false);
@@ -513,8 +551,76 @@ async function handleAction(el) {
       app.state.reflectionCountsByDhikr[dhikrId] = next;
       app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
       const track = app.data.reflectionData?.tracks?.find((t) => t.dhikrId === dhikrId);
-      const target = track?.recommendedTarget || 33;
-      handleCountFeedback(next, target);
+      const rawTarget = app.state.reflectionTargetsByDhikr?.[dhikrId];
+      const target = rawTarget === 0 ? 0 : (rawTarget ?? track?.recommendedTarget ?? 33);
+      const stepsLen = track?.steps?.length || 0;
+      if (stepsLen > 1 && next % 11 === 0) {
+        app.state.reflectionStepByDhikr = app.state.reflectionStepByDhikr || {};
+        app.state.reflectionStepByDhikr[dhikrId] = Math.min(stepsLen - 1, Math.floor(next / 11));
+      }
+      handleCountFeedback(next, target || 33);
+      persistAndRender(true);
+      break;
+    }
+
+    case "set-reflection-target": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
+      const targetVal = Number(el.dataset.target);
+      if (dhikrId && Number.isFinite(targetVal) && targetVal >= 0) {
+        app.state.reflectionTargetsByDhikr = app.state.reflectionTargetsByDhikr || {};
+        app.state.reflectionTargetsByDhikr[dhikrId] = targetVal;
+        persistAndRender(false);
+      }
+      break;
+    }
+
+    case "open-custom-reflection-target": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
+      const currentTarget = app.state.reflectionTargetsByDhikr?.[dhikrId] || 33;
+      openModal(
+        "Set Reflection Target",
+        `<form id="customReflectionTargetForm" style="display:flex;flex-direction:column;gap:12px;">
+           <label style="font-size:0.86rem;font-weight:600;">Target count (1 to 10000):
+             <input id="customReflectionTargetInput" type="number" min="1" max="10000" value="${currentTarget}" required style="margin-top:6px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-subtle);" />
+           </label>
+           <div style="display:flex;justify-content:flex-end;gap:8px;">
+             <button type="button" class="btn" data-action="close-modal">Cancel</button>
+             <button type="submit" class="btn btn-primary">Apply Target</button>
+           </div>
+         </form>`
+      );
+      document.getElementById("customReflectionTargetForm")?.addEventListener("submit", (evt) => {
+        evt.preventDefault();
+        const val = Number(document.getElementById("customReflectionTargetInput")?.value);
+        if (Number.isFinite(val) && val >= 1 && val <= 10000) {
+          app.state.reflectionTargetsByDhikr = app.state.reflectionTargetsByDhikr || {};
+          app.state.reflectionTargetsByDhikr[dhikrId] = Math.round(val);
+          closeModal();
+          persistAndRender(false);
+        }
+      });
+      break;
+    }
+
+    case "toggle-reflection-dock": {
+      app.state.reflectionDockSide = app.state.reflectionDockSide === "left" ? "right" : "left";
+      persistAndRender(true);
+      break;
+    }
+
+    case "prev-reflection-step":
+    case "next-reflection-step": {
+      const dhikrId = el.dataset.dhikrId || app.state.activeReflectionDhikrId;
+      const track = app.data.reflectionData?.tracks?.find((t) => t.dhikrId === dhikrId);
+      const stepsLen = track?.steps?.length || 1;
+      const count = app.state.reflectionCountsByDhikr?.[dhikrId] || 0;
+      const autoIdx = Math.min(stepsLen - 1, Math.floor(count / 11));
+      const currIdx = Number.isInteger(app.state.reflectionStepByDhikr?.[dhikrId])
+        ? app.state.reflectionStepByDhikr[dhikrId]
+        : autoIdx;
+      const delta = el.dataset.action === "next-reflection-step" ? 1 : -1;
+      app.state.reflectionStepByDhikr = app.state.reflectionStepByDhikr || {};
+      app.state.reflectionStepByDhikr[dhikrId] = Math.max(0, Math.min(stepsLen - 1, currIdx + delta));
       persistAndRender(true);
       break;
     }

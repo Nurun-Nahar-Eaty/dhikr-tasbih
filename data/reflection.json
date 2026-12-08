@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "1.1.0",
+    "version": "3.0.0",
     "coversAllDhikr": true,
-    "totalTracks": 20,
+    "totalTracks": 26,
     "defaultMood": "calm-twilight"
   },
   "tracks": [
@@ -82,7 +82,10 @@
           "blessingFocus": "Fresh beginning and quiet hope",
           "visualCue": "Clear ripples opening outward across calm water"
         }
-      ]
+      ],
+      "tafsirInsight": "Confessing Allah's Lordship, recalling His blessings first, admitting human shortcoming sincerely, and turning straight back to His mercy.",
+      "rootDepth": "Abu'u (أَبُوءُ): I openly acknowledge & return with · Bi-ni'matika (بِنِعْمَتِكَ): Your continuous favors upon me · 'Ahdika (عَهْدِكَ): Your covenant of faith and faithfulness",
+      "dailyApplication": "Begin by letting go of self-sufficiency: only He created, sustains, and forgives."
     },
     {
       "id": "reflect-audhu-bikalimatillah",
@@ -155,7 +158,10 @@
           "blessingFocus": "Family safety and peaceful sleep",
           "visualCue": "Overhead star canopy steadying in still light"
         }
-      ]
+      ],
+      "tafsirInsight": "Seeking refuge not in human luck or anxiety, but in Allah's flawless decree and unshakeable speech as evening arrives.",
+      "rootDepth": "Kalimatillah (كَلِمَاتِ اللَّهِ): Words & decrees of Allah · At-Tammat (التَّامَّاتِ): Complete, without flaw or deficit",
+      "dailyApplication": "Quietly release worries you cannot control as night settles in."
     },
     {
       "id": "reflect-bismillah-protection",
@@ -233,7 +239,10 @@
           "blessingFocus": "Steady heart throughout the day or night",
           "visualCue": "Radiant center settling into serene balance"
         }
-      ]
+      ],
+      "tafsirInsight": "Beginning morning and evening wrapped in the Name of the All-Hearing, All-Knowing — knowing nothing moves on earth or sky outside His leave.",
+      "rootDepth": "La yadurru (لَا يَضُرُّ): Cannot bring harm · As-Sami' (السَّمِيعُ): The All-Hearing who hears every whisper · Al-'Alim (الْعَلِيمُ): The All-Knowing who sees every unseen risk",
+      "dailyApplication": "Recall one task or worry awaiting you today and place Allah's Name ahead of it."
     },
     {
       "id": "reflect-hasbiyallah",
@@ -311,7 +320,10 @@
           "blessingFocus": "Inner composure and resilience",
           "visualCue": "Golden summit glow holding firm"
         }
-      ]
+      ],
+      "tafsirInsight": "Transferring heavy mental burdens onto the Lord of the Mighty Throne through steady reliance (tawakkul).",
+      "rootDepth": "Hasbiyallahu (حَسْبِيَ اللَّهُ): Allah alone suffices for me · Tawakkaltu (تَوَكَّلْتُ): I entrust my affair completely · Al-'Arsh (الْعَرْشِ): The Mighty Throne above all creation",
+      "dailyApplication": "Think of one uncertain situation in your life right now, without trying to solve all of it immediately."
     },
     {
       "id": "reflect-ayat-al-kursi",
@@ -389,7 +401,10 @@
           "blessingFocus": "Tranquil heart after salah",
           "visualCue": "Calm celestial core shining overhead"
         }
-      ]
+      ],
+      "tafsirInsight": "Contemplating Allah's timeless wakefulness and infinite knowledge over heavens and earth — neither slumber nor fatigue ever touches Him.",
+      "rootDepth": "Al-Hayyul-Qayyum (الْحَيُّ الْقَيُّومُ): The Ever-Living, Self-Subsisting Sustainer · Sinatun wa la nawm (سِنَةٌ وَلَا نَوْمٌ): Neither drowsiness nor sleep · La ya'uduhu (لَا يَئُودُهُ): Does not burden or tire Him",
+      "dailyApplication": "Reflect that while we grow tired after hours of effort, He holds galaxies and heartbeats effortlessly."
     },
     {
       "id": "reflect-tasbih-subhanallah",
@@ -457,7 +472,11 @@
           "blessingFocus": "Unhurried heart after salah",
           "visualCue": "Full balanced petals glowing cleanly"
         }
-      ]
+      ],
+      "tafsirInsight": "Ibn Kathir explains that tasbih declares Allah utterly free of any flaw, partner, or injustice in what He decrees.",
+      "rootDepth": "From s-b-h (س ب ح): to glide swiftly and elevate—lifting the heart above worldly clutter.",
+      "quranConnection": "Surah Al-Isra 17:44 — \"There is not a thing except that it exalts Allah by His praise.\"",
+      "dailyApplication": "Say SubhanAllah when surprised by creation’s beauty or when something feels unfair—trusting His perfection."
     },
     {
       "id": "reflect-tasbih-alhamdulillah",
@@ -525,7 +544,11 @@
           "blessingFocus": "Contentment and serenity",
           "visualCue": "Warm sunlit garden blooming full"
         }
-      ]
+      ],
+      "tafsirInsight": "Al-Sa'di writes that Al-Hamd encompasses both praising Allah for His perfection and loving Him for His endless favors.",
+      "rootDepth": "Al- (ا ل) denotes totality: all praise, in every state, belongs to Allah alone.",
+      "quranConnection": "Surah Al-Fatihah 1:2 — \"All praise belongs to Allah, Lord of all worlds.\"",
+      "dailyApplication": "Name three quiet blessings before sleep and say Alhamdulillah for each one."
     },
     {
       "id": "reflect-tasbih-allahu-akbar",
@@ -593,7 +616,11 @@
           "blessingFocus": "Courage and noble purpose",
           "visualCue": "Luminous night sky arching high"
         }
-      ]
+      ],
+      "tafsirInsight": "Takbir reminds the heart that whatever looms large—fear, status, grief—is small beside Allah’s greatness.",
+      "rootDepth": "Akbar (أ ك ب ر) is the superlative of k-b-r: greater than everything conceivable.",
+      "quranConnection": "Surah Al-Muddaththir 74:3 — \"And your Lord glorify (fa-kabbir).\"",
+      "dailyApplication": "Begin tasks by whispering Allahu Akbar so no worldly pressure rules your heart."
     },
     {
       "id": "reflect-tahlil-completion",
@@ -658,7 +685,10 @@
           "blessingFocus": "Hope in impossible-seeming seasons",
           "visualCue": "Radiant mandala seal glowing whole"
         }
-      ]
+      ],
+      "tafsirInsight": "Sealing 33 + 33 + 33 with Tawhid — uniting dominion, praise, and power solely in the One with no partner.",
+      "rootDepth": "Wahdahu (وَحْدَهُ): Alone, without partner or rival · Al-Mulk (الْمُلْكُ): Total sovereignty over all affairs",
+      "dailyApplication": "Pause briefly before reciting this once; unify your heart after 99 praises."
     },
     {
       "id": "reflect-bismika-amutu-wa-ahya",
@@ -723,7 +753,10 @@
           "blessingFocus": "Peaceful rest and hopeful dawn",
           "visualCue": "Gentle stars holding watch over darkness"
         }
-      ]
+      ],
+      "tafsirInsight": "Treating sleep as a nightly surrender of consciousness — placing both quiet rest and tomorrow's awakening in His Name.",
+      "rootDepth": "Amutu (أَمُوتُ): I sleep / lose waking awareness · Wa ahya (وَأَحْيَا): And I wake / return to life",
+      "dailyApplication": "Set down unfinished tasks on the pillow; tomorrow belongs to Allah before it belongs to you."
     },
     {
       "id": "reflect-baqarah-last-verses",
@@ -801,7 +834,10 @@
           "blessingFocus": "Nightly protection that suffices you",
           "visualCue": "Serene shoreline aglow beneath twilight"
         }
-      ]
+      ],
+      "tafsirInsight": "Closing the night with the Quran's promise of fairness ('no soul charged beyond its capacity') and a tender plea for pardon.",
+      "rootDepth": "Wus'aha (وُسْعَهَا): Its genuine human capacity · Ghufranaka (غُفْرَانَكَ): We seek Your sheltering forgiveness · Mawlana (مَوْلَانَا): Our loving Protector and Patron",
+      "dailyApplication": "Remember faith connects you to every prophet and believer before you."
     },
     {
       "id": "reflect-alhamdulillah-ahyana",
@@ -866,7 +902,10 @@
           "blessingFocus": "Focused and grateful morning",
           "visualCue": "Clear morning sky opening ahead"
         }
-      ]
+      ],
+      "tafsirInsight": "Greeting consciousness with thanks — honoring each morning wake-up as a fresh mini-resurrection and opportunity.",
+      "rootDepth": "Ahyana (أَحْيَانَا): Gave us life / woke us anew · An-Nushur (النُّشُورُ): Returning upright / final rising",
+      "dailyApplication": "Notice your first clear breath, open eyes, and quiet morning light."
     },
     {
       "id": "reflect-entering-home",
@@ -931,7 +970,10 @@
           "blessingFocus": "Safe comings and peaceful returns",
           "visualCue": "Warm archway framing an open calm path"
         }
-      ]
+      ],
+      "tafsirInsight": "Welcoming barakah over your doorway — entering and stepping out consciously in Allah's Name rather than on autopilot.",
+      "rootDepth": "Walajna (وَلَجْنَا): We enter inside · Kharajna (خَرَجْنَا): We go out into the world",
+      "dailyApplication": "Treat your threshold as a moment of calm intention before family or errands take over."
     },
     {
       "id": "reflect-travel-subhanallazi",
@@ -996,7 +1038,10 @@
           "blessingFocus": "Patience and protection on every trip",
           "visualCue": "Steady horizon leading safely toward shore"
         }
-      ]
+      ],
+      "tafsirInsight": "Remembering that every vehicle, road, and safe mile works only because Allah subdued creation for our benefit.",
+      "rootDepth": "Sakhkhara lana (سَخَّرَ لَنَا): Made compliant and manageable for us · Lamunqalibun (لَمُنقَلِبُونَ): Surely returning home to our Lord",
+      "dailyApplication": "Reflect on distance covered in minutes that once took days of hardship."
     },
     {
       "id": "reflect-la-ilaha-illallah-azeem-haleem",
@@ -1069,7 +1114,10 @@
           "blessingFocus": "Settled chest and patient trust",
           "visualCue": "Calm starlight crowning the peaks"
         }
-      ]
+      ],
+      "tafsirInsight": "Calling upon Allah's pairing of Might (Al-'Azim) and Forbearing Gentleness (Al-Halim) when sorrow or anxiety feels heavy.",
+      "rootDepth": "Al-'Azim (الْعَظِيمُ): Magnificent, greater than the crisis · Al-Halim (الْحَلِيمُ): Gentle, patient, never hasty or harsh",
+      "dailyApplication": "Repeat across early counts that the One holding skies and earth is also tender and forbearing."
     },
     {
       "id": "reflect-dua-of-yunus",
@@ -1134,7 +1182,10 @@
           "blessingFocus": "Breakthrough in tight seasons",
           "visualCue": "Ripples rising toward open surface light"
         }
-      ]
+      ],
+      "tafsirInsight": "Calling out from felt confinement with pure Oneness, awe, and honest humility — turning regret straight into rescue.",
+      "rootDepth": "Subhanaka (سُبْحَانَكَ): You are completely fair and free of fault · Az-Zalimin (الظَّالِمِينَ): I accept where I fell short myself",
+      "dailyApplication": "Stop fighting circumstances silently; affirm Allah's justice first without bitterness."
     },
     {
       "id": "reflect-istighfar-100",
@@ -1207,7 +1258,10 @@
           "blessingFocus": "Renewal and fresh spiritual energy",
           "visualCue": "Clean mist clearing into tranquil light"
         }
-      ]
+      ],
+      "tafsirInsight": "Turning back to Al-Hayyul-Qayyum gently across 100 counts, letting steady istighfar wash dust from the heart like soft rain.",
+      "rootDepth": "Astaghfirullah (أَسْتَغْفِرُ اللَّهَ): I ask Allah for sheltering pardon · Atubu ilayh (أَتُوبُ إِلَيْهِ): I return my steps back to Him",
+      "dailyApplication": "Wave 1–25: Return without shame; At-Tawwab welcomes returning servants fondly."
     },
     {
       "id": "reflect-dua-of-adam-and-hawwa",
@@ -1272,7 +1326,10 @@
           "blessingFocus": "Dignity and mercy after mistakes",
           "visualCue": "Harmonious warm glow across both scales"
         }
-      ]
+      ],
+      "tafsirInsight": "Following humanity's earliest lesson: unlike arrogance that argues, loving humility admits error immediately and seeks mercy.",
+      "rootDepth": "Zalamna anfusana (ظَلَمْنَا أَنفُسَنَا): We harmed only ourselves, not You · Wa tarhamna (وَتَرْحَمْنَا): And surround us with active mercy",
+      "dailyApplication": "Replace defensiveness with simple truth: 'My Lord, I needed Your mercy today.'"
     },
     {
       "id": "reflect-hawqala",
@@ -1345,7 +1402,10 @@
           "blessingFocus": "Tranquil resilience",
           "visualCue": "Peaceful shore glowing warmly ahead"
         }
-      ]
+      ],
+      "tafsirInsight": "Admitting no personal ability to avoid harm or sustain good exists except through Allah's direct enabling.",
+      "rootDepth": "La hawla (لَا حَوْلَ): No shifting from difficulty or state · Wa la quwwata (وَلَا قُوَّةَ): And no strength to act or endure",
+      "dailyApplication": "Waves 1–33: When tired or stuck, cease leaning purely on willpower alone."
     },
     {
       "id": "reflect-subhanallahi-wa-bihamdihi",
@@ -1412,6 +1472,471 @@
           "meaning": "Abundant mercy awaits steady 100-count practice.",
           "blessingFocus": "Light heart and clean slate",
           "visualCue": "Full tranquil garden sunlit at 100"
+        }
+      ],
+      "tafsirInsight": "Holding awe (Subhanallah) and affectionate gratitude (Bihamdihi) together in one effortless breath across 100 counts.",
+      "rootDepth": "Wa bihamdihi (وَبِحَمْدِهِ): Joined seamlessly with His praise",
+      "dailyApplication": "Counts 1–33: Let mind admire His greatness while heart loves His generosity."
+    },
+    {
+      "id": "reflect-astaghfirullah",
+      "dhikrId": "astaghfirullah",
+      "title": "Stepping Out of Salah With Humility",
+      "themeMood": "calm-twilight",
+      "motifHint": "gentle-rain",
+      "recommendedTarget": 33,
+      "meaningSummary": "Seeking Allah’s covering and pardon immediately after worship protects the heart from self-admiration and heals unseen shortcomings.",
+      "tafsirInsight": "Ibn Kathir notes on Surah Nuh (71:10-12) that istighfar opens the doors of mercy, rain, strength, and inner tranquility.",
+      "rootDepth": "From gh-f-r (غ ف ر): to cover, shield, and protect—like a helmet or rain cloud that veils a flaw and washes it clean.",
+      "quranConnection": "Surah Nuh 71:10 — \"Ask forgiveness of your Lord; indeed, He is ever a Perpetual Forgiver.\"",
+      "dailyApplication": "Pause for three unhurried breaths after every salah or task to ask Allah to cover what was imperfect.",
+      "keyWords": [
+        {
+          "arabic": "أَسْتَغْفِرُ",
+          "transliteration": "Astaghfiru",
+          "meaning": "I earnestly seek covering and pardon"
+        },
+        {
+          "arabic": "اللَّهَ",
+          "transliteration": "Allaha",
+          "meaning": "Allah, the One who conceals and heals"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 1,
+          "endCount": 11,
+          "title": "Covering Shortcomings",
+          "focus": "Humility after effort",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 12,
+          "endCount": 22,
+          "title": "Softening the Heart",
+          "focus": "Letting go of heaviness",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 3,
+          "startCount": 23,
+          "endCount": 33,
+          "title": "Renewed Ease",
+          "focus": "Stepping into mercy",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Humility After Effort",
+          "prompt": "Even our best prayer needs Allah’s mercy. Release any pride in your deeds and rest in His pardon.",
+          "meaning": "I ask Allah to cover my shortcomings.",
+          "blessingFocus": "Sincerity without self-righteousness",
+          "visualCue": "Cool evening mist settling over still water"
+        },
+        {
+          "step": 2,
+          "title": "Wash Away Heavy Thoughts",
+          "prompt": "Let each repetition rinse away one lingering regret from today without dwelling in despair.",
+          "meaning": "Allah loves to veil and erase faults.",
+          "blessingFocus": "Inner lightness and relief",
+          "visualCue": "Gentle raindrops clearing dusty leaves"
+        },
+        {
+          "step": 3,
+          "title": "Open the Door of Ease",
+          "prompt": "Trust that forgiveness brings provision, clarity, and calm strength for what comes next.",
+          "meaning": "Istighfar invites relief from every tight place.",
+          "blessingFocus": "Fresh start and quiet confidence",
+          "visualCue": "Soft dawn horizon opening after rain"
+        }
+      ]
+    },
+    {
+      "id": "reflect-astaghfirullaha-wa-atubu-ilayh",
+      "dhikrId": "astaghfirullaha-wa-atubu-ilayh",
+      "title": "Returning Home to Allah",
+      "themeMood": "warm-dawn",
+      "motifHint": "open-horizon",
+      "recommendedTarget": 100,
+      "meaningSummary": "Istighfar asks for the past to be wiped clean; tawbah turns the whole direction of the heart back toward Allah.",
+      "tafsirInsight": "Al-Sa'di explains that pairing istighfar with tawbah unites seeking safety from harm with returning actively to obedience and closeness.",
+      "rootDepth": "Tawbah comes from t-w-b (ت و ب): to turn back, return to the right path, and be welcomed back by At-Tawwab.",
+      "quranConnection": "Surah Hud 11:3 — \"Seek forgiveness of your Lord and repent to Him; He will let you enjoy a good provision.\"",
+      "dailyApplication": "Pair every apology to Allah with one small, concrete turn toward kindness or honesty today.",
+      "keyWords": [
+        {
+          "arabic": "أَسْتَغْفِرُ",
+          "transliteration": "Astaghfiru",
+          "meaning": "I seek pardon for what passed"
+        },
+        {
+          "arabic": "أَتُوبُ إِلَيْهِ",
+          "transliteration": "Atubu ilayh",
+          "meaning": "I turn my heart back to Him"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 1,
+          "endCount": 33,
+          "title": "Clear the Past",
+          "focus": "Honest admission",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 34,
+          "endCount": 66,
+          "title": "Turn the Compass",
+          "focus": "Reorienting intention",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 3,
+          "startCount": 67,
+          "endCount": 100,
+          "title": "Walk in Renewal",
+          "focus": "Steadfast return",
+          "visualMood": "soft-gold"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Honest Turning",
+          "prompt": "Name one habit or distraction pulling your heart away, and turn back toward Allah gently.",
+          "meaning": "I seek pardon and return.",
+          "blessingFocus": "Clarity of direction",
+          "visualCue": "First warm glow along an open horizon"
+        },
+        {
+          "step": 2,
+          "title": "At-Tawwab Welcomes You",
+          "prompt": "Remember Allah rejoices over His servant’s return more than one who finds a lost provision in the desert.",
+          "meaning": "Repentance is met with warmth.",
+          "blessingFocus": "Hope over shame",
+          "visualCue": "Golden sunlight warming a quiet valley"
+        },
+        {
+          "step": 3,
+          "title": "Steady New Steps",
+          "prompt": "Carry this turning into your next conversation, choosing patience and gentle speech.",
+          "meaning": "True tawbah bears fruit in character.",
+          "blessingFocus": "Renewed daily purpose",
+          "visualCue": "Clear morning path stretching forward"
+        }
+      ]
+    },
+    {
+      "id": "reflect-hasbunallahu-wa-nimal-wakil",
+      "dhikrId": "hasbunallahu-wa-nimal-wakil",
+      "title": "Sufficiency When Carrying Too Much",
+      "themeMood": "soft-gold",
+      "motifHint": "steadfast-mountain",
+      "recommendedTarget": 33,
+      "meaningSummary": "Handing over outcomes you cannot control to Al-Wakil—the Most Trustworthy Guardian who never neglects a matter entrusted to Him.",
+      "tafsirInsight": "Ibn Kathir highlights in Tafsir of Surah Aal 'Imran (3:173) that when believers responded to fear with HasbunAllahu wa ni'mal-Wakil, Allah replaced fear with favor and safety.",
+      "rootDepth": "Hasb (ح س ب) means complete sufficiency; Wakil (و ك ل) means the trusted disposer of affairs to whom a burden is delegated.",
+      "quranConnection": "Surah Aal 'Imran 3:173 — \"Sufficient for us is Allah, and He is the best Disposer of affairs.\"",
+      "dailyApplication": "Speak this phrase before a difficult meeting, medical wait, or family worry to unclench your grip on outcomes.",
+      "keyWords": [
+        {
+          "arabic": "حَسْبُنَا",
+          "transliteration": "Hasbuna",
+          "meaning": "Completely sufficient for us"
+        },
+        {
+          "arabic": "الْوَكِيلُ",
+          "transliteration": "Al-Wakil",
+          "meaning": "The Best Trustee and Guardian"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 1,
+          "endCount": 11,
+          "title": "Name the Burden",
+          "focus": "Acknowledge limits",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 12,
+          "endCount": 22,
+          "title": "Delegate to Al-Wakil",
+          "focus": "Surrender control",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 23,
+          "endCount": 33,
+          "title": "Rest in Sufficiency",
+          "focus": "Fear replaced by peace",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Acknowledge Human Limits",
+          "prompt": "Notice what you are trying to carry alone right now. You were never meant to hold the unseen.",
+          "meaning": "Allah alone is enough for us.",
+          "blessingFocus": "Releasing anxious control",
+          "visualCue": "Unmoving mountain ridge beneath steady sky"
+        },
+        {
+          "step": 2,
+          "title": "Entrust the Outcome",
+          "prompt": "Do your honest part, then place the result squarely in Allah’s care as your Wakil.",
+          "meaning": "He manages affairs better than we can.",
+          "blessingFocus": "Courageous tawakkul",
+          "visualCue": "Warm golden light anchoring the peaks"
+        },
+        {
+          "step": 3,
+          "title": "Calm After Surrender",
+          "prompt": "Breathe deeply knowing the One who cooled the fire for Ibrahim is watching over your affair.",
+          "meaning": "Trust turns heat into coolness and peace.",
+          "blessingFocus": "Inner steadiness",
+          "visualCue": "Still meadow resting below protective hills"
+        }
+      ]
+    },
+    {
+      "id": "reflect-allahumma-innaka-afuwwun",
+      "dhikrId": "allahumma-innaka-afuwwun",
+      "title": "Seeking Complete Erasure and Pardon",
+      "themeMood": "calm-twilight",
+      "motifHint": "calm-waters",
+      "recommendedTarget": 33,
+      "meaningSummary": "Asking Al-'Afuww not merely to cover a sin, but to wipe its trace away completely as though it never existed.",
+      "tafsirInsight": "Scholars note the Prophet chose 'Afuww (total effacement) over mere forgiveness on the noblest night of the year, because Allah’s pardon leaves no stain or reproach.",
+      "rootDepth": "From 'a-f-w (ع ف و): to erase footprints in sand until the surface is smooth again, and to give abundantly without grudge.",
+      "quranConnection": "Surah Ash-Shura 42:30 — \"And He pardons much\" (wa ya'fu 'an kathir).",
+      "dailyApplication": "Ask Allah for His 'afw, and practice pardoning one small annoyance from someone around you.",
+      "keyWords": [
+        {
+          "arabic": "عَفُوٌّ",
+          "transliteration": "'Afuwwun",
+          "meaning": "The One who erases sins completely"
+        },
+        {
+          "arabic": "تُحِبُّ الْعَفْوَ",
+          "transliteration": "Tuhibbul-'afwa",
+          "meaning": "You love to pardon"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 1,
+          "endCount": 11,
+          "title": "Call Upon Al-'Afuww",
+          "focus": "Knowing His love of pardon",
+          "visualMood": "calm-twilight"
+        },
+        {
+          "wave": 2,
+          "startCount": 12,
+          "endCount": 22,
+          "title": "Clean Slate",
+          "focus": "Letting old guilt go",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 23,
+          "endCount": 33,
+          "title": "Extend Pardon",
+          "focus": "Softness toward others",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "He Loves to Pardon",
+          "prompt": "You are not persuading a reluctant judge; you are asking One who loves to pardon.",
+          "meaning": "You are Pardoning and love pardon.",
+          "blessingFocus": "Confidence in Allah’s generosity",
+          "visualCue": "Calm night water reflecting starlight"
+        },
+        {
+          "step": 2,
+          "title": "Footprints Erased",
+          "prompt": "Imagine old regrets smoothed away like wind erasing footprints from soft sand.",
+          "meaning": "So pardon me completely.",
+          "blessingFocus": "Freedom from lingering shame",
+          "visualCue": "Smooth ripples settling into mirror stillness"
+        },
+        {
+          "step": 3,
+          "title": "A Pardoning Heart",
+          "prompt": "Let receiving Allah’s pardon inspire you to forgive someone else quietly in your heart.",
+          "meaning": "Mercy flows to the merciful.",
+          "blessingFocus": "Relational peace",
+          "visualCue": "Soft silver light across tranquil water"
+        }
+      ]
+    },
+    {
+      "id": "reflect-salawat-nabiyyina-muhammad",
+      "dhikrId": "salawat-nabiyyina-muhammad",
+      "title": "Sending Peace Upon the Beloved Messenger",
+      "themeMood": "gentle-green",
+      "motifHint": "radiant-light",
+      "recommendedTarget": 10,
+      "meaningSummary": "Honoring the Prophet Muhammad (peace be upon him) with love and gratitude—and receiving tenfold mercy from Allah in return.",
+      "tafsirInsight": "Ibn Kathir on Surah Al-Ahzab (33:56) explains that Allah’s salah upon the Prophet is praise among the highest angels, while ours is dua and reverence.",
+      "rootDepth": "Salawat (ص ل و ا ت) carries the sense of blessing, mercy, honor, and spiritual connection; salam means wholeness and peace.",
+      "quranConnection": "Surah Al-Ahzab 33:56 — \"Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, ask Allah to bless him and grant him peace.\"",
+      "dailyApplication": "Send salawat when feeling rushed or disconnected—it softens anxiety and restores prophetic gentleness.",
+      "keyWords": [
+        {
+          "arabic": "صَلِّ",
+          "transliteration": "Salli",
+          "meaning": "Send honor and mercy"
+        },
+        {
+          "arabic": "سَلِّمْ",
+          "transliteration": "Sallim",
+          "meaning": "Grant peace and safety"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 1,
+          "endCount": 3,
+          "title": "Gratitude for Guidance",
+          "focus": "Remembering his care",
+          "visualMood": "gentle-green"
+        },
+        {
+          "wave": 2,
+          "startCount": 4,
+          "endCount": 7,
+          "title": "Tenfold Mercy",
+          "focus": "Receiving Allah’s blessing",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 8,
+          "endCount": 10,
+          "title": "Prophetic Gentleness",
+          "focus": "Embodying his mercy",
+          "visualMood": "warm-dawn"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Gratitude for the Message",
+          "prompt": "Thank Allah for sending a teacher of mercy through whom prayer, Qur’an, and hope reached us.",
+          "meaning": "O Allah, bless our Prophet Muhammad.",
+          "blessingFocus": "Love and thankfulness",
+          "visualCue": "Warm emerald light radiating gently"
+        },
+        {
+          "step": 2,
+          "title": "One Brings Ten",
+          "prompt": "With each salawat, remember Allah responds to you with ten blessings and lifts worry from your chest.",
+          "meaning": "Peace and blessings upon him.",
+          "blessingFocus": "Comfort and closeness",
+          "visualCue": "Soft golden rays brightening the canopy"
+        },
+        {
+          "step": 3,
+          "title": "Carry His Character",
+          "prompt": "Choose one prophetic sunnah today—a warm greeting, patience, or kindness to family.",
+          "meaning": "Love shows in gentle action.",
+          "blessingFocus": "Living the sunnah",
+          "visualCue": "Lush garden glowing in morning calm"
+        }
+      ]
+    },
+    {
+      "id": "reflect-subhanallahi-wa-bihamdihi-subhanallahil-azeem",
+      "dhikrId": "subhanallahi-wa-bihamdihi-subhanallahil-azeem",
+      "title": "Light on the Tongue, Heavy on the Scale",
+      "themeMood": "soft-gold",
+      "motifHint": "balanced-scales",
+      "recommendedTarget": 33,
+      "meaningSummary": "Uniting transcendence (SubhanAllah), loving praise (wa bihamdihi), and awe of Allah’s Majesty (Al-'Adheem) in two effortless phrases.",
+      "tafsirInsight": "Al-Sa'di notes that joining tasbih with hamd negates every imperfection from Allah while affirming every beauty, making it heavy on the Scale of deeds.",
+      "rootDepth": "Al-'Adheem (ا ل ع ظ ي م) signifies limitless greatness beyond human measure—magnifying Allah shrinks worldly worries.",
+      "quranConnection": "Surah Al-Waqi'ah 56:96 — \"So glorify the Name of your Lord, the Most Great.\"",
+      "dailyApplication": "Recite this during walks or quiet pauses between tasks to fill ordinary minutes with weighty eternal good.",
+      "keyWords": [
+        {
+          "arabic": "سُبْحَانَ اللَّهِ",
+          "transliteration": "SubhanAllah",
+          "meaning": "Far above every flaw is Allah"
+        },
+        {
+          "arabic": "الْعَظِيمِ",
+          "transliteration": "Al-'Adheem",
+          "meaning": "The Supreme in Majesty"
+        }
+      ],
+      "waves": [
+        {
+          "wave": 1,
+          "startCount": 1,
+          "endCount": 11,
+          "title": "Effortless Praise",
+          "focus": "Lightness on the tongue",
+          "visualMood": "warm-dawn"
+        },
+        {
+          "wave": 2,
+          "startCount": 12,
+          "endCount": 22,
+          "title": "Weight on the Scale",
+          "focus": "Lasting eternal value",
+          "visualMood": "soft-gold"
+        },
+        {
+          "wave": 3,
+          "startCount": 23,
+          "endCount": 33,
+          "title": "Beloved to Ar-Rahman",
+          "focus": "Joyful awe",
+          "visualMood": "gentle-green"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Lightness of Tongue",
+          "prompt": "Notice how effortless these words are—a gift from Ar-Rahman so remembrance never feels burdensome.",
+          "meaning": "Glory and praise belong to Allah.",
+          "blessingFocus": "Ease in worship",
+          "visualCue": "Balanced golden scales resting in calm light"
+        },
+        {
+          "step": 2,
+          "title": "Heavy on the Scale",
+          "prompt": "Small consistent words outweigh flashy moments. Value what endures with Allah.",
+          "meaning": "SubhanAllahil-'Adheem.",
+          "blessingFocus": "Quiet consistency",
+          "visualCue": "Steady luminous rings expanding in symmetry"
+        },
+        {
+          "step": 3,
+          "title": "Beloved to the Most Merciful",
+          "prompt": "Recite with affection, knowing these two phrases are deeply beloved to Ar-Rahman.",
+          "meaning": "Awe joined with love.",
+          "blessingFocus": "Peaceful reverence",
+          "visualCue": "Warm golden glow framing balanced poise"
         }
       ]
     }

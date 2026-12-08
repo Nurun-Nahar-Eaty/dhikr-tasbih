@@ -24,6 +24,122 @@ function getActiveDhikr(data, state) {
   return ordered.find((d) => d.id === state.activeDhikrId) || ordered[0];
 }
 
+function isGameModeEnabled(data) {
+  return data?.appConfig?.features?.enableGameMode === true;
+}
+
+export function renderHomeView(data, state) {
+  const allDhikr = getOrderedDhikr(data);
+  const active = getActiveDhikr(data, state);
+  const count = state.countsByDhikr?.[active.id] || 0;
+  const target = state.targetsByDhikr?.[active.id] ?? active.defaultTarget ?? 33;
+  const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+  const hasProgress = count > 0;
+  const totalRemembrances = state.totalRemembrances || 0;
+  const sessionsCompleted = state.sessionsCompleted || 0;
+  const reflDhikr =
+    allDhikr.find((d) => d.id === state.activeReflectionDhikrId) || active;
+  const gameEnabled = isGameModeEnabled(data);
+
+  return `
+    <section class="home-shell" aria-label="Home sanctuary">
+      <article class="home-hero-card">
+        <div class="home-hero-top">
+          <span class="home-eyebrow">${hasProgress ? "Resume Last Session" : "Quick Tasbih"}</span>
+          ${
+            totalRemembrances > 0
+              ? `<span class="home-stat-pill">${totalRemembrances} total &middot; ${sessionsCompleted} completed</span>`
+              : `<span class="home-stat-pill">Offline Sanctuary</span>`
+          }
+        </div>
+
+        <p class="arabic-text home-hero-arabic" dir="rtl" lang="ar">${escapeHtml(active.arabic)}</p>
+        <p class="home-hero-translit">${escapeHtml(active.transliteration)}</p>
+        <p class="home-hero-translation">${escapeHtml(active.translation)}</p>
+
+        <div class="home-hero-progress">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+          <span class="home-hero-count">${count} / ${target}</span>
+        </div>
+
+        <div class="home-hero-actions">
+          <button type="button" class="btn btn-primary home-hero-cta" data-action="resume-tasbih">
+            ${hasProgress ? "Resume Tasbih" : "Start Quick Tasbih"}
+          </button>
+          <button type="button" class="btn btn-soft" data-action="pair-reflection" data-dhikr-id="${escapeHtml(active.id)}">
+            Reflect on This
+          </button>
+        </div>
+      </article>
+
+      <div class="home-feature-grid" aria-label="Explore remembrance modes">
+        <button type="button" class="home-feature-card home-tone-reflection" data-action="switch-tab" data-tab="reflection">
+          <div class="home-feature-head">
+            <span class="home-feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z" />
+              </svg>
+            </span>
+            <span class="home-feature-badge">Tafsir &amp; Counter</span>
+          </div>
+          <h2 class="home-feature-title">Reflection Mode</h2>
+          <p class="home-feature-desc">Contemplate meanings, Quranic roots, and guided insights alongside a side-mounted tasbih.</p>
+          <span class="home-feature-meta">Current: ${escapeHtml(reflDhikr.transliteration)}</span>
+        </button>
+
+        <button type="button" class="home-feature-card home-tone-library" data-action="open-dhikr-library">
+          <div class="home-feature-head">
+            <span class="home-feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="4" r="1.5" fill="currentColor" />
+                <circle cx="19" cy="12" r="1.5" fill="currentColor" />
+                <circle cx="12" cy="20" r="1.5" fill="currentColor" />
+                <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="home-feature-badge">${allDhikr.length} Authentic Adhkar</span>
+          </div>
+          <h2 class="home-feature-title">Dhikr Library</h2>
+          <p class="home-feature-desc">Browse morning, evening, salah, and daily remembrance with verified sources.</p>
+          <span class="home-feature-meta">Open library &rarr;</span>
+        </button>
+
+        <button type="button" class="home-feature-card home-tone-names" data-action="switch-tab" data-tab="99-names">
+          <div class="home-feature-head">
+            <span class="home-feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </span>
+            <span class="home-feature-badge">99 Names</span>
+          </div>
+          <h2 class="home-feature-title">Asmaul Husna</h2>
+          <p class="home-feature-desc">Explore the 99 Names of Allah with serene cosmos &amp; nature motifs and personal notes.</p>
+          <span class="home-feature-meta">99 Names &amp; meanings &rarr;</span>
+        </button>
+
+        ${
+          gameEnabled
+            ? `<button type="button" class="home-feature-card home-tone-game" data-action="switch-tab" data-tab="game-mode">
+                <div class="home-feature-head">
+                  <span class="home-feature-icon" aria-hidden="true">&#10047;</span>
+                  <span class="home-feature-badge">Visual Mode</span>
+                </div>
+                <h2 class="home-feature-title">Visual Scenes</h2>
+                <p class="home-feature-desc">Interactive nature-inspired scenes that bloom as you count.</p>
+                <span class="home-feature-meta">Open scenes &rarr;</span>
+              </button>`
+            : ""
+        }
+      </div>
+    </section>
+  `;
+}
+
 export function renderDhikrView(data, state) {
   const allDhikr = getOrderedDhikr(data);
   const active = getActiveDhikr(data, state);
@@ -103,9 +219,13 @@ export function renderDhikrView(data, state) {
               <p class="source-caption" style="margin:4px 0 0;">${escapeHtml(active.briefNote)}</p>
               ${active.source?.needsVerification ? `<p class="source-caption" style="margin:4px 0 0;color:var(--accent);">${escapeHtml(active.source.verificationNote || "Source numbering queued for verification.")}</p>` : ""}
             </details>
-            <button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
-              Visual
-            </button>
+            ${
+              isGameModeEnabled(data)
+                ? `<button type="button" class="btn btn-soft dhikr-visual-mini" data-action="launch-game-with-dhikr" data-theme="${escapeHtml(active.visuals?.recommendedGameTheme || "garden")}">
+                    Visual
+                  </button>`
+                : ""
+            }
           </div>
         </div>
       </article>
@@ -155,7 +275,7 @@ export function renderDhikrView(data, state) {
       </div>
     </section>
 
-    <section class="card" aria-label="Dhikr Library">
+    <section class="card" id="dhikrLibrarySection" aria-label="Dhikr Library">
       <div class="section-row" style="margin-bottom:8px;">
         <h2 style="margin:0;font-size:1rem;">Dhikr Library</h2>
         <span class="section-label">${filteredDhikr.length} items</span>
@@ -185,12 +305,15 @@ export function renderDhikrView(data, state) {
         ${filteredDhikr
           .map((item) => {
             const selected = item.id === active.id;
-            const savedCount = state.countsByDhikr[item.id] || 0;
+            const sourceLabel = item.source?.grading || item.source?.collection || "Authentic";
             return `
               <button type="button" class="dhikr-item-card ${selected ? "is-selected" : ""}" data-action="select-dhikr" data-dhikr-id="${escapeHtml(item.id)}">
                 <div class="section-row" style="width:100%;">
                   <span style="font-weight:700;font-size:0.88rem;color:var(--primary);">${escapeHtml(item.transliteration)}</span>
-                  <span class="dhikr-meta-badge">${savedCount}/${state.targetsByDhikr[item.id] ?? item.defaultTarget ?? 33} &middot; ${escapeHtml(item.source?.grading || "")}</span>
+                  <span class="dhikr-library-actions">
+                    <span class="dhikr-meta-badge">${escapeHtml(sourceLabel)}</span>
+                    <span class="dhikr-select-pill">${selected ? "Active" : "Start"}</span>
+                  </span>
                 </div>
                 <div class="arabic-text dhikr-library-arabic" dir="rtl" lang="ar">${escapeHtml(item.arabic)}</div>
                 <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.42;">${escapeHtml(item.translation)}</div>
@@ -329,11 +452,21 @@ export function renderReflectionView(data, state) {
     tracks[0];
 
   const count = state.reflectionCountsByDhikr?.[selectedDhikr.id] || 0;
-  const target = track?.recommendedTarget || selectedDhikr.defaultTarget || 33;
-  const pct = target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+  const rawTarget = state.reflectionTargetsByDhikr?.[selectedDhikr.id];
+  const target = rawTarget === 0 ? 0 : (rawTarget ?? track?.recommendedTarget ?? selectedDhikr.defaultTarget ?? 33);
+  const isUnlimited = target === 0;
+  const pct = !isUnlimited && target > 0 ? Math.min(100, Math.round((count / target) * 100)) : 0;
+
+  const presetTargets = [10, 33, 100, 0];
+  const isCustomTarget = !presetTargets.includes(target);
 
   const steps = track?.steps || [];
-  const activeStepIdx = steps.length > 0 ? Math.min(steps.length - 1, Math.floor((pct / 100) * steps.length)) : 0;
+  const autoStepIdx = steps.length > 0 ? Math.min(steps.length - 1, Math.floor(count / 11)) : 0;
+  const storedStepIdx = state.reflectionStepByDhikr?.[selectedDhikr.id];
+  const activeStepIdx =
+    steps.length > 0
+      ? Math.max(0, Math.min(steps.length - 1, Number.isInteger(storedStepIdx) ? storedStepIdx : autoStepIdx))
+      : 0;
   const activeStep = steps[activeStepIdx] || {
     title: "Guided Reflection",
     prompt: track?.meaningSummary || selectedDhikr.briefNote,
@@ -344,14 +477,20 @@ export function renderReflectionView(data, state) {
 
   const noteKey = `reflection-${selectedDhikr.id}-step-${activeStepIdx + 1}`;
   const savedNote = state.reflectionNotes?.[noteKey] || "";
-  const litBeads = Math.min(6, Math.max(0, Math.round((pct / 100) * 6)));
+  const litBeads = isUnlimited ? Math.min(6, count % 7) : Math.min(6, Math.max(0, Math.round((pct / 100) * 6)));
+  const isLeftDock = state.reflectionDockSide === "left";
+
+  const tafsirInsight = activeStep.tafsirInsight || track?.tafsirInsight || "";
+  const rootDepth = activeStep.rootDepth || track?.rootDepth || "";
+  const quranConnection = activeStep.quranConnection || track?.quranConnection || "";
+  const dailyApplication = activeStep.dailyApplication || track?.dailyApplication || "";
 
   return `
     <div class="reflection-workspace">
       <section class="card reflection-picker-bar" aria-label="Choose dhikr for reflection">
         <div class="section-row" style="margin-bottom:6px;">
           <h2 style="margin:0;font-size:0.95rem;">Guided Reflection</h2>
-          <span class="section-label">${pct}% &middot; Step ${activeStepIdx + 1}/${Math.max(1, steps.length)}</span>
+          <span class="section-label">${isUnlimited ? `${count} &infin;` : `${pct}%`} &middot; Step ${activeStepIdx + 1}/${Math.max(1, steps.length)}</span>
         </div>
         <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
           ${allDhikr
@@ -363,36 +502,43 @@ export function renderReflectionView(data, state) {
         </div>
       </section>
 
-      <div class="reflection-split">
+      <div class="reflection-split ${isLeftDock ? "is-left-dock" : ""}">
         <section class="reflection-card" data-mood="${escapeHtml(track?.themeMood || "calm-twilight")}" aria-label="Active reflection scene">
           <div class="section-row" style="flex-wrap:wrap;gap:6px;">
             <span class="dhikr-meta-badge">${escapeHtml(activeStep.title)}</span>
-            <span class="section-label">${escapeHtml((track?.themeMood || "calm twilight").replace("-", " "))}</span>
+            <div class="reflection-step-nav" aria-label="Reflection step controls">
+              <button type="button" class="icon-btn icon-btn-sm" data-action="prev-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Previous reflection step" ${activeStepIdx <= 0 ? "disabled" : ""}>&#8249;</button>
+              <span class="section-label">${activeStepIdx + 1}/${Math.max(1, steps.length)}</span>
+              <button type="button" class="icon-btn icon-btn-sm" data-action="next-reflection-step" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Next reflection step" ${activeStepIdx >= steps.length - 1 ? "disabled" : ""}>&#8250;</button>
+            </div>
           </div>
 
-          <div>
-            <h3 style="margin:0 0 2px;font-size:1.02rem;">${escapeHtml(track?.title || selectedDhikr.transliteration)}</h3>
-            <p style="margin:0;font-size:0.82rem;line-height:var(--body-lh);color:var(--text-muted);">${escapeHtml(track?.meaningSummary || selectedDhikr.briefNote)}</p>
+          <div class="card reflection-arabic-box">
+            <p class="arabic-text" dir="rtl" lang="ar" style="margin:0 0 6px;">${escapeHtml(selectedDhikr.arabic)}</p>
+            ${state.settings.showTransliteration ? `<p class="translit-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.transliteration)}</p>` : ""}
+            ${state.settings.showTranslation ? `<p class="translation-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.translation)}</p>` : ""}
           </div>
 
           <div class="reflection-visual-frame" id="reflectionVisualFrame">
-            ${renderReflectionVisualSVG(track, count, target)}
+            ${renderReflectionVisualSVG(track, count, isUnlimited ? 33 : target)}
           </div>
           <div style="font-size:0.74rem;color:var(--accent);font-weight:600;text-align:center;">
             ${escapeHtml(activeStep.visualCue)}
           </div>
 
-          <div class="card" style="background:var(--bg-inset);box-shadow:none;padding:10px 12px;">
-            <p class="arabic-text" dir="rtl" lang="ar" style="margin:0 0 4px;">${escapeHtml(selectedDhikr.arabic)}</p>
-            ${state.settings.showTransliteration ? `<p class="translit-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.transliteration)}</p>` : ""}
-            ${state.settings.showTranslation ? `<p class="translation-text" style="margin:2px 0;">${escapeHtml(selectedDhikr.translation)}</p>` : ""}
-          </div>
-
-          <div class="card" style="background:var(--primary-soft);border-color:rgba(102,194,163,0.3);box-shadow:none;padding:10px 12px;">
-            <div class="section-label" style="color:var(--primary);">Reflective Prompt</div>
-            <p style="margin:4px 0 3px;font-size:0.88rem;line-height:var(--body-lh);">${escapeHtml(activeStep.prompt)}</p>
-            <p class="source-caption" style="margin:0;">Focus: ${escapeHtml(activeStep.blessingFocus)}</p>
-          </div>
+          <details class="reflection-tafsir-card" open>
+            <summary class="reflection-tafsir-summary">
+              <span>Tafsir &amp; Heart Reflection</span>
+              <span class="source-caption">${escapeHtml(activeStep.blessingFocus)}</span>
+            </summary>
+            <div class="reflection-tafsir-body">
+              <p class="reflection-tafsir-prompt">${escapeHtml(activeStep.prompt)}</p>
+              ${tafsirInsight ? `<p class="reflection-tafsir-meta"><strong>Tafsir Insight:</strong> ${escapeHtml(tafsirInsight)}</p>` : ""}
+              ${rootDepth ? `<p class="reflection-tafsir-meta"><strong>Arabic Root:</strong> ${escapeHtml(rootDepth)}</p>` : ""}
+              ${quranConnection ? `<p class="reflection-tafsir-meta"><strong>Quranic Connection:</strong> ${escapeHtml(quranConnection)}</p>` : ""}
+              ${dailyApplication ? `<p class="reflection-tafsir-meta"><strong>Daily Practice:</strong> ${escapeHtml(dailyApplication)}</p>` : ""}
+            </div>
+          </details>
 
           ${
             track?.keyWords?.length
@@ -415,27 +561,38 @@ export function renderReflectionView(data, state) {
 
         <aside class="reflection-counter-sidebar" aria-label="Side-mounted reflection tasbih counter">
           <div class="reflection-side-head">
-            <span class="section-label">Tasbih</span>
-            <span class="reflection-side-pct" id="reflectionPercentLabel">${pct}%</span>
+            <button type="button" class="reflection-dock-swap" data-action="toggle-reflection-dock" title="Swap counter dock side" aria-label="Move counter dock to ${isLeftDock ? "right" : "left"} side">&#8644;</button>
+            <span class="reflection-side-pct" id="reflectionPercentLabel">${isUnlimited ? "&infin;" : `${pct}%`}</span>
           </div>
 
-          <div class="reflection-side-beads" aria-hidden="true">
-            ${Array.from({ length: 6 }, (_, i) => `<span class="reflection-side-bead ${i < litBeads ? "is-lit" : ""}"></span>`).join("")}
+          <div class="reflection-target-rail" role="group" aria-label="Reflection target count">
+            ${presetTargets
+              .map(
+                (t) =>
+                  `<button type="button" class="reflection-target-chip ${target === t ? "is-active" : ""}" data-action="set-reflection-target" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" data-target="${t}">${t === 0 ? "&infin;" : t}</button>`
+              )
+              .join("")}
+            <button type="button" class="reflection-target-chip ${isCustomTarget ? "is-active" : ""}" data-action="open-custom-reflection-target" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" title="Set custom target">${isCustomTarget ? target : "…"}</button>
           </div>
 
-          <div class="progress-track" style="height:6px;" aria-hidden="true">
-            <div class="progress-fill" id="reflectionProgressFill" style="width:${pct}%"></div>
+          <div class="reflection-side-meter">
+            <div class="reflection-vertical-track" aria-hidden="true">
+              <div class="reflection-vertical-fill" id="reflectionProgressFill" style="height:${isUnlimited ? Math.min(100, (count % 33) * 3) : pct}%"></div>
+            </div>
+            <div class="reflection-side-beads" aria-hidden="true">
+              ${Array.from({ length: 6 }, (_, i) => `<span class="reflection-side-bead ${i < litBeads ? "is-lit" : ""}"></span>`).join("")}
+            </div>
           </div>
 
-          <button type="button" class="reflection-side-pad" id="reflectionTapPad" data-action="increment-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Tap to count reflection for ${escapeHtml(selectedDhikr.transliteration)}. Current count ${count} of ${target}.">
+          <button type="button" class="reflection-side-pad" id="reflectionTapPad" data-action="increment-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" aria-label="Tap to count reflection for ${escapeHtml(selectedDhikr.transliteration)}. Current count ${count}${isUnlimited ? "" : ` of ${target}`}.">
             <span class="reflection-side-count" id="reflectionCountNum">${count}</span>
-            <span class="reflection-side-target">of ${target}</span>
-            <span class="reflection-side-hint">Tap +1</span>
+            <span class="reflection-side-target">${isUnlimited ? "/ &infin;" : `/ ${target}`}</span>
+            <span class="reflection-side-hint">+1</span>
           </button>
 
           <div class="reflection-side-actions">
-            <button type="button" class="btn" id="reflectionUndoBtn" data-action="undo-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""}>Undo</button>
-            <button type="button" class="btn btn-danger-soft" id="reflectionResetBtn" data-action="confirm-reset-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""}>Reset</button>
+            <button type="button" class="btn reflection-side-btn" id="reflectionUndoBtn" data-action="undo-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""} aria-label="Undo count">&#8630;</button>
+            <button type="button" class="btn btn-danger-soft reflection-side-btn" id="reflectionResetBtn" data-action="confirm-reset-reflection" data-dhikr-id="${escapeHtml(selectedDhikr.id)}" ${count <= 0 ? "disabled" : ""} aria-label="Reset count">&#10005;</button>
           </div>
         </aside>
       </div>

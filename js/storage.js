@@ -3,7 +3,7 @@ const DB_NAME = "tasbih_sanctuary_db";
 const DB_VERSION = 1;
 
 export const DEFAULT_STATE = {
-  activeTab: "dhikr",
+  activeTab: "home",
   activeDhikrId: "tasbih-allahu-akbar",
   activeGameModeId: "garden",
   activeBeadId: "olive-wood",
@@ -16,7 +16,9 @@ export const DEFAULT_STATE = {
   gameCounts: {},
   activeReflectionDhikrId: "tasbih-alhamdulillah",
   reflectionCountsByDhikr: {},
+  reflectionTargetsByDhikr: {},
   reflectionStepByDhikr: {},
+  reflectionDockSide: "right",
   reflectionNotes: {},
   activeNameId: 1,
   nameContemplations: {},

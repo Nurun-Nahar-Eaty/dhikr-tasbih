@@ -127,6 +127,41 @@
       }
     },
     {
+      "id": "astaghfirullah",
+      "categoryIds": [
+        "after-salah",
+        "distress-forgiveness",
+        "general-anytime"
+      ],
+      "tags": [
+        "forgiveness",
+        "repentance",
+        "humility"
+      ],
+      "arabic": "أَسْتَغْفِرُ اللَّهَ",
+      "transliteration": "Astaghfirullah",
+      "translation": "I seek the forgiveness of Allah.",
+      "briefNote": "Recited three times immediately upon completing the obligatory prayer, before turning to the congregation.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        3,
+        33,
+        100
+      ],
+      "timingWindow": "Immediately after fard salah and throughout the day",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "591",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-astaghfirullah"
+      }
+    },
+    {
       "id": "subhanallahi-wa-bihamdihi",
       "categoryIds": [
         "general-anytime"
@@ -156,6 +191,41 @@
       "visuals": {
         "recommendedGameTheme": "garden",
         "reflectionTrackId": "reflect-subhanallahi-wa-bihamdihi"
+      }
+    },
+    {
+      "id": "hasbunallahu-wa-nimal-wakil",
+      "categoryIds": [
+        "distress-forgiveness",
+        "morning-evening",
+        "general-anytime"
+      ],
+      "tags": [
+        "trust",
+        "relieving-anxiety",
+        "tawakkul"
+      ],
+      "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+      "transliteration": "HasbunAllahu wa ni'mal-Wakil",
+      "translation": "Sufficient for us is Allah, and He is the best Disposer of affairs.",
+      "briefNote": "Spoken by Prophet Ibrahim upon being cast into the fire and by the Prophet and his companions when facing overwhelming fear.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        10,
+        33,
+        100
+      ],
+      "timingWindow": "In times of worry, uncertainty, or reliance on Allah",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "4563",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "lantern",
+        "reflectionTrackId": "reflect-hasbunallahu-wa-nimal-wakil"
       }
     },
     {
@@ -190,6 +260,39 @@
       }
     },
     {
+      "id": "astaghfirullaha-wa-atubu-ilayh",
+      "categoryIds": [
+        "distress-forgiveness",
+        "general-anytime"
+      ],
+      "tags": [
+        "forgiveness",
+        "repentance",
+        "renewal"
+      ],
+      "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+      "transliteration": "Astaghfirullaha wa atubu ilayh",
+      "translation": "I seek the forgiveness of Allah and turn to Him in repentance.",
+      "briefNote": "The Prophet (peace be upon him) sought Allah’s forgiveness and turned to Him more than seventy to one hundred times a day.",
+      "defaultTarget": 100,
+      "allowedTargets": [
+        33,
+        100
+      ],
+      "timingWindow": "Anytime during the day",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6307",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "river",
+        "reflectionTrackId": "reflect-astaghfirullaha-wa-atubu-ilayh"
+      }
+    },
+    {
       "id": "hawqala",
       "categoryIds": [
         "general-anytime"
@@ -218,6 +321,109 @@
       "visuals": {
         "recommendedGameTheme": "river",
         "reflectionTrackId": "reflect-hawqala"
+      }
+    },
+    {
+      "id": "salawat-nabiyyina-muhammad",
+      "categoryIds": [
+        "morning-evening",
+        "general-anytime"
+      ],
+      "tags": [
+        "salawat",
+        "love",
+        "blessings"
+      ],
+      "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+      "transliteration": "Allahumma salli wa sallim 'ala nabiyyina Muhammad",
+      "translation": "O Allah, send peace and blessings upon our Prophet Muhammad.",
+      "briefNote": "Whoever sends blessings upon the Prophet once, Allah sends blessings upon them tenfold.",
+      "defaultTarget": 10,
+      "allowedTargets": [
+        10,
+        33,
+        100
+      ],
+      "timingWindow": "Morning, evening, Fridays, and anytime",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih Muslim",
+        "reference": "408",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-salawat-nabiyyina-muhammad"
+      }
+    },
+    {
+      "id": "allahumma-innaka-afuwwun",
+      "categoryIds": [
+        "distress-forgiveness",
+        "before-sleep",
+        "general-anytime"
+      ],
+      "tags": [
+        "pardon",
+        "mercy",
+        "laylatul-qadr"
+      ],
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "transliteration": "Allahumma innaka 'Afuwwun tuhibbul-'afwa fa'fu 'anni",
+      "translation": "O Allah, You are Pardoning and love to pardon, so pardon me.",
+      "briefNote": "Taught to Aishah (may Allah be pleased with her) especially for the last ten nights and Laylatul Qadr.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        10,
+        33,
+        100
+      ],
+      "timingWindow": "Last third of the night, Ramadan nights, and anytime",
+      "source": {
+        "type": "hadith",
+        "collection": "Jami' at-Tirmidhi",
+        "reference": "3513",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "garden",
+        "reflectionTrackId": "reflect-allahumma-innaka-afuwwun"
+      }
+    },
+    {
+      "id": "subhanallahi-wa-bihamdihi-subhanallahil-azeem",
+      "categoryIds": [
+        "morning-evening",
+        "general-anytime"
+      ],
+      "tags": [
+        "praise",
+        "light-on-tongue",
+        "heavy-on-scale"
+      ],
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+      "transliteration": "SubhanAllahi wa bihamdihi, SubhanAllahil-'Adheem",
+      "translation": "Glory be to Allah and praise Him; Glory be to Allah, the Supreme.",
+      "briefNote": "Two words light on the tongue, heavy on the Scale of deeds, and beloved to the Most Merciful.",
+      "defaultTarget": 33,
+      "allowedTargets": [
+        10,
+        33,
+        100
+      ],
+      "timingWindow": "Anytime throughout the day",
+      "source": {
+        "type": "hadith",
+        "collection": "Sahih al-Bukhari",
+        "reference": "6406",
+        "grading": "Sahih",
+        "needsVerification": false
+      },
+      "visuals": {
+        "recommendedGameTheme": "mandala",
+        "reflectionTrackId": "reflect-subhanallahi-wa-bihamdihi-subhanallahil-azeem"
       }
     },
     {
