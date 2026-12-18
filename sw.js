@@ -1,4 +1,4 @@
-const CACHE_VERSION = "tasbih-pwa-v1.4-20261208-094833";
+const CACHE_VERSION = "tasbih-pwa-v1.4-20261218-050337";
 const OFFLINE_URL = "./offline.html";
 
 const PRECACHE_ASSETS = [
@@ -7,6 +7,7 @@ const PRECACHE_ASSETS = [
   "./offline.html",
   "./manifest.webmanifest",
   "./css/styles.css",
+  "./fonts/UthmanicHafs1Ver18.woff2",
   "./js/storage.js",
   "./js/audio-haptics.js",
   "./js/tasbih-beads.js",

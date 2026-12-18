@@ -13,6 +13,8 @@ import { renderReflectionVisualSVG } from "./svg-scenes.js";
 import {
   escapeHtml,
   getOrderedDhikr,
+  renderDhikrDrawer,
+  renderDhikrDrawerList,
   renderDhikrView,
   renderGameModeView,
   renderHomeView,
@@ -30,12 +32,19 @@ const app = {
   data: null,
   deferredInstallPrompt: null,
   swRegistration: null,
-  toastTimer: null
+  toastTimer: null,
+  isDrawerOpen: false
 };
 
 const els = {
   viewContainer: document.getElementById("viewContainer"),
   offlineBadge: document.getElementById("offlineBadge"),
+  libraryMenuBtn: document.getElementById("libraryMenuBtn"),
+  dhikrDrawerOverlay: document.getElementById("dhikrDrawerOverlay"),
+  dhikrDrawer: document.getElementById("dhikrDrawer"),
+  dhikrDrawerCount: document.getElementById("dhikrDrawerCount"),
+  dhikrDrawerBody: document.getElementById("dhikrDrawerBody"),
+  dhikrDrawerCloseBtn: document.getElementById("dhikrDrawerCloseBtn"),
   modalOverlay: document.getElementById("modalOverlay"),
   modalTitle: document.getElementById("modalTitle"),
   modalBody: document.getElementById("modalBody"),
@@ -152,8 +161,72 @@ function isGameModeEnabled() {
   return app.data?.appConfig?.features?.enableGameMode === true;
 }
 
+function isDrawerAvailableTab(tab = app.state.activeTab) {
+  return tab === "dhikr" || tab === "reflection";
+}
+
+function renderDrawerContent() {
+  if (!app.data || !els.dhikrDrawerBody) return;
+  const listEl = document.getElementById("dhikrDrawerList");
+  if (listEl) {
+    const { count, total, html } = renderDhikrDrawerList(app.data, app.state);
+    listEl.innerHTML = html;
+    if (els.dhikrDrawerCount) {
+      els.dhikrDrawerCount.textContent = count === total ? `${total} items` : `${count} of ${total} items`;
+    }
+    return;
+  }
+
+  const { count, total, html } = renderDhikrDrawer(app.data, app.state);
+  els.dhikrDrawerBody.innerHTML = html;
+  if (els.dhikrDrawerCount) {
+    els.dhikrDrawerCount.textContent = count === total ? `${total} items` : `${count} of ${total} items`;
+  }
+}
+
+function openDhikrDrawer() {
+  if (!app.data || !els.dhikrDrawerOverlay) return;
+  if (!isDrawerAvailableTab()) return;
+  app.isDrawerOpen = true;
+  if (els.dhikrDrawerBody) {
+    const { count, total, html } = renderDhikrDrawer(app.data, app.state);
+    els.dhikrDrawerBody.innerHTML = html;
+    if (els.dhikrDrawerCount) {
+      els.dhikrDrawerCount.textContent = count === total ? `${total} items` : `${count} of ${total} items`;
+    }
+  }
+  els.dhikrDrawerOverlay.classList.add("is-open");
+  els.dhikrDrawerOverlay.setAttribute("aria-hidden", "false");
+  els.libraryMenuBtn?.setAttribute("aria-expanded", "true");
+  document.body.classList.add("drawer-open");
+  (document.getElementById("dhikrDrawerSearchInput") || els.dhikrDrawerCloseBtn)?.focus({ preventScroll: true });
+}
+
+function closeDhikrDrawer(restoreFocus = false) {
+  if (!els.dhikrDrawerOverlay) return;
+  const wasOpen = app.isDrawerOpen;
+  app.isDrawerOpen = false;
+  els.dhikrDrawerOverlay.classList.remove("is-open");
+  els.dhikrDrawerOverlay.setAttribute("aria-hidden", "true");
+  els.libraryMenuBtn?.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("drawer-open");
+  if (restoreFocus && wasOpen && isDrawerAvailableTab()) {
+    els.libraryMenuBtn?.focus({ preventScroll: true });
+  }
+}
+
 function updateNavUI() {
   const gameEnabled = isGameModeEnabled();
+  const drawerAllowed = isDrawerAvailableTab();
+  if (els.libraryMenuBtn) {
+    els.libraryMenuBtn.classList.toggle("hidden", !drawerAllowed);
+    els.libraryMenuBtn.setAttribute("aria-hidden", String(!drawerAllowed));
+    if (drawerAllowed) els.libraryMenuBtn.removeAttribute("tabindex");
+    else els.libraryMenuBtn.setAttribute("tabindex", "-1");
+  }
+  if (!drawerAllowed && app.isDrawerOpen) {
+    closeDhikrDrawer(false);
+  }
   els.navItems.forEach((btn) => {
     if (btn.dataset.tab === "game-mode") {
       btn.classList.toggle("hidden", !gameEnabled);
@@ -425,10 +498,17 @@ async function handleAction(el) {
     case "open-dhikr-library": {
       app.state.activeTab = "dhikr";
       persistAndRender(false);
-      document.getElementById("dhikrLibrarySection")?.scrollIntoView({
-        behavior: isEffectiveReduceMotion() ? "instant" : "smooth",
-        block: "start"
-      });
+      openDhikrDrawer();
+      break;
+    }
+
+    case "open-dhikr-drawer": {
+      openDhikrDrawer();
+      break;
+    }
+
+    case "close-dhikr-drawer": {
+      closeDhikrDrawer(true);
       break;
     }
 
@@ -519,13 +599,17 @@ async function handleAction(el) {
 
     case "filter-category": {
       app.state.activeCategoryFilter = el.dataset.category || "all";
-      persistAndRender(false);
+      saveLocalState(app.state);
+      if (app.isDrawerOpen) renderDrawerContent(false);
+      else persistAndRender(false);
       break;
     }
 
     case "filter-dhikr-tag": {
       app.state.activeTagFilter = el.dataset.tag || "all";
-      persistAndRender(false);
+      saveLocalState(app.state);
+      if (app.isDrawerOpen) renderDrawerContent(false);
+      else persistAndRender(false);
       break;
     }
 
@@ -575,7 +659,16 @@ async function handleAction(el) {
     }
 
     case "select-dhikr": {
-      app.state.activeDhikrId = el.dataset.dhikrId;
+      const selectedId = el.dataset.dhikrId;
+      if (!selectedId) break;
+      if (app.state.activeTab === "reflection") {
+        app.state.activeReflectionDhikrId = selectedId;
+        app.state.reflectionDhikrExpanded = false;
+        startReflectionSession(selectedId);
+      } else {
+        app.state.activeDhikrId = selectedId;
+      }
+      closeDhikrDrawer(false);
       persistAndRender(false);
       window.scrollTo({ top: 0, behavior: isEffectiveReduceMotion() ? "instant" : "smooth" });
       break;
@@ -1067,9 +1160,15 @@ function bindEvents() {
   });
 
   document.addEventListener("keydown", (evt) => {
-    if (evt.key === "Escape" && !els.modalOverlay.classList.contains("hidden")) {
-      closeModal();
-      return;
+    if (evt.key === "Escape") {
+      if (!els.modalOverlay.classList.contains("hidden")) {
+        closeModal();
+        return;
+      }
+      if (app.isDrawerOpen) {
+        closeDhikrDrawer(true);
+        return;
+      }
     }
     if ((evt.key === "Enter" || evt.key === " ") && evt.target.matches(".name-card[data-action]")) {
       evt.preventDefault();
@@ -1082,6 +1181,22 @@ function bindEvents() {
       app.state.namesSearchQuery = evt.target.value;
       saveLocalState(app.state);
       renderCurrentTab(true);
+    } else if (evt.target.id === "dhikrDrawerSearchInput") {
+      app.state.dhikrSearchQuery = evt.target.value;
+      saveLocalState(app.state);
+      renderDrawerContent(true);
+    }
+  });
+
+  document.addEventListener("change", (evt) => {
+    if (evt.target.id === "dhikrCategorySelect") {
+      app.state.activeCategoryFilter = evt.target.value || "all";
+      saveLocalState(app.state);
+      renderDrawerContent(false);
+    } else if (evt.target.id === "dhikrTagSelect") {
+      app.state.activeTagFilter = evt.target.value || "all";
+      saveLocalState(app.state);
+      renderDrawerContent(false);
     }
   });
 

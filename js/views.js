@@ -156,14 +156,6 @@ export function renderDhikrView(data, state) {
   ).sort((a, b) => a - b);
   const isCustomTargetActive = !presetTargets.includes(target);
 
-  const allTags = Array.from(new Set(allDhikr.flatMap((d) => d.tags || []))).sort();
-  const filteredDhikr = allDhikr.filter((d) => {
-    const catOk =
-      state.activeCategoryFilter === "all" || (d.categoryIds || []).includes(state.activeCategoryFilter);
-    const tagOk = state.activeTagFilter === "all" || (d.tags || []).includes(state.activeTagFilter);
-    return catOk && tagOk;
-  });
-
   const sourceVerifyBadge = active.source?.needsVerification
     ? `<span class="verify-badge" title="${escapeHtml(active.source.verificationNote || "Reference flagged for manual verification")}">Ref Check</span>`
     : "";
@@ -285,56 +277,121 @@ export function renderDhikrView(data, state) {
         </div>
       </div>
     </section>
-
-    <section class="card" id="dhikrLibrarySection" aria-label="Dhikr Library">
-      <div class="section-row" style="margin-bottom:8px;">
-        <h2 style="margin:0;font-size:1rem;">Dhikr Library</h2>
-        <span class="section-label">${filteredDhikr.length} items</span>
-      </div>
-
-      <div class="chip-scroll" role="tablist" aria-label="Dhikr categories">
-        <button type="button" class="chip ${state.activeCategoryFilter === "all" ? "is-active" : ""}" data-action="filter-category" data-category="all">All</button>
-        ${data.dhikrData.categories
-      .map(
-        (cat) =>
-          `<button type="button" class="chip ${state.activeCategoryFilter === cat.id ? "is-active" : ""}" data-action="filter-category" data-category="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`
-      )
-      .join("")}
-      </div>
-
-      <div class="chip-scroll" style="margin-top:6px;" aria-label="Filter by theme tag">
-        <button type="button" class="chip ${state.activeTagFilter === "all" ? "is-active" : ""}" data-action="filter-dhikr-tag" data-tag="all">All tags</button>
-        ${allTags
-      .map(
-        (tag) =>
-          `<button type="button" class="chip ${state.activeTagFilter === tag ? "is-active" : ""}" data-action="filter-dhikr-tag" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`
-      )
-      .join("")}
-      </div>
-
-      <div class="library-list" style="margin-top:10px;">
-        ${filteredDhikr
-      .map((item) => {
-        const selected = item.id === active.id;
-        const sourceLabel = item.source?.grading || item.source?.collection || "Authentic";
-        return `
-              <button type="button" class="dhikr-item-card ${selected ? "is-selected" : ""}" data-action="select-dhikr" data-dhikr-id="${escapeHtml(item.id)}">
-                <div class="section-row" style="width:100%;">
-                  <span style="font-weight:700;font-size:0.88rem;color:var(--primary);">${escapeHtml(item.transliteration)}</span>
-                  <span class="dhikr-library-actions">
-                    <span class="dhikr-meta-badge">${escapeHtml(sourceLabel)}</span>
-                    <span class="dhikr-select-pill">${selected ? "Active" : "Start"}</span>
-                  </span>
-                </div>
-                <div class="arabic-text dhikr-library-arabic" dir="rtl" lang="ar">${escapeHtml(item.arabic)}</div>
-                <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.42;">${escapeHtml(item.translation)}</div>
-              </button>
-            `;
-      })
-      .join("")}
-      </div>
-    </section>
   `;
+}
+
+function normalizeArabicForSearch(text) {
+  return String(text || "")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+    .toLowerCase();
+}
+
+export function renderDhikrDrawerList(data, state) {
+  const allDhikr = getOrderedDhikr(data);
+  const rawQuery = (state.dhikrSearchQuery || "").trim();
+  const qLower = rawQuery.toLowerCase();
+  const qArabic = normalizeArabicForSearch(rawQuery);
+  const activeId =
+    state.activeTab === "reflection"
+      ? state.activeReflectionDhikrId || state.activeDhikrId
+      : state.activeDhikrId;
+
+  const filteredDhikr = allDhikr.filter((d) => {
+    const catOk =
+      state.activeCategoryFilter === "all" || (d.categoryIds || []).includes(state.activeCategoryFilter);
+    const tagOk = state.activeTagFilter === "all" || (d.tags || []).includes(state.activeTagFilter);
+    if (!catOk || !tagOk) return false;
+    if (!rawQuery) return true;
+    const textHaystack = [
+      d.id,
+      d.transliteration,
+      d.translation,
+      d.briefNote,
+      d.source?.collection,
+      ...(d.tags || []),
+      ...(d.categoryIds || [])
+    ]
+      .join(" ")
+      .toLowerCase();
+    if (textHaystack.includes(qLower)) return true;
+    return normalizeArabicForSearch(d.arabic).includes(qArabic);
+  });
+
+  const html = filteredDhikr.length
+    ? filteredDhikr
+        .map((item) => {
+          const selected = item.id === activeId;
+          const sourceLabel = item.source?.grading || item.source?.collection || "Authentic";
+          return `
+            <button type="button" class="dhikr-item-card ${selected ? "is-selected" : ""}" data-action="select-dhikr" data-dhikr-id="${escapeHtml(item.id)}">
+              <div class="section-row" style="width:100%;">
+                <span style="font-weight:700;font-size:0.88rem;color:var(--primary);">${escapeHtml(item.transliteration)}</span>
+                <span class="dhikr-library-actions">
+                  <span class="dhikr-meta-badge">${escapeHtml(sourceLabel)}</span>
+                  <span class="dhikr-select-pill">${selected ? "Active" : "Select"}</span>
+                </span>
+              </div>
+              <div class="arabic-text dhikr-library-arabic" dir="rtl" lang="ar">${escapeHtml(item.arabic)}</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.42;">${escapeHtml(item.translation)}</div>
+            </button>
+          `;
+        })
+        .join("")
+    : `<div class="card" style="text-align:center;color:var(--text-muted);font-size:0.86rem;">No matching dhikr found. Try clearing search or filters.</div>`;
+
+  return { count: filteredDhikr.length, total: allDhikr.length, html };
+}
+
+export function renderDhikrDrawer(data, state) {
+  const allDhikr = getOrderedDhikr(data);
+  const allTags = Array.from(new Set(allDhikr.flatMap((d) => d.tags || []))).sort();
+  const categories = data?.dhikrData?.categories || [];
+  const list = renderDhikrDrawerList(data, state);
+
+  return {
+    count: list.count,
+    total: list.total,
+    html: `
+      <div class="drawer-controls" id="dhikrLibrarySection" aria-label="Dhikr Library filters">
+        <div class="search-bar drawer-search-bar">
+          <span aria-hidden="true">&#128269;</span>
+          <input type="search" id="dhikrDrawerSearchInput" value="${escapeHtml(state.dhikrSearchQuery || "")}" placeholder="Search Arabic, transliteration, meaning…" aria-label="Search dhikr library" />
+        </div>
+
+        <div class="drawer-filter-grid">
+          <label class="drawer-filter-field">
+            <span class="section-label">Category</span>
+            <select id="dhikrCategorySelect" class="drawer-select" aria-label="Filter dhikr by category">
+              <option value="all" ${state.activeCategoryFilter === "all" ? "selected" : ""}>All categories</option>
+              ${categories
+                .map(
+                  (cat) =>
+                    `<option value="${escapeHtml(cat.id)}" ${state.activeCategoryFilter === cat.id ? "selected" : ""}>${escapeHtml(cat.label)}</option>`
+                )
+                .join("")}
+            </select>
+          </label>
+
+          <label class="drawer-filter-field">
+            <span class="section-label">Tag</span>
+            <select id="dhikrTagSelect" class="drawer-select" aria-label="Filter dhikr by tag">
+              <option value="all" ${state.activeTagFilter === "all" ? "selected" : ""}>All tags</option>
+              ${allTags
+                .map(
+                  (tag) =>
+                    `<option value="${escapeHtml(tag)}" ${state.activeTagFilter === tag ? "selected" : ""}>#${escapeHtml(tag)}</option>`
+                )
+                .join("")}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="library-list" id="dhikrDrawerList">
+        ${list.html}
+      </div>
+    `
+  };
 }
 
 export function renderGameModeView(data, state) {
@@ -547,21 +604,6 @@ export function renderReflectionView(data, state) {
 
   return `
     <div class="reflection-workspace">
-      <section class="card reflection-picker-bar" aria-label="Choose dhikr for reflection">
-        <div class="section-row" style="margin-bottom:4px;">
-          <h2 style="margin:0;font-size:0.9rem;">Guided Reflection</h2>
-          <span class="section-label">${isUnlimited ? `${count} &infin;` : `${pct}%`}${showStageIndicator ? ` &middot; Stage ${activeStageIdx + 1}/${Math.max(1, sessionLen)}` : ""}</span>
-        </div>
-        <div class="chip-scroll" aria-label="Select dhikr to reflect upon">
-          ${allDhikr
-      .map(
-        (d) =>
-          `<button type="button" class="chip ${d.id === selectedDhikr.id ? "is-active" : ""}" style="min-height:32px;padding:4px 10px;font-size:0.74rem;" data-action="select-reflection-dhikr" data-dhikr-id="${escapeHtml(d.id)}">${escapeHtml(d.transliteration)}</button>`
-      )
-      .join("")}
-        </div>
-      </section>
-
       <section class="card reflection-arabic-box ${isLongDhikr ? "is-long-dhikr" : ""} ${isDhikrExpanded ? "is-expanded" : ""}" id="reflectionArabicBox" aria-label="Selected dhikr text">
         <div class="reflection-arabic-scroll" id="reflectionArabicScroll">
           <p class="arabic-text" dir="rtl" lang="ar">${escapeHtml(selectedDhikr.arabic)}</p>

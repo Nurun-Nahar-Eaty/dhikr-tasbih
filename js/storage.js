@@ -9,6 +9,7 @@ export const DEFAULT_STATE = {
   activeBeadId: "olive-wood",
   activeCategoryFilter: "all",
   activeTagFilter: "all",
+  dhikrSearchQuery: "",
   translitExpanded: true,
   translationExpanded: true,
   countsByDhikr: {},

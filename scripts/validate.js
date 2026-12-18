@@ -5,8 +5,10 @@ import { fileURLToPath } from "node:url";
 import { renderGameSceneSVG, renderNameMotifSVG, renderReflectionVisualSVG } from "../js/svg-scenes.js";
 import { renderBeadRailSVG, renderBeadSwatchSVG } from "../js/tasbih-beads.js";
 import {
+  renderDhikrDrawer,
   renderDhikrView,
   renderGameModeView,
+  renderHomeView,
   renderNameDetailModal,
   renderNamesView,
   renderProfileView,
@@ -100,11 +102,12 @@ for (const mode of parsed["data/game-modes.json"].gameModes) {
   }
 }
 
-// 5. Verify all 6 bead styles & divider rendering
+// 5. Verify all 6 bead styles, inverted downward curve, & divider rendering
 for (const bead of beadsCfg.beadStyles) {
   const rail = renderBeadRailSVG(bead, 33, 33);
   const swatch = renderBeadSwatchSVG(bead);
   assert.ok(rail.includes("<svg") && swatch.includes("<svg"), `Invalid bead SVG for ${bead.id}`);
+  assert.ok(rail.includes('d="M 10 24 Q 180 68 350 24"'), `Expected inverted downward curve for ${bead.id}`);
 }
 
 // 6. Verify all 99 names render motifs cleanly
@@ -165,7 +168,19 @@ const dhikrHtml = renderDhikrView(mockData, mockState);
 assert.ok(dhikrHtml.includes("tasbih-stage"));
 assert.ok(!dhikrHtml.includes("Olive Wood"), "Counter must not show bead material label");
 assert.ok(dhikrHtml.includes("dhikrPrevBtn") && dhikrHtml.includes("dhikrNextBtn"), "Counter needs prev/next arrows");
-assert.ok(dhikrHtml.includes("bead-counter-row"), "Bead rail and counter tap pad must share same row");
+assert.ok(dhikrHtml.includes("bead-counter-row"), "Bead rail and counter tap pad must remain grouped");
+assert.ok(!dhikrHtml.includes("dhikrLibrarySection"), "Dhikr Library must live in side drawer, not main Dhikr view");
+
+const drawerAll = renderDhikrDrawer(mockData, mockState);
+assert.ok(drawerAll.count === dhikrList.length, "Drawer must include all dhikr items by default");
+assert.ok(
+  drawerAll.html.includes("dhikrDrawerSearchInput") &&
+    drawerAll.html.includes("dhikrCategorySelect") &&
+    drawerAll.html.includes("dhikrTagSelect"),
+  "Drawer must include search input and category/tag dropdowns"
+);
+const drawerSearch = renderDhikrDrawer(mockData, { ...mockState, dhikrSearchQuery: "سبحان" });
+assert.ok(drawerSearch.count >= 1 && drawerSearch.count < dhikrList.length, "Drawer Arabic search must filter dhikr items");
 const focusCardHtml = dhikrHtml.match(/<article class="card dhikr-focus-card">[\s\S]*?<\/article>/)?.[0] || "";
 assert.ok(focusCardHtml && !focusCardHtml.includes("dhikr-meta-badge"), "Counter card must not show timing/category pill");
 assert.ok(
@@ -194,10 +209,15 @@ for (let i = 1; i < dhikrList.length; i++) {
   );
 }
 
-// Verify minimal header (no profile or motion controls in header)
+// Verify header hamburger button & drawer overlay (no profile or motion controls in header)
 const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 const headerBlock = indexHtml.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
-assert.ok(!headerBlock.includes("profileNavBtn") && !headerBlock.includes("motionToggleBtn"), "Header must only show app name and logo");
+assert.ok(!headerBlock.includes("profileNavBtn") && !headerBlock.includes("motionToggleBtn"), "Header must only show hamburger menu and brand button");
+assert.ok(
+  headerBlock.includes("libraryMenuBtn") && headerBlock.indexOf("libraryMenuBtn") < headerBlock.indexOf("brand-btn"),
+  "Header must have hamburger menu button on the left side"
+);
+assert.ok(indexHtml.includes("dhikrDrawerOverlay") && indexHtml.includes("dhikrDrawer"), "Side drawer markup must exist in index.html");
 
 const gameHtml = renderGameModeView(mockData, mockState);
 assert.ok(gameHtml.includes("scene-shell"));
@@ -208,10 +228,11 @@ assert.ok(
   "Game Mode must place full transliteration below meaning"
 );
 
-// Verify every single dhikr renders a valid Reflection tab + side-mounted counter + visual SVG
+// Verify every single dhikr renders a valid Reflection tab + side-mounted counter + visual SVG (without Guided Reflection picker section)
 for (const d of dhikrList) {
   const s = { ...mockState, activeReflectionDhikrId: d.id };
   const reflHtml = renderReflectionView(mockData, s);
+  assert.ok(!reflHtml.includes("reflection-picker-bar") && !reflHtml.includes("Guided Reflection"), "Guided Reflection section must be removed from Reflection view");
   assert.ok(reflHtml.includes("reflection-split") && reflHtml.includes("reflection-counter-sidebar"));
   assert.ok(reflHtml.includes("reflection-card") && reflHtml.includes("reflection-visual-frame"));
   assert.ok(renderReflectionVisualSVG(reflectionById.get(d.visuals.reflectionTrackId), 10, 33).includes("<svg"));
