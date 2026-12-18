@@ -36,10 +36,13 @@ export function renderBeadRailSVG(beadStyle, count, target) {
 
   const c = style.colors;
   const dividerEvery = style.dividerEvery || 33;
-  const slots = 11;
-  const centerIndex = 5;
+  const slots = 13;
+  const centerIndex = 6;
   const beadsMarkup = [];
   const isAtMilestone = count > 0 && (count % 33 === 0 || count === 100 || (target > 0 && count === target));
+  const width = 460;
+  const startY = 16;
+  const ctrlY = 52;
 
   for (let i = 0; i < slots; i++) {
     const offset = i - centerIndex;
@@ -47,14 +50,14 @@ export function renderBeadRailSVG(beadStyle, count, target) {
     if (beadNum < 0) continue;
 
     const t = i / (slots - 1);
-    const cx = 18 + t * 324;
-    const norm = (t - 0.5) * 2;
-    const cy = 24 + (1 - norm * norm) * 22;
-    const scale = 1 - Math.abs(offset) * 0.072;
+    const cx = 18 + t * 424;
+    const u = cx / width;
+    const cy = (1 - u) * (1 - u) * startY + 2 * (1 - u) * u * ctrlY + u * u * startY;
+    const scale = 1 - Math.abs(offset) * 0.056;
     const isImam = beadNum > 0 && beadNum % dividerEvery === 0;
     const isTarget = target > 0 && beadNum === target;
-    const radius = (isImam || isTarget ? 15.8 : 13.4) * scale;
-    const opacity = beadNum > count ? 0.34 : Math.max(0.55, 1 - Math.abs(offset) * 0.08);
+    const radius = (isImam || isTarget ? 13.8 : 11.8) * scale;
+    const opacity = beadNum > count ? 0.34 : Math.max(0.55, 1 - Math.abs(offset) * 0.068);
     const isActive = offset === 0;
 
     beadsMarkup.push(
@@ -65,7 +68,7 @@ export function renderBeadRailSVG(beadStyle, count, target) {
   }
 
   return `
-    <svg class="bead-rail-svg" viewBox="0 0 360 76" role="img" aria-label="Tasbih bead strand at count ${count}">
+    <svg class="bead-rail-svg" viewBox="0 0 460 56" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tasbih bead strand at count ${count}">
       <defs>
         <radialGradient id="beadGrad" cx="35%" cy="30%" r="72%">
           <stop offset="0%" stop-color="${c.highlight}" />
@@ -78,11 +81,11 @@ export function renderBeadRailSVG(beadStyle, count, target) {
           <stop offset="100%" stop-color="${c.shadow}" />
         </radialGradient>
       </defs>
-      <path d="M 10 24 Q 180 68 350 24" fill="none" stroke="${c.highlight}" stroke-opacity="0.28" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 4 16 Q 230 52 456 16" fill="none" stroke="${c.highlight}" stroke-opacity="0.32" stroke-width="2.6" stroke-linecap="round" />
       <g class="bead-track-slider" data-bead-slider="true">
         ${beadsMarkup.join("")}
       </g>
-      <circle cx="180" cy="72" r="3" fill="${isAtMilestone ? "#F0C66E" : c.highlight}" opacity="${isAtMilestone ? "0.95" : "0.6"}" />
+      <circle cx="230" cy="54" r="2.6" fill="${isAtMilestone ? "#F0C66E" : c.highlight}" opacity="${isAtMilestone ? "0.95" : "0.62"}" />
     </svg>
   `;
 }
@@ -91,7 +94,7 @@ export function animateBeadStep(railEl, direction = 1, reduceMotion = false) {
   if (!railEl || reduceMotion) return;
   const slider = railEl.querySelector("[data-bead-slider]");
   if (!slider || typeof slider.animate !== "function") return;
-  const shift = direction >= 0 ? 30 : -30;
+  const shift = direction >= 0 ? 35 : -35;
   try {
     slider.animate(
       [

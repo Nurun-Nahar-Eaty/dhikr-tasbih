@@ -374,6 +374,10 @@ function renderCurrentTab(preserveFocus = false) {
 
   els.viewContainer.innerHTML = html;
 
+  if (app.state.activeTab === "dhikr") {
+    syncDhikrFocusCardDefaults();
+  }
+
   if (app.state.activeTab === "reflection") {
     requestAnimationFrame(updateReflectionDhikrOverflow);
   }
@@ -401,7 +405,39 @@ function renderCurrentTab(preserveFocus = false) {
   }
 }
 
-function updateDhikrCounterInPlace(dhikrObj, count, target, direction = 1) {
+function measureArabicRenderedLines(arabicEl) {
+  if (!arabicEl) return 1;
+  const cs = window.getComputedStyle(arabicEl);
+  let lh = parseFloat(cs.lineHeight);
+  if (!Number.isFinite(lh) || lh <= 0) {
+    const fs = parseFloat(cs.fontSize) || 28;
+    lh = fs * 2.05;
+  }
+  const padTop = parseFloat(cs.paddingTop) || 0;
+  const padBottom = parseFloat(cs.paddingBottom) || 0;
+  const contentH = Math.max(0, arabicEl.getBoundingClientRect().height - padTop - padBottom);
+  if (contentH <= 0) return 1;
+  return contentH / lh;
+}
+
+function syncDhikrFocusCardDefaults() {
+  if (app.state.activeTab !== "dhikr") return;
+  const arabicEl = document.querySelector(".dhikr-focus-card .dhikr-arabic-stage");
+  if (!arabicEl) return;
+  const shouldExpandByDefault = measureArabicRenderedLines(arabicEl) <= 2.35;
+
+  for (const id of ["dhikrTranslitDetails", "dhikrTranslationDetails"]) {
+    const detailsEl = document.getElementById(id);
+    if (!detailsEl) continue;
+    if (detailsEl.dataset.hasOverride === "true") continue;
+    if (detailsEl.open !== shouldExpandByDefault) {
+      detailsEl.dataset.syncingOpen = "1";
+      detailsEl.open = shouldExpandByDefault;
+    }
+  }
+}
+
+function updateDhikrCounterInPlace(dhikrObj, count, target, direction = 1, { skipRailAnimation = false } = {}) {
   const railEl = document.getElementById("dhikrBeadRail");
   const countEl = document.getElementById("dhikrCountNum");
   const targetEl = document.getElementById("dhikrCountTarget");
@@ -422,8 +458,12 @@ function updateDhikrCounterInPlace(dhikrObj, count, target, direction = 1) {
   const isAtMilestone = count > 0 && (count % 33 === 0 || count === 100 || count === target);
 
   railEl.classList.toggle("is-milestone", isAtMilestone);
+  railEl.setAttribute("aria-valuemax", String(target));
+  railEl.setAttribute("aria-valuenow", String(count));
   railEl.innerHTML = renderBeadRailSVG(beadStyle, count, target);
-  animateBeadStep(railEl, direction, isEffectiveReduceMotion());
+  if (!skipRailAnimation) {
+    animateBeadStep(railEl, direction, isEffectiveReduceMotion());
+  }
 
   countEl.textContent = String(count);
   if (targetEl) targetEl.textContent = `of ${target}`;
@@ -437,6 +477,33 @@ function updateDhikrCounterInPlace(dhikrObj, count, target, direction = 1) {
   }
   if (undoBtn) undoBtn.disabled = count <= 0;
   if (resetBtn) resetBtn.disabled = count <= 0;
+}
+
+function stepDhikrCounter(dhikrId, delta, { skipRailAnimation = false } = {}) {
+  if (!dhikrId || !delta || !app.data) return false;
+  const dhikrObj = app.data.dhikrData.dhikr.find((d) => d.id === dhikrId);
+  const curr = app.state.countsByDhikr[dhikrId] || 0;
+  const target = app.state.targetsByDhikr[dhikrId] ?? dhikrObj?.defaultTarget ?? 33;
+
+  if (delta > 0) {
+    const next = curr + 1;
+    app.state.countsByDhikr[dhikrId] = next;
+    app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
+    handleCountFeedback(next, target);
+    saveLocalState(app.state);
+    updateDhikrCounterInPlace(dhikrObj, next, target, 1, { skipRailAnimation });
+    return true;
+  }
+
+  if (delta < 0 && curr > 0) {
+    const next = curr - 1;
+    app.state.countsByDhikr[dhikrId] = next;
+    saveLocalState(app.state);
+    updateDhikrCounterInPlace(dhikrObj, next, target, -1, { skipRailAnimation });
+    return true;
+  }
+
+  return false;
 }
 
 function handleCountFeedback(newCount, target) {
@@ -513,29 +580,12 @@ async function handleAction(el) {
     }
 
     case "increment-dhikr": {
-      const id = el.dataset.dhikrId;
-      const next = (app.state.countsByDhikr[id] || 0) + 1;
-      const dhikrObj = app.data.dhikrData.dhikr.find((d) => d.id === id);
-      const target = app.state.targetsByDhikr[id] ?? dhikrObj?.defaultTarget ?? 33;
-      app.state.countsByDhikr[id] = next;
-      app.state.totalRemembrances = (app.state.totalRemembrances || 0) + 1;
-      handleCountFeedback(next, target);
-      saveLocalState(app.state);
-      updateDhikrCounterInPlace(dhikrObj, next, target, 1);
+      stepDhikrCounter(el.dataset.dhikrId, 1);
       break;
     }
 
     case "undo-dhikr": {
-      const id = el.dataset.dhikrId;
-      const curr = app.state.countsByDhikr[id] || 0;
-      if (curr > 0) {
-        const next = curr - 1;
-        const dhikrObj = app.data.dhikrData.dhikr.find((d) => d.id === id);
-        const target = app.state.targetsByDhikr[id] ?? dhikrObj?.defaultTarget ?? 33;
-        app.state.countsByDhikr[id] = next;
-        saveLocalState(app.state);
-        updateDhikrCounterInPlace(dhikrObj, next, target, -1);
-      }
+      stepDhikrCounter(el.dataset.dhikrId, -1);
       break;
     }
 
@@ -768,6 +818,22 @@ async function handleAction(el) {
       app.state.reflectionDhikrExpanded = false;
       startReflectionSession(app.state.activeReflectionDhikrId);
       persistAndRender(false);
+      break;
+    }
+
+    case "prev-reflection":
+    case "next-reflection": {
+      const ordered = getOrderedDhikr(app.data);
+      if (ordered.length === 0) break;
+      const activeId = app.state.activeReflectionDhikrId || app.state.activeDhikrId || ordered[0].id;
+      const idx = ordered.findIndex((d) => d.id === activeId);
+      const currIdx = idx >= 0 ? idx : 0;
+      const step = action === "next-reflection" ? 1 : -1;
+      const nextIdx = (currIdx + step + ordered.length) % ordered.length;
+      app.state.activeReflectionDhikrId = ordered[nextIdx].id;
+      app.state.reflectionDhikrExpanded = false;
+      startReflectionSession(app.state.activeReflectionDhikrId);
+      persistAndRender(true);
       break;
     }
 
@@ -1159,6 +1225,99 @@ function bindEvents() {
     }
   });
 
+  let beadDrag = null;
+
+  const getBeadStepPx = (railEl) => {
+    const w = railEl?.getBoundingClientRect().width || 390;
+    return Math.max(24, Math.min(42, w / 12));
+  };
+
+  const setBeadSliderTransform = (railEl, px, animate = false) => {
+    const slider = railEl?.querySelector("[data-bead-slider]");
+    if (!slider) return;
+    slider.style.transition = animate ? "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    slider.style.transform = `translateX(${px.toFixed(1)}px)`;
+  };
+
+  document.addEventListener("pointerdown", (evt) => {
+    const railEl = evt.target.closest("#dhikrBeadRail");
+    if (!railEl) return;
+    if (evt.pointerType === "mouse" && evt.button !== 0) return;
+    const dhikrId = railEl.dataset.dhikrId || app.state.activeDhikrId;
+    try {
+      railEl.setPointerCapture(evt.pointerId);
+    } catch {
+      // Ignore synthetic pointer events without active capture
+    }
+    beadDrag = {
+      pointerId: evt.pointerId,
+      railEl,
+      dhikrId,
+      anchorX: evt.clientX,
+      startX: evt.clientX,
+      startY: evt.clientY,
+      didStep: false,
+      stepPx: getBeadStepPx(railEl)
+    };
+    railEl.classList.add("is-dragging");
+  });
+
+  window.addEventListener("pointermove", (evt) => {
+    if (!beadDrag || evt.pointerId !== beadDrag.pointerId) return;
+    const railEl = document.getElementById("dhikrBeadRail") || beadDrag.railEl;
+    let dx = evt.clientX - beadDrag.anchorX;
+
+    while (dx <= -beadDrag.stepPx) {
+      stepDhikrCounter(beadDrag.dhikrId, 1, { skipRailAnimation: true });
+      beadDrag.anchorX -= beadDrag.stepPx;
+      beadDrag.didStep = true;
+      dx = evt.clientX - beadDrag.anchorX;
+    }
+
+    while (dx >= beadDrag.stepPx) {
+      const currCount = app.state.countsByDhikr[beadDrag.dhikrId] || 0;
+      if (currCount <= 0) break;
+      stepDhikrCounter(beadDrag.dhikrId, -1, { skipRailAnimation: true });
+      beadDrag.anchorX += beadDrag.stepPx;
+      beadDrag.didStep = true;
+      dx = evt.clientX - beadDrag.anchorX;
+    }
+
+    const currCount = app.state.countsByDhikr[beadDrag.dhikrId] || 0;
+    const clampedDx =
+      currCount === 0 && dx > 0
+        ? Math.min(14, dx * 0.28)
+        : Math.max(-beadDrag.stepPx * 0.9, Math.min(beadDrag.stepPx * 0.9, dx));
+    setBeadSliderTransform(railEl, clampedDx, false);
+  });
+
+  const endBeadDrag = (evt) => {
+    if (!beadDrag || evt.pointerId !== beadDrag.pointerId) return;
+    const railEl = document.getElementById("dhikrBeadRail") || beadDrag.railEl;
+    railEl?.classList.remove("is-dragging");
+    try {
+      railEl?.releasePointerCapture(evt.pointerId);
+    } catch {
+      // Ignore if pointer capture already released
+    }
+
+    const totalDx = evt.clientX - beadDrag.startX;
+    const totalDy = evt.clientY - beadDrag.startY;
+    if (!beadDrag.didStep && Math.abs(totalDx) >= 18 && Math.abs(totalDx) > Math.abs(totalDy)) {
+      if (totalDx < 0) {
+        stepDhikrCounter(beadDrag.dhikrId, 1);
+      } else {
+        stepDhikrCounter(beadDrag.dhikrId, -1);
+      }
+    } else {
+      setBeadSliderTransform(railEl, 0, !isEffectiveReduceMotion());
+    }
+    beadDrag = null;
+  };
+
+  window.addEventListener("pointerup", endBeadDrag);
+  window.addEventListener("pointercancel", endBeadDrag);
+
   document.addEventListener("keydown", (evt) => {
     if (evt.key === "Escape") {
       if (!els.modalOverlay.classList.contains("hidden")) {
@@ -1173,6 +1332,16 @@ function bindEvents() {
     if ((evt.key === "Enter" || evt.key === " ") && evt.target.matches(".name-card[data-action]")) {
       evt.preventDefault();
       handleAction(evt.target);
+    }
+    if (evt.target.id === "dhikrBeadRail") {
+      const dhikrId = evt.target.dataset.dhikrId || app.state.activeDhikrId;
+      if (evt.key === "ArrowLeft" || evt.key === " ") {
+        evt.preventDefault();
+        stepDhikrCounter(dhikrId, 1);
+      } else if (evt.key === "ArrowRight") {
+        evt.preventDefault();
+        stepDhikrCounter(dhikrId, -1);
+      }
     }
   });
 
@@ -1205,11 +1374,20 @@ function bindEvents() {
     (evt) => {
       const target = evt.target;
       if (!(target instanceof HTMLDetailsElement)) return;
+      if (target.dataset.syncingOpen === "1") {
+        delete target.dataset.syncingOpen;
+        return;
+      }
+      const dhikrId = target.dataset.dhikrId || app.state.activeDhikrId;
       if (target.id === "dhikrTranslitDetails") {
-        app.state.translitExpanded = target.open;
+        app.state.translitOverridesByDhikr = app.state.translitOverridesByDhikr || {};
+        app.state.translitOverridesByDhikr[dhikrId] = target.open;
+        target.dataset.hasOverride = "true";
         saveLocalState(app.state);
       } else if (target.id === "dhikrTranslationDetails") {
-        app.state.translationExpanded = target.open;
+        app.state.translationOverridesByDhikr = app.state.translationOverridesByDhikr || {};
+        app.state.translationOverridesByDhikr[dhikrId] = target.open;
+        target.dataset.hasOverride = "true";
         saveLocalState(app.state);
       }
     },
@@ -1320,7 +1498,13 @@ async function init() {
       reflectionData
     };
     applyPreferencesToDOM();
-    window.addEventListener("resize", updateReflectionDhikrOverflow, { passive: true });
+    window.addEventListener("resize", () => {
+      updateReflectionDhikrOverflow();
+      syncDhikrFocusCardDefaults();
+    }, { passive: true });
+    document.fonts?.ready?.then(() => {
+      if (app.state.activeTab === "dhikr") syncDhikrFocusCardDefaults();
+    });
 
     document.addEventListener("keydown", (evt) => {
       if (!app.activeModalNameId || els.modalOverlay.classList.contains("hidden")) return;

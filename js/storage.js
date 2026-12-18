@@ -12,6 +12,8 @@ export const DEFAULT_STATE = {
   dhikrSearchQuery: "",
   translitExpanded: true,
   translationExpanded: true,
+  translitOverridesByDhikr: {},
+  translationOverridesByDhikr: {},
   countsByDhikr: {},
   targetsByDhikr: {},
   gameCounts: {},

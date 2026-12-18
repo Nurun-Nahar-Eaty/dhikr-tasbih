@@ -107,7 +107,7 @@ for (const bead of beadsCfg.beadStyles) {
   const rail = renderBeadRailSVG(bead, 33, 33);
   const swatch = renderBeadSwatchSVG(bead);
   assert.ok(rail.includes("<svg") && swatch.includes("<svg"), `Invalid bead SVG for ${bead.id}`);
-  assert.ok(rail.includes('d="M 10 24 Q 180 68 350 24"'), `Expected inverted downward curve for ${bead.id}`);
+  assert.ok(rail.includes('d="M 4 16 Q 230 52 456 16"'), `Expected full-width inverted downward curve for ${bead.id}`);
 }
 
 // 6. Verify all 99 names render motifs cleanly
@@ -184,22 +184,41 @@ assert.ok(drawerSearch.count >= 1 && drawerSearch.count < dhikrList.length, "Dra
 const focusCardHtml = dhikrHtml.match(/<article class="card dhikr-focus-card">[\s\S]*?<\/article>/)?.[0] || "";
 assert.ok(focusCardHtml && !focusCardHtml.includes("dhikr-meta-badge"), "Counter card must not show timing/category pill");
 assert.ok(
-  dhikrHtml.includes('id="dhikrTranslitDetails" open') && dhikrHtml.includes('id="dhikrTranslationDetails" open'),
-  "Transliteration and Translation must be separate <details> expanded by default"
+  dhikrHtml.includes('id="dhikrTranslitDetails"') &&
+    dhikrHtml.includes('id="dhikrTranslationDetails"') &&
+    dhikrHtml.includes("dhikr-toggle-arrow") &&
+    dhikrHtml.includes("dhikr-toggle-label"),
+  "Transliteration and Translation must be separate <details> with directional arrow and closed label"
+);
+assert.ok(
+  /id="dhikrTranslitDetails"[^>]*\bopen\b/.test(dhikrHtml) &&
+    /id="dhikrTranslationDetails"[^>]*\bopen\b/.test(dhikrHtml),
+  "Short dhikr must default transliteration and translation to expanded"
 );
 assert.ok(dhikrHtml.includes('id="dhikrSourceDetails">'), "Context & Source must be separate collapsed <details>");
 
-const collapsedDhikrHtml = renderDhikrView(mockData, {
+const longDhikrHtml = renderDhikrView(mockData, {
   ...mockState,
-  translitExpanded: false,
-  translationExpanded: false,
+  activeDhikrId: "sayyid-al-istighfar"
+});
+assert.ok(
+  !/id="dhikrTranslitDetails"[^>]*\bopen\b/.test(longDhikrHtml) &&
+    !/id="dhikrTranslationDetails"[^>]*\bopen\b/.test(longDhikrHtml),
+  "Long dhikr must default transliteration and translation to collapsed"
+);
+
+const overriddenDhikrHtml = renderDhikrView(mockData, {
+  ...mockState,
+  translitOverridesByDhikr: { "tasbih-subhanallah": false },
+  translationOverridesByDhikr: { "tasbih-subhanallah": false },
   targetsByDhikr: { "tasbih-subhanallah": 77 }
 });
 assert.ok(
-  collapsedDhikrHtml.includes('id="dhikrTranslitDetails" >') && collapsedDhikrHtml.includes('id="dhikrTranslationDetails" >'),
-  "Transliteration/translation must support collapsing independently"
+  !/id="dhikrTranslitDetails"[^>]*\bopen\b/.test(overriddenDhikrHtml) &&
+    !/id="dhikrTranslationDetails"[^>]*\bopen\b/.test(overriddenDhikrHtml),
+  "Transliteration/translation overrides must support collapsing per dhikr"
 );
-assert.ok(collapsedDhikrHtml.includes("is-custom-active") && collapsedDhikrHtml.includes("Custom (77)"), "Custom target chip must highlight active custom count");
+assert.ok(overriddenDhikrHtml.includes("is-custom-active") && overriddenDhikrHtml.includes("Custom (77)"), "Custom target chip must highlight active custom count");
 
 // Verify dhikr.json shortest-first ordering
 for (let i = 1; i < dhikrList.length; i++) {
@@ -214,8 +233,8 @@ const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 const headerBlock = indexHtml.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
 assert.ok(!headerBlock.includes("profileNavBtn") && !headerBlock.includes("motionToggleBtn"), "Header must only show hamburger menu and brand button");
 assert.ok(
-  headerBlock.includes("libraryMenuBtn") && headerBlock.indexOf("libraryMenuBtn") < headerBlock.indexOf("brand-btn"),
-  "Header must have hamburger menu button on the left side"
+  headerBlock.includes("libraryMenuBtn") && headerBlock.indexOf("brand-btn") < headerBlock.indexOf("libraryMenuBtn"),
+  "Header must have hamburger menu button on the right side"
 );
 assert.ok(indexHtml.includes("dhikrDrawerOverlay") && indexHtml.includes("dhikrDrawer"), "Side drawer markup must exist in index.html");
 
@@ -233,6 +252,7 @@ for (const d of dhikrList) {
   const s = { ...mockState, activeReflectionDhikrId: d.id };
   const reflHtml = renderReflectionView(mockData, s);
   assert.ok(!reflHtml.includes("reflection-picker-bar") && !reflHtml.includes("Guided Reflection"), "Guided Reflection section must be removed from Reflection view");
+  assert.ok(reflHtml.includes("reflectionPrevBtn") && reflHtml.includes("reflectionNextBtn") && reflHtml.includes("reflectionIndexPill"), "Reflection view must include nav arrows");
   assert.ok(reflHtml.includes("reflection-split") && reflHtml.includes("reflection-counter-sidebar"));
   assert.ok(reflHtml.includes("reflection-card") && reflHtml.includes("reflection-visual-frame"));
   assert.ok(renderReflectionVisualSVG(reflectionById.get(d.visuals.reflectionTrackId), 10, 33).includes("<svg"));

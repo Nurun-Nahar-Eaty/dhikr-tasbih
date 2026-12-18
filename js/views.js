@@ -138,6 +138,13 @@ export function renderHomeView(data, state) {
   `;
 }
 
+const ARABIC_DIACRITICS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+
+export function isShortDhikrHeuristic(arabicText) {
+  const cleanLen = String(arabicText || "").replace(ARABIC_DIACRITICS_RE, "").trim().length;
+  return cleanLen <= 55;
+}
+
 export function renderDhikrView(data, state) {
   const allDhikr = getOrderedDhikr(data);
   const active = getActiveDhikr(data, state);
@@ -148,8 +155,13 @@ export function renderDhikrView(data, state) {
   const beadStyle =
     data.beadsData.beadStyles.find((b) => b.id === state.activeBeadId) || data.beadsData.beadStyles[0];
   const isAtMilestone = count > 0 && (count % 33 === 0 || count === 100 || count === target);
-  const translitOpen = state.translitExpanded !== false;
-  const translationOpen = state.translationExpanded !== false;
+  const defaultExpanded = isShortDhikrHeuristic(active.arabic);
+  const translitOverride = state.translitOverridesByDhikr?.[active.id];
+  const translationOverride = state.translationOverridesByDhikr?.[active.id];
+  const hasTranslitOverride = typeof translitOverride === "boolean";
+  const hasTranslationOverride = typeof translationOverride === "boolean";
+  const translitOpen = hasTranslitOverride ? translitOverride : defaultExpanded;
+  const translationOpen = hasTranslationOverride ? translationOverride : defaultExpanded;
 
   const presetTargets = Array.from(
     new Set([...(active.allowedTargets || []), 33, 100].filter((n) => Number.isFinite(n) && n > 0))
@@ -188,30 +200,24 @@ export function renderDhikrView(data, state) {
 
         <div class="dhikr-toggles-stack">
           ${state.settings.showTransliteration
-      ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslitDetails" ${translitOpen ? "open" : ""}>
+      ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslitDetails" data-dhikr-id="${escapeHtml(active.id)}" data-has-override="${hasTranslitOverride}" ${translitOpen ? "open" : ""}>
                   <summary class="dhikr-details-summary dhikr-icon-summary" aria-label="Toggle transliteration" title="Toggle transliteration">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 8h8" />
-                      <path d="M9 5v3c0 4.5-2 7-5 9" />
-                      <path d="M6 12c1.5 2 3.5 3.5 6 4.5" />
-                      <path d="M14 19l4-10 4 10" />
-                      <path d="M15.2 16h5.6" />
+                    <svg class="dhikr-toggle-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
                     </svg>
+                    <span class="dhikr-toggle-label">transliteration</span>
                   </summary>
                   <p class="translit-text dhikr-toggle-body">${escapeHtml(active.transliteration)}</p>
                 </details>`
       : ""
     }
           ${state.settings.showTranslation
-      ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslationDetails" ${translationOpen ? "open" : ""}>
+      ? `<details class="dhikr-sub-details dhikr-inline-details" id="dhikrTranslationDetails" data-dhikr-id="${escapeHtml(active.id)}" data-has-override="${hasTranslationOverride}" ${translationOpen ? "open" : ""}>
                   <summary class="dhikr-details-summary dhikr-icon-summary" aria-label="Toggle translation" title="Toggle translation">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M3.6 9h16.8" />
-                      <path d="M3.6 15h16.8" />
-                      <path d="M12 3a13.5 13.5 0 0 0 0 18" />
-                      <path d="M12 3a13.5 13.5 0 0 1 0 18" />
+                    <svg class="dhikr-toggle-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
                     </svg>
+                    <span class="dhikr-toggle-label">translation</span>
                   </summary>
                   <p class="translation-text dhikr-toggle-body">${escapeHtml(active.translation)}</p>
                 </details>`
@@ -235,14 +241,14 @@ export function renderDhikrView(data, state) {
 
       <div class="thumb-zone-stack">
         <div class="bead-counter-row">
-          <div class="bead-rail-wrap ${isAtMilestone ? "is-milestone" : ""}" id="dhikrBeadRail">
+          <div class="bead-rail-wrap ${isAtMilestone ? "is-milestone" : ""}" id="dhikrBeadRail" data-dhikr-id="${escapeHtml(active.id)}" role="slider" tabindex="0" aria-label="Slide beads to count ${escapeHtml(active.transliteration)}" aria-valuemin="0" aria-valuemax="${target}" aria-valuenow="${count}">
             ${renderBeadRailSVG(beadStyle, count, target)}
           </div>
 
           <button type="button" class="thumb-pad thumb-pad-compact" id="dhikrTapPad" data-action="increment-dhikr" data-dhikr-id="${escapeHtml(active.id)}" aria-label="Tap to count ${escapeHtml(active.transliteration)}. Current count ${count} of ${target}.">
             <span class="thumb-pad-count" id="dhikrCountNum">${count}</span>
             <span class="thumb-pad-target" id="dhikrCountTarget">of ${target}</span>
-            <span class="thumb-pad-hint">Tap to slide bead</span>
+            <span class="thumb-pad-hint">Tap pad or slide beads</span>
           </button>
         </div>
 
@@ -514,6 +520,7 @@ export function renderReflectionView(data, state) {
     allDhikr.find((d) => d.id === state.activeReflectionDhikrId) ||
     allDhikr.find((d) => d.id === state.activeDhikrId) ||
     allDhikr[0];
+  const selectedIdx = Math.max(0, allDhikr.findIndex((d) => d.id === selectedDhikr.id));
 
   const track =
     tracks.find((t) => t.dhikrId === selectedDhikr.id || t.id === selectedDhikr.visuals?.reflectionTrackId) ||
@@ -605,6 +612,24 @@ export function renderReflectionView(data, state) {
   return `
     <div class="reflection-workspace">
       <section class="card reflection-arabic-box ${isLongDhikr ? "is-long-dhikr" : ""} ${isDhikrExpanded ? "is-expanded" : ""}" id="reflectionArabicBox" aria-label="Selected dhikr text">
+        <div class="dhikr-nav-header reflection-nav-header">
+          <button type="button" class="icon-btn icon-btn-sm" id="reflectionPrevBtn" data-action="prev-reflection" aria-label="Previous reflection dhikr" title="Previous reflection dhikr">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div class="dhikr-nav-meta">
+            <span class="dhikr-index-pill" id="reflectionIndexPill">${selectedIdx + 1}/${allDhikr.length}</span>
+          </div>
+
+          <button type="button" class="icon-btn icon-btn-sm" id="reflectionNextBtn" data-action="next-reflection" aria-label="Next reflection dhikr" title="Next reflection dhikr">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
         <div class="reflection-arabic-scroll" id="reflectionArabicScroll">
           <p class="arabic-text" dir="rtl" lang="ar">${escapeHtml(selectedDhikr.arabic)}</p>
           ${state.settings.showTransliteration ? `<p class="translit-text">${escapeHtml(selectedDhikr.transliteration)}</p>` : ""}
